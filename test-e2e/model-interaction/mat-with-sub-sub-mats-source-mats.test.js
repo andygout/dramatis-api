@@ -48,6 +48,7 @@ let twentyFirstCenturyTime;
 let twentyElevenTime;
 let londonPlace;
 let shepherdsBushPlace;
+let shoppingCentreLocale;
 let internetCaféBoothLocale;
 let godCharacter;
 
@@ -94,6 +95,28 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 				name: "Shepherd's Bush",
 				surPlace: {
 					name: 'London Borough of Hammersmith and Fulham'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Shopping centre'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Internet café',
+				surLocale: {
+					name: 'Shopping centre'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Internet café booth',
+				surLocale: {
+					name: 'Internet café'
 				}
 			});
 
@@ -431,6 +454,8 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 		londonPlace = await request(app).get(`/places/${LONDON_PLACE_UUID}`);
 
 		shepherdsBushPlace = await request(app).get(`/places/${SHEPHERDS_BUSH_PLACE_UUID}`);
+
+		shoppingCentreLocale = await request(app).get(`/locales/${SHOPPING_CENTRE_LOCALE_UUID}`);
 
 		internetCaféBoothLocale = await request(app).get(`/locales/${INTERNET_CAFE_BOOTH_LOCALE_UUID}`);
 
@@ -2107,6 +2132,251 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			assert.deepEqual(materials, expectedMaterials);
 		});
 	});
+
+	describe('Shopping centre (locale)', () => {
+		it("includes in its and its contained sub-locales' material data the writers of the material and its source material (with corresponding sur-material and sur-sur-material)", () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: GODBLOG_PLAY_MATERIAL_UUID,
+					name: 'Godblog',
+					format: 'play',
+					year: 2011,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_BOOKS_OF_THE_OLD_TESTAMENT_PLAYS_MATERIAL_UUID,
+						name: 'The Books of the Old Testament',
+						surMaterial: {
+							model: 'MATERIAL',
+							uuid: SIXTY_SIX_BOOKS_PLAYS_MATERIAL_UUID,
+							name: 'Sixty-Six Books'
+						}
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: JEANETTE_WINTERSON_PERSON_UUID,
+									name: 'Jeanette Winterson'
+								},
+								{
+									model: 'COMPANY',
+									uuid: ONLY_FRUITS_COMPANY_UUID,
+									name: 'Only Fruits'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'in response to',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: GENESIS_RELIGIOUS_TEXT_MATERIAL_UUID,
+									name: 'Genesis',
+									format: 'religious text',
+									year: 1611,
+									surMaterial: {
+										model: 'MATERIAL',
+										uuid: THE_OLD_TESTAMENT_RELIGIOUS_TEXT_MATERIAL_UUID,
+										name: 'The Old Testament',
+										surMaterial: {
+											model: 'MATERIAL',
+											uuid: THE_BIBLE_KING_JAMES_VERSION_RELIGIOUS_TEXT_MATERIAL_UUID,
+											name: 'The Bible: King James Version'
+										}
+									},
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: RICHARD_BANCROFT_PERSON_UUID,
+													name: 'Richard Bancroft'
+												},
+												{
+													model: 'COMPANY',
+													uuid: THE_CANTERBURY_EDITORS_COMPANY_UUID,
+													name: 'The Canterbury Editors'
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWENTY_ELEVEN_TIME_UUID,
+								name: '2011'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: SHEPHERDS_BUSH_PLACE_UUID,
+								name: "Shepherd's Bush"
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: INTERNET_CAFE_BOOTH_LOCALE_UUID,
+								name: 'Internet café booth'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_BOOKS_OF_THE_OLD_TESTAMENT_PLAYS_MATERIAL_UUID,
+					name: 'The Books of the Old Testament',
+					format: 'sub-collection of plays',
+					year: 2011,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: SIXTY_SIX_BOOKS_PLAYS_MATERIAL_UUID,
+						name: 'Sixty-Six Books',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'in response to',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: THE_OLD_TESTAMENT_RELIGIOUS_TEXT_MATERIAL_UUID,
+									name: 'The Old Testament',
+									format: 'division of religious texts',
+									year: 1611,
+									surMaterial: {
+										model: 'MATERIAL',
+										uuid: THE_BIBLE_KING_JAMES_VERSION_RELIGIOUS_TEXT_MATERIAL_UUID,
+										name: 'The Bible: King James Version',
+										surMaterial: null
+									},
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: RICHARD_BANCROFT_PERSON_UUID,
+													name: 'Richard Bancroft'
+												},
+												{
+													model: 'COMPANY',
+													uuid: THE_CANTERBURY_EDITORS_COMPANY_UUID,
+													name: 'The Canterbury Editors'
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWENTY_TENS_TIME_UUID,
+								name: '2010s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: LONDON_BOROUGH_OF_HAMMERSMITH_AND_FULHAM_PLACE_UUID,
+								name: 'London Borough of Hammersmith and Fulham'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: INTERNET_CAFE_LOCALE_UUID,
+								name: 'Internet café'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: SIXTY_SIX_BOOKS_PLAYS_MATERIAL_UUID,
+					name: 'Sixty-Six Books',
+					format: 'collection of plays',
+					year: 2011,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'in response to',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: THE_BIBLE_KING_JAMES_VERSION_RELIGIOUS_TEXT_MATERIAL_UUID,
+									name: 'The Bible: King James Version',
+									format: 'collection of religious texts',
+									year: 1611,
+									surMaterial: null,
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: RICHARD_BANCROFT_PERSON_UUID,
+													name: 'Richard Bancroft'
+												},
+												{
+													model: 'COMPANY',
+													uuid: THE_CANTERBURY_EDITORS_COMPANY_UUID,
+													name: 'The Canterbury Editors'
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWENTY_FIRST_CENTURY_TIME_UUID,
+								name: '21st century'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: LONDON_PLACE_UUID,
+								name: 'London'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: SHOPPING_CENTRE_LOCALE_UUID,
+								name: 'Shopping centre'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = shoppingCentreLocale.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	// Note: A test for "Internet café (locale)" which might appear here is unnecessary
+	// because the use cases it would test are already covered by the tests in
+	// mat-with-sub-mats-source-mats.test.js.
 
 	describe('Internet café booth (locale)', () => {
 		it('includes in its material data the writers of the material and its source material (with corresponding sur-material and sur-sur-material)', () => {

@@ -67,6 +67,7 @@ let fifteenThirtiesTime;
 let fifteenThirtyFiveTime;
 let towerLibertyPlace;
 let towerOfLondonPlace;
+let prisonLocale;
 let prisonCellLocale;
 let thomasCromwellCharacter;
 let theLifeAndAdventuresOfNicholasNicklebyNovelMaterial;
@@ -102,6 +103,19 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'Tower of London',
 				surPlace: {
 					name: 'Tower Liberty'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Prison'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Prison cell',
+				surLocale: {
+					name: 'Prison'
 				}
 			});
 
@@ -636,6 +650,8 @@ describe('Material with sub-materials and source materials thereof', () => {
 		towerLibertyPlace = await request(app).get(`/places/${TOWER_LIBERTY_PLACE_UUID}`);
 
 		towerOfLondonPlace = await request(app).get(`/places/${TOWER_OF_LONDON_PLACE_UUID}`);
+
+		prisonLocale = await request(app).get(`/locales/${PRISON_LOCALE_UUID}`);
 
 		prisonCellLocale = await request(app).get(`/locales/${PRISON_CELL_LOCALE_UUID}`);
 
@@ -1964,6 +1980,183 @@ describe('Material with sub-materials and source materials thereof', () => {
 			];
 
 			const { materials } = towerOfLondonPlace.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Prison (locale)', () => {
+		it("includes in its and its contained sub-locales' material data the writers of the material and its source material (with corresponding sur-material)", () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: THE_WOLF_HALL_TRILOGY_PLAYS_MATERIAL_UUID,
+					name: 'The Wolf Hall Trilogy',
+					format: 'trilogy of plays',
+					year: 2021,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: MIKE_POULTON_PERSON_UUID,
+									name: 'Mike Poulton'
+								},
+								{
+									model: 'COMPANY',
+									uuid: ROYAL_SHAKESPEARE_COMPANY_UUID,
+									name: 'Royal Shakespeare Company'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted from',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: THE_WOLF_HALL_TRILOGY_NOVELS_MATERIAL_UUID,
+									name: 'The Wolf Hall Trilogy',
+									format: 'trilogy of novels',
+									year: 2020,
+									surMaterial: null,
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: HILARY_MANTEL_PERSON_UUID,
+													name: 'Hilary Mantel'
+												},
+												{
+													model: 'COMPANY',
+													uuid: THE_MANTEL_GROUP_COMPANY_UUID,
+													name: 'The Mantel Group'
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: FIFTEEN_THIRTIES_TIME_UUID,
+								name: '1530s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: TOWER_LIBERTY_PLACE_UUID,
+								name: 'Tower Liberty'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_LOCALE_UUID,
+								name: 'Prison'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: BRING_UP_THE_BODIES_PLAY_MATERIAL_UUID,
+					name: 'Bring Up the Bodies',
+					format: 'play',
+					year: 2013,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_WOLF_HALL_TRILOGY_PLAYS_MATERIAL_UUID,
+						name: 'The Wolf Hall Trilogy',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: MIKE_POULTON_PERSON_UUID,
+									name: 'Mike Poulton'
+								},
+								{
+									model: 'COMPANY',
+									uuid: ROYAL_SHAKESPEARE_COMPANY_UUID,
+									name: 'Royal Shakespeare Company'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted from',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: BRING_UP_THE_BODIES_NOVEL_MATERIAL_UUID,
+									name: 'Bring Up the Bodies',
+									format: 'novel',
+									year: 2012,
+									surMaterial: {
+										model: 'MATERIAL',
+										uuid: THE_WOLF_HALL_TRILOGY_NOVELS_MATERIAL_UUID,
+										name: 'The Wolf Hall Trilogy',
+										surMaterial: null
+									},
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: HILARY_MANTEL_PERSON_UUID,
+													name: 'Hilary Mantel'
+												},
+												{
+													model: 'COMPANY',
+													uuid: THE_MANTEL_GROUP_COMPANY_UUID,
+													name: 'The Mantel Group'
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: FIFTEEN_THIRTY_FIVE_TIME_UUID,
+								name: '1535'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: TOWER_OF_LONDON_PLACE_UUID,
+								name: 'Tower of London'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_CELL_LOCALE_UUID,
+								name: 'Prison cell'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = prisonLocale.body;
 
 			assert.deepEqual(materials, expectedMaterials);
 		});

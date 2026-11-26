@@ -58,6 +58,7 @@ let nineteenthCenturyTime;
 let eighteenFortyTwoTime;
 let centralAsiaPlace;
 let kabulPlace;
+let prisonLocale;
 let prisonCellLocale;
 let barCharacter;
 let theGreatGameAfghanistanTricycleProduction;
@@ -109,6 +110,28 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Kabul',
 				surPlace: {
 					name: 'Afghanistan'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Prison'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Prison wing',
+				surLocale: {
+					name: 'Prison'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Prison cell',
+				surLocale: {
+					name: 'Prison wing'
 				}
 			});
 
@@ -608,6 +631,8 @@ describe('Material with sub-sub-materials', () => {
 		centralAsiaPlace = await request(app).get(`/places/${CENTRAL_ASIA_PLACE_UUID}`);
 
 		kabulPlace = await request(app).get(`/places/${KABUL_PLACE_UUID}`);
+
+		prisonLocale = await request(app).get(`/locales/${PRISON_LOCALE_UUID}`);
 
 		prisonCellLocale = await request(app).get(`/locales/${PRISON_CELL_LOCALE_UUID}`);
 
@@ -2103,6 +2128,249 @@ describe('Material with sub-sub-materials', () => {
 			assert.deepEqual(materials, expectedMaterials);
 		});
 	});
+
+	describe('Prison (locale)', () => {
+		it('includes materials for which it and its contained sub-locales were a setting, including the sur-material and (where applicable) sur-sur-material', () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: THE_NIGHT_IS_DARKEST_BEFORE_THE_DAWN_MATERIAL_UUID,
+					name: 'The Night Is Darkest Before the Dawn',
+					format: 'play',
+					year: 2009,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: PART_THREE_ENDURING_FREEDOM_1996_2009_MATERIAL_UUID,
+						name: 'Part Three — Enduring Freedom (1996-2009)',
+						surMaterial: {
+							model: 'MATERIAL',
+							uuid: THE_GREAT_GAME_AFGHANISTAN_MATERIAL_UUID,
+							name: 'The Great Game: Afghanistan'
+						}
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: FERDINAND_FOO_PERSON_UUID,
+									name: 'Ferdinand Foo'
+								},
+								{
+									model: 'COMPANY',
+									uuid: FICTIONEERS_LTD_COMPANY_UUID,
+									name: 'Fictioneers Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_FORTY_TWO_TIME_UUID,
+								name: '1842'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: KABUL_PLACE_UUID,
+								name: 'Kabul'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_CELL_LOCALE_UUID,
+								name: 'Prison cell'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: MINISKIRTS_OF_KABUL_MATERIAL_UUID,
+					name: 'Miniskirts of Kabul',
+					format: 'play',
+					year: 2009,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: PART_TWO_COMMUNISM_THE_MUJAHIDEEN_AND_THE_TALIBAN_1979_1996_MATERIAL_UUID,
+						name: 'Part Two — Communism, the Mujahideen and the Taliban (1979-1996)',
+						surMaterial: {
+							model: 'MATERIAL',
+							uuid: THE_GREAT_GAME_AFGHANISTAN_MATERIAL_UUID,
+							name: 'The Great Game: Afghanistan'
+						}
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: FERDINAND_FOO_PERSON_UUID,
+									name: 'Ferdinand Foo'
+								},
+								{
+									model: 'COMPANY',
+									uuid: FICTIONEERS_LTD_COMPANY_UUID,
+									name: 'Fictioneers Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_FORTY_TWO_TIME_UUID,
+								name: '1842'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: KABUL_PLACE_UUID,
+								name: 'Kabul'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_CELL_LOCALE_UUID,
+								name: 'Prison cell'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: BUGLES_AT_THE_GATES_OF_JALALABAD_MATERIAL_UUID,
+					name: 'Bugles at the Gates of Jalalabad',
+					format: 'play',
+					year: 2009,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: PART_ONE_INVASIONS_AND_INDEPENDENCE_1842_1930_MATERIAL_UUID,
+						name: 'Part One — Invasions and Independence (1842-1930)',
+						surMaterial: {
+							model: 'MATERIAL',
+							uuid: THE_GREAT_GAME_AFGHANISTAN_MATERIAL_UUID,
+							name: 'The Great Game: Afghanistan'
+						}
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: FERDINAND_FOO_PERSON_UUID,
+									name: 'Ferdinand Foo'
+								},
+								{
+									model: 'COMPANY',
+									uuid: FICTIONEERS_LTD_COMPANY_UUID,
+									name: 'Fictioneers Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_FORTY_TWO_TIME_UUID,
+								name: '1842'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: KABUL_PLACE_UUID,
+								name: 'Kabul'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_CELL_LOCALE_UUID,
+								name: 'Prison cell'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: PART_ONE_INVASIONS_AND_INDEPENDENCE_1842_1930_MATERIAL_UUID,
+					name: 'Part One — Invasions and Independence (1842-1930)',
+					format: 'sub-collection of plays',
+					year: 2009,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_GREAT_GAME_AFGHANISTAN_MATERIAL_UUID,
+						name: 'The Great Game: Afghanistan',
+						surMaterial: null
+					},
+					writingCredits: [],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_FORTIES_TIME_UUID,
+								name: '1840s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: AFGHANISTAN_PLACE_UUID,
+								name: 'Afghanistan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_WING_LOCALE_UUID,
+								name: 'Prison wing'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_GREAT_GAME_AFGHANISTAN_MATERIAL_UUID,
+					name: 'The Great Game: Afghanistan',
+					format: 'collection of plays',
+					year: 2009,
+					surMaterial: null,
+					writingCredits: [],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEENTH_CENTURY_TIME_UUID,
+								name: '19th century'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: CENTRAL_ASIA_PLACE_UUID,
+								name: 'Central Asia'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PRISON_LOCALE_UUID,
+								name: 'Prison'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = prisonLocale.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	// Note: A test for "Prison wing (locale)" which might appear here is unnecessary
+	// because the use cases it would test are already covered by the tests in
+	// mat-with-sub-mats.test.js.
 
 	describe('Prison cell (locale)', () => {
 		it('includes materials for which it was a setting, including the sur-material and sur-sur-material', () => {

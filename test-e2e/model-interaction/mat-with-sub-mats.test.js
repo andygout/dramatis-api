@@ -35,6 +35,7 @@ let eighteenThirtiesTime;
 let eighteenThirtyThreeTime;
 let russiaPlace;
 let moscowPlace;
+let countryEstateLocale;
 let countryHouseLocale;
 let alexanderHerzenCharacter;
 let ivanTurgunevCharacter;
@@ -74,6 +75,19 @@ describe('Material with sub-materials', () => {
 				name: 'Moscow',
 				surPlace: {
 					name: 'Russia'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Country estate'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Country house',
+				surLocale: {
+					name: 'Country estate'
 				}
 			});
 
@@ -364,6 +378,8 @@ describe('Material with sub-materials', () => {
 		russiaPlace = await request(app).get(`/places/${RUSSIA_PLACE_UUID}`);
 
 		moscowPlace = await request(app).get(`/places/${MOSCOW_PLACE_UUID}`);
+
+		countryEstateLocale = await request(app).get(`/locales/${COUNTRY_ESTATE_LOCALE_UUID}`);
 
 		countryHouseLocale = await request(app).get(`/locales/${COUNTRY_HOUSE_LOCALE_UUID}`);
 
@@ -1403,6 +1419,216 @@ describe('Material with sub-materials', () => {
 			];
 
 			const { materials } = moscowPlace.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Country estate (locale)', () => {
+		it('includes materials for which it and its contained sub-locales were a setting, including the sur-material where applicable', () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: SALVAGE_MATERIAL_UUID,
+					name: 'Salvage',
+					format: 'play',
+					year: 2002,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_COAST_OF_UTOPIA_MATERIAL_UUID,
+						name: 'The Coast of Utopia',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: TOM_STOPPARD_PERSON_UUID,
+									name: 'Tom Stoppard'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_STRÄUSSLER_GROUP_COMPANY_UUID,
+									name: 'The Sträussler Group'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_THIRTY_THREE_TIME_UUID,
+								name: '1833'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MOSCOW_PLACE_UUID,
+								name: 'Moscow'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: COUNTRY_HOUSE_LOCALE_UUID,
+								name: 'Country house'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: SHIPWRECK_MATERIAL_UUID,
+					name: 'Shipwreck',
+					format: 'play',
+					year: 2002,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_COAST_OF_UTOPIA_MATERIAL_UUID,
+						name: 'The Coast of Utopia',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: TOM_STOPPARD_PERSON_UUID,
+									name: 'Tom Stoppard'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_STRÄUSSLER_GROUP_COMPANY_UUID,
+									name: 'The Sträussler Group'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_THIRTY_THREE_TIME_UUID,
+								name: '1833'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MOSCOW_PLACE_UUID,
+								name: 'Moscow'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: COUNTRY_HOUSE_LOCALE_UUID,
+								name: 'Country house'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: VOYAGE_MATERIAL_UUID,
+					name: 'Voyage',
+					format: 'play',
+					year: 2002,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_COAST_OF_UTOPIA_MATERIAL_UUID,
+						name: 'The Coast of Utopia',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: TOM_STOPPARD_PERSON_UUID,
+									name: 'Tom Stoppard'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_STRÄUSSLER_GROUP_COMPANY_UUID,
+									name: 'The Sträussler Group'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_THIRTY_THREE_TIME_UUID,
+								name: '1833'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MOSCOW_PLACE_UUID,
+								name: 'Moscow'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: COUNTRY_HOUSE_LOCALE_UUID,
+								name: 'Country house'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_COAST_OF_UTOPIA_MATERIAL_UUID,
+					name: 'The Coast of Utopia',
+					format: 'trilogy of plays',
+					year: 2002,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: TOM_STOPPARD_PERSON_UUID,
+									name: 'Tom Stoppard'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_STRÄUSSLER_GROUP_COMPANY_UUID,
+									name: 'The Sträussler Group'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: EIGHTEEN_THIRTIES_TIME_UUID,
+								name: '1830s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: RUSSIA_PLACE_UUID,
+								name: 'Russia'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: COUNTRY_ESTATE_LOCALE_UUID,
+								name: 'Country estate'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = countryEstateLocale.body;
 
 			assert.deepEqual(materials, expectedMaterials);
 		});

@@ -1,5 +1,5 @@
 import Base from './Base.js';
-import { Locale, PlaceBase, TimeBase } from './index.js';
+import { LocaleBase, PlaceBase, TimeBase } from './index.js';
 import { MODELS } from '../utils/constants.js';
 
 export default class Setting extends Base {
@@ -12,7 +12,7 @@ export default class Setting extends Base {
 
 		this.place = new PlaceBase(place);
 
-		this.locale = new Locale(locale);
+		this.locale = new LocaleBase(locale);
 	}
 
 	get model() {

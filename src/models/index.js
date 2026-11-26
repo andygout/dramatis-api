@@ -13,6 +13,7 @@ import Festival from './Festival.js';
 import FestivalBase from './FestivalBase.js';
 import FestivalSeries from './FestivalSeries.js';
 import Locale from './Locale.js';
+import LocaleBase from './LocaleBase.js';
 import Material from './Material.js';
 import MaterialBase from './MaterialBase.js';
 import NominatedProductionIdentifier from './NominatedProductionIdentifier.js';
@@ -32,6 +33,7 @@ import SourceMaterial from './SourceMaterial.js';
 import SubMaterial from './SubMaterial.js';
 import SubProductionIdentifier from './SubProductionIdentifier.js';
 import SubVenue from './SubVenue.js';
+import SurLocale from './SurLocale.js';
 import SurPlace from './SurPlace.js';
 import Time from './Time.js';
 import TimeBase from './TimeBase.js';
@@ -55,6 +57,7 @@ export {
 	FestivalBase,
 	FestivalSeries,
 	Locale,
+	LocaleBase,
 	Material,
 	MaterialBase,
 	NominatedProductionIdentifier,
@@ -74,6 +77,7 @@ export {
 	SubMaterial,
 	SubProductionIdentifier,
 	SubVenue,
+	SurLocale,
 	SurPlace,
 	Time,
 	TimeBase,
