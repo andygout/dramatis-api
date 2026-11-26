@@ -44,6 +44,7 @@ let nineteenFortiesTime;
 let nineteenFortyTime;
 let englandPlace;
 let oxfordshirePlace;
+let countryHouseLocale;
 let spareRoomLocale;
 let aslanCharacter;
 
@@ -75,6 +76,19 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 				name: 'Oxfordshire',
 				surPlace: {
 					name: 'England'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Country house'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Spare room',
+				surLocale: {
+					name: 'Country house'
 				}
 			});
 
@@ -397,6 +411,8 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 		englandPlace = await request(app).get(`/places/${ENGLAND_PLACE_UUID}`);
 
 		oxfordshirePlace = await request(app).get(`/places/${OXFORDSHIRE_PLACE_UUID}`);
+
+		countryHouseLocale = await request(app).get(`/locales/${COUNTRY_HOUSE_LOCALE_UUID}`);
 
 		spareRoomLocale = await request(app).get(`/locales/${SPARE_ROOM_LOCALE_UUID}`);
 
@@ -1286,6 +1302,179 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 			];
 
 			const { materials } = oxfordshirePlace.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Country house (locale)', () => {
+		it("includes in its and its sub-locales' material data the writers and rights grantors of the material", () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: THE_LION_THE_WITCH_AND_THE_WARDROBE_PLAY_MATERIAL_UUID,
+					name: 'The Lion, the Witch and the Wardrobe',
+					format: 'play',
+					year: 2017,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_CHRONICLES_OF_NARNIA_PLAYS_MATERIAL_UUID,
+						name: 'The Chronicles of Narnia',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: ADAM_PECK_PERSON_UUID,
+									name: 'Adam Peck'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'based on',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: THE_LION_THE_WITCH_AND_THE_WARDROBE_NOVEL_MATERIAL_UUID,
+									name: 'The Lion, the Witch and the Wardrobe',
+									format: 'novel',
+									year: 1950,
+									surMaterial: {
+										model: 'MATERIAL',
+										uuid: THE_CHRONICLES_OF_NARNIA_SERIES_OF_NOVELS_MATERIAL_UUID,
+										name: 'The Chronicles of Narnia',
+										surMaterial: null
+									},
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: C_S_LEWIS_PERSON_UUID,
+													name: 'C S Lewis'
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by special arrangement with',
+							entities: [
+								{
+									model: 'COMPANY',
+									uuid: C_S_LEWIS_SOCIETY_COMPANY_UUID,
+									name: 'C S Lewis Society'
+								},
+								{
+									model: 'PERSON',
+									uuid: SARAH_SELDEN_PERSON_UUID,
+									name: 'Sarah Selden'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_FORTY_TIME_UUID,
+								name: '1940'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: OXFORDSHIRE_PLACE_UUID,
+								name: 'Oxfordshire'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: SPARE_ROOM_LOCALE_UUID,
+								name: 'Spare room'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_CHRONICLES_OF_NARNIA_PLAYS_MATERIAL_UUID,
+					name: 'The Chronicles of Narnia',
+					format: 'plays',
+					year: 2017,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: ADAM_PECK_PERSON_UUID,
+									name: 'Adam Peck'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'based on',
+							entities: [
+								{
+									model: 'MATERIAL',
+									uuid: THE_CHRONICLES_OF_NARNIA_SERIES_OF_NOVELS_MATERIAL_UUID,
+									name: 'The Chronicles of Narnia',
+									format: 'series of novels',
+									year: 1956,
+									surMaterial: null,
+									writingCredits: [
+										{
+											model: 'WRITING_CREDIT',
+											name: 'by',
+											entities: [
+												{
+													model: 'PERSON',
+													uuid: C_S_LEWIS_PERSON_UUID,
+													name: 'C S Lewis'
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_FORTIES_TIME_UUID,
+								name: '1940s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: ENGLAND_PLACE_UUID,
+								name: 'England'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: COUNTRY_HOUSE_LOCALE_UUID,
+								name: 'Country house'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = countryHouseLocale.body;
 
 			assert.deepEqual(materials, expectedMaterials);
 		});

@@ -4,14 +4,14 @@ import { afterEach, beforeEach, describe, it } from 'node:test';
 import esmock from 'esmock';
 import { assert as sinonAssert, createStubInstance, restore, stub } from 'sinon';
 
-import { Locale, PlaceBase, TimeBase } from '../../../src/models/index.js';
+import { LocaleBase, PlaceBase, TimeBase } from '../../../src/models/index.js';
 
 describe('Setting model', () => {
 	let stubs;
 	let Setting;
 
-	const LocaleStub = function () {
-		return createStubInstance(Locale);
+	const LocaleBaseStub = function () {
+		return createStubInstance(LocaleBase);
 	};
 
 	const PlaceBaseStub = function () {
@@ -28,7 +28,7 @@ describe('Setting model', () => {
 				getTrimmedOrEmptyString: stub().callsFake((arg) => arg?.trim() || '')
 			},
 			models: {
-				Locale: LocaleStub,
+				LocaleBase: LocaleBaseStub,
 				PlaceBase: PlaceBaseStub,
 				TimeBase: TimeBaseStub
 			}
@@ -90,7 +90,7 @@ describe('Setting model', () => {
 			it('assigns instance if absent from props', async () => {
 				const instance = new Setting();
 
-				assert.ok(instance.locale instanceof Locale);
+				assert.ok(instance.locale instanceof LocaleBase);
 			});
 
 			it('assigns instance if included in props', async () => {
@@ -100,7 +100,7 @@ describe('Setting model', () => {
 					}
 				});
 
-				assert.ok(instance.locale instanceof Locale);
+				assert.ok(instance.locale instanceof LocaleBase);
 			});
 		});
 	});

@@ -14,6 +14,9 @@ import {
 
 const context = describe;
 
+const STRING_MAX_LENGTH = 1000;
+const ABOVE_MAX_LENGTH_STRING = 'a'.repeat(STRING_MAX_LENGTH + 1);
+
 describe('Instance validation failures: Locales API', () => {
 	describe('attempt to create instance', () => {
 		const HILLSIDE_LOCALE_UUID = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx';
@@ -43,6 +46,12 @@ describe('Instance validation failures: Locales API', () => {
 					hasErrors: true,
 					errors: {
 						name: ['Value is too short']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: '',
+						differentiator: '',
+						errors: {}
 					}
 				};
 
@@ -68,6 +77,50 @@ describe('Instance validation failures: Locales API', () => {
 					errors: {
 						name: ['Name and differentiator combination already exists'],
 						differentiator: ['Name and differentiator combination already exists']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: '',
+						differentiator: '',
+						errors: {}
+					}
+				};
+
+				assert.equal(response.status, 200);
+				assert.deepEqual(response.body, expectedResponseBody);
+				assert.equal(await countNodesWithLabel('Locale'), 1);
+			});
+		});
+
+		context('instance has both input and database validation failures', () => {
+			it('returns instance with appropriate errors attached', async () => {
+				assert.equal(await countNodesWithLabel('Locale'), 1);
+
+				const response = await request(app)
+					.post('/locales')
+					.send({
+						name: 'Hillside',
+						surLocale: {
+							name: ABOVE_MAX_LENGTH_STRING
+						}
+					});
+
+				const expectedResponseBody = {
+					model: 'LOCALE',
+					name: 'Hillside',
+					differentiator: '',
+					hasErrors: true,
+					errors: {
+						name: ['Name and differentiator combination already exists'],
+						differentiator: ['Name and differentiator combination already exists']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: ABOVE_MAX_LENGTH_STRING,
+						differentiator: '',
+						errors: {
+							name: ['Value is too long']
+						}
 					}
 				};
 
@@ -114,6 +167,12 @@ describe('Instance validation failures: Locales API', () => {
 					hasErrors: true,
 					errors: {
 						name: ['Value is too short']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: '',
+						differentiator: '',
+						errors: {}
 					}
 				};
 
@@ -148,6 +207,12 @@ describe('Instance validation failures: Locales API', () => {
 					errors: {
 						name: ['Name and differentiator combination already exists'],
 						differentiator: ['Name and differentiator combination already exists']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: '',
+						differentiator: '',
+						errors: {}
 					}
 				};
 
@@ -162,6 +227,45 @@ describe('Instance validation failures: Locales API', () => {
 					}),
 					true
 				);
+			});
+		});
+
+		context('instance has both input and database validation failures', () => {
+			it('returns instance with appropriate errors attached', async () => {
+				assert.equal(await countNodesWithLabel('Locale'), 2);
+
+				const response = await request(app)
+					.put(`/locales/${STATELY_HOME_LOCALE_UUID}`)
+					.send({
+						name: 'Hillside',
+						surLocale: {
+							name: ABOVE_MAX_LENGTH_STRING
+						}
+					});
+
+				const expectedResponseBody = {
+					model: 'LOCALE',
+					uuid: STATELY_HOME_LOCALE_UUID,
+					name: 'Hillside',
+					differentiator: '',
+					hasErrors: true,
+					errors: {
+						name: ['Name and differentiator combination already exists'],
+						differentiator: ['Name and differentiator combination already exists']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: ABOVE_MAX_LENGTH_STRING,
+						differentiator: '',
+						errors: {
+							name: ['Value is too long']
+						}
+					}
+				};
+
+				assert.equal(response.status, 200);
+				assert.deepEqual(response.body, expectedResponseBody);
+				assert.equal(await countNodesWithLabel('Locale'), 2);
 			});
 		});
 	});
@@ -208,6 +312,12 @@ describe('Instance validation failures: Locales API', () => {
 					hasErrors: true,
 					errors: {
 						associations: ['Material']
+					},
+					surLocale: {
+						model: 'LOCALE',
+						name: '',
+						differentiator: '',
+						errors: {}
 					}
 				};
 

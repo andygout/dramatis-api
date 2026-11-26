@@ -46,6 +46,7 @@ let fourteenthCenturyTime;
 let thirteenNinetyNineTime;
 let flintshirePlace;
 let flintCastlePlace;
+let castleGroundsLocale;
 let castleRoomLocale;
 let lordRossCharacter;
 
@@ -92,6 +93,28 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'Flint Castle',
 				surPlace: {
 					name: 'Flint'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Castle grounds'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Castle',
+				surLocale: {
+					name: 'Castle grounds'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Castle room',
+				surLocale: {
+					name: 'Castle'
 				}
 			});
 
@@ -549,6 +572,8 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 		flintshirePlace = await request(app).get(`/places/${FLINTSHIRE_PLACE_UUID}`);
 
 		flintCastlePlace = await request(app).get(`/places/${FLINT_CASTLE_PLACE_UUID}`);
+
+		castleGroundsLocale = await request(app).get(`/locales/${CASTLE_GROUNDS_LOCALE_UUID}`);
 
 		castleRoomLocale = await request(app).get(`/locales/${CASTLE_ROOM_LOCALE_UUID}`);
 
@@ -2551,6 +2576,373 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 			assert.deepEqual(materials, expectedMaterials);
 		});
 	});
+
+	describe('Castle grounds (locale)', () => {
+		it("includes in its and its sub-locales' material data the writers and (for subsequent versions) original version writers of the material", () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: RICHARD_II_SUBSEQUENT_VERSION_MATERIAL_UUID,
+					name: 'Richard II',
+					format: 'play',
+					year: 2009,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_FIRST_HENRIAD_SUBSEQUENT_VERSION_MATERIAL_UUID,
+						name: 'The First Henriad',
+						surMaterial: {
+							model: 'MATERIAL',
+							uuid: THE_HENRIAD_SUBSEQUENT_VERSION_MATERIAL_UUID,
+							name: 'The Henriad'
+						}
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: WILLIAM_SHAKESPEARE_PERSON_UUID,
+									name: 'William Shakespeare'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_KINGS_MEN_COMPANY_UUID,
+									name: "The King's Men"
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted for young people by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CARL_HEAP_PERSON_UUID,
+									name: 'Carl Heap'
+								},
+								{
+									model: 'COMPANY',
+									uuid: BEGGARS_BELIEF_THEATRE_COMPANY_UUID,
+									name: 'Beggars Belief Theatre Company'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: THIRTEEN_NINETY_NINE_TIME_UUID,
+								name: '1399'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: FLINT_CASTLE_PLACE_UUID,
+								name: 'Flint Castle'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: CASTLE_ROOM_LOCALE_UUID,
+								name: 'Castle room'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_FIRST_HENRIAD_SUBSEQUENT_VERSION_MATERIAL_UUID,
+					name: 'The First Henriad',
+					format: 'sub-group of plays',
+					year: 2009,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_HENRIAD_SUBSEQUENT_VERSION_MATERIAL_UUID,
+						name: 'The Henriad',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: WILLIAM_SHAKESPEARE_PERSON_UUID,
+									name: 'William Shakespeare'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_KINGS_MEN_COMPANY_UUID,
+									name: "The King's Men"
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted for young people by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CARL_HEAP_PERSON_UUID,
+									name: 'Carl Heap'
+								},
+								{
+									model: 'COMPANY',
+									uuid: BEGGARS_BELIEF_THEATRE_COMPANY_UUID,
+									name: 'Beggars Belief Theatre Company'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: THIRTEEN_NINETIES_TIME_UUID,
+								name: '1390s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: FLINT_PLACE_UUID,
+								name: 'Flint'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: CASTLE_LOCALE_UUID,
+								name: 'Castle'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_HENRIAD_SUBSEQUENT_VERSION_MATERIAL_UUID,
+					name: 'The Henriad',
+					format: 'group of plays',
+					year: 2009,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: WILLIAM_SHAKESPEARE_PERSON_UUID,
+									name: 'William Shakespeare'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_KINGS_MEN_COMPANY_UUID,
+									name: "The King's Men"
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted for young people by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CARL_HEAP_PERSON_UUID,
+									name: 'Carl Heap'
+								},
+								{
+									model: 'COMPANY',
+									uuid: BEGGARS_BELIEF_THEATRE_COMPANY_UUID,
+									name: 'Beggars Belief Theatre Company'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: FOURTEENTH_CENTURY_TIME_UUID,
+								name: '14th century'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: FLINTSHIRE_PLACE_UUID,
+								name: 'Flintshire'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: CASTLE_GROUNDS_LOCALE_UUID,
+								name: 'Castle grounds'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_FIRST_HENRIAD_ORIGINAL_VERSION_MATERIAL_UUID,
+					name: 'The First Henriad',
+					format: 'sub-group of plays',
+					year: 1599,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_HENRIAD_ORIGINAL_VERSION_MATERIAL_UUID,
+						name: 'The Henriad',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: WILLIAM_SHAKESPEARE_PERSON_UUID,
+									name: 'William Shakespeare'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_KINGS_MEN_COMPANY_UUID,
+									name: "The King's Men"
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: THIRTEEN_NINETIES_TIME_UUID,
+								name: '1390s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: FLINT_PLACE_UUID,
+								name: 'Flint'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: CASTLE_LOCALE_UUID,
+								name: 'Castle'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_HENRIAD_ORIGINAL_VERSION_MATERIAL_UUID,
+					name: 'The Henriad',
+					format: 'group of plays',
+					year: 1599,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: WILLIAM_SHAKESPEARE_PERSON_UUID,
+									name: 'William Shakespeare'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_KINGS_MEN_COMPANY_UUID,
+									name: "The King's Men"
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: FOURTEENTH_CENTURY_TIME_UUID,
+								name: '14th century'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: FLINTSHIRE_PLACE_UUID,
+								name: 'Flintshire'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: CASTLE_GROUNDS_LOCALE_UUID,
+								name: 'Castle grounds'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: RICHARD_II_ORIGINAL_VERSION_MATERIAL_UUID,
+					name: 'Richard II',
+					format: 'play',
+					year: 1595,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_FIRST_HENRIAD_ORIGINAL_VERSION_MATERIAL_UUID,
+						name: 'The First Henriad',
+						surMaterial: {
+							model: 'MATERIAL',
+							uuid: THE_HENRIAD_ORIGINAL_VERSION_MATERIAL_UUID,
+							name: 'The Henriad'
+						}
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: WILLIAM_SHAKESPEARE_PERSON_UUID,
+									name: 'William Shakespeare'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_KINGS_MEN_COMPANY_UUID,
+									name: "The King's Men"
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: THIRTEEN_NINETY_NINE_TIME_UUID,
+								name: '1399'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: FLINT_CASTLE_PLACE_UUID,
+								name: 'Flint Castle'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: CASTLE_ROOM_LOCALE_UUID,
+								name: 'Castle room'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = castleGroundsLocale.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	// Note: A test for "Castle (locale)" which might appear here is unnecessary
+	// because the use cases it would test are already covered by the tests in
+	// mat-with-sub-mats-subsequent-versions.test.js.
 
 	describe('Castle room (locale)', () => {
 		it('includes in its material data the writers and (for subsequent versions) original version writers of the material', () => {
