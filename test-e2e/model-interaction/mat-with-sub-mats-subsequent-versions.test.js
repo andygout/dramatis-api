@@ -52,6 +52,7 @@ let twelveHundredBceTime;
 let peloponnesePlace;
 let argosPlace;
 let throneRoomLocale;
+let royalPalaceLocale;
 let clytemnestraCharacter;
 let urPlughOriginalVersionMaterial;
 let francisFlobPerson;
@@ -85,6 +86,19 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'Argos',
 				surPlace: {
 					name: 'Peloponnese'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Royal palace'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Throne room',
+				surLocale: {
+					name: 'Royal palace'
 				}
 			});
 
@@ -570,6 +584,8 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 		peloponnesePlace = await request(app).get(`/places/${PELOPONNESE_PLACE_UUID}`);
 
 		argosPlace = await request(app).get(`/places/${ARGOS_PLACE_UUID}`);
+
+		royalPalaceLocale = await request(app).get(`/locales/${ROYAL_PALACE_LOCALE_UUID}`);
 
 		throneRoomLocale = await request(app).get(`/locales/${THRONE_ROOM_LOCALE_UUID}`);
 
@@ -1847,6 +1863,243 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 			];
 
 			const { materials } = argosPlace.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Royal palace (locale)', () => {
+		it("includes in its and its sub-locales' material data the writers and (for subsequent versions) original version writers of the material", () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: AGAMEMNON_SUBSEQUENT_VERSION_MATERIAL_UUID,
+					name: 'Agamemnon',
+					format: 'play',
+					year: 2015,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_ORESTEIA_SUBSEQUENT_VERSION_MATERIAL_UUID,
+						name: 'The Oresteia',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: AESCHYLUS_PERSON_UUID,
+									name: 'Aeschylus'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_FATHERS_OF_TRAGEDY_COMPANY_UUID,
+									name: 'The Fathers of Tragedy'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: ROBERT_ICKE_PERSON_UUID,
+									name: 'Robert Icke'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_GREAT_HOPE_COMPANY_UUID,
+									name: 'The Great Hope Company'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWELVE_HUNDRED_BCE_TIME_UUID,
+								name: '1200 BCE'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: ARGOS_PLACE_UUID,
+								name: 'Argos'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: THRONE_ROOM_LOCALE_UUID,
+								name: 'Throne room'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_ORESTEIA_SUBSEQUENT_VERSION_MATERIAL_UUID,
+					name: 'The Oresteia',
+					format: 'trilogy of plays',
+					year: 2015,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: AESCHYLUS_PERSON_UUID,
+									name: 'Aeschylus'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_FATHERS_OF_TRAGEDY_COMPANY_UUID,
+									name: 'The Fathers of Tragedy'
+								}
+							]
+						},
+						{
+							model: 'WRITING_CREDIT',
+							name: 'adapted by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: ROBERT_ICKE_PERSON_UUID,
+									name: 'Robert Icke'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_GREAT_HOPE_COMPANY_UUID,
+									name: 'The Great Hope Company'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWELFTH_CENTURY_BCE_TIME_UUID,
+								name: '12th century BCE'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: PELOPONNESE_PLACE_UUID,
+								name: 'Peloponnese'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: ROYAL_PALACE_LOCALE_UUID,
+								name: 'Royal palace'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
+					name: 'Agamemnon',
+					format: 'play',
+					year: 500,
+					surMaterial: {
+						model: 'MATERIAL',
+						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
+						name: 'The Oresteia',
+						surMaterial: null
+					},
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: AESCHYLUS_PERSON_UUID,
+									name: 'Aeschylus'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_FATHERS_OF_TRAGEDY_COMPANY_UUID,
+									name: 'The Fathers of Tragedy'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWELVE_HUNDRED_BCE_TIME_UUID,
+								name: '1200 BCE'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: ARGOS_PLACE_UUID,
+								name: 'Argos'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: THRONE_ROOM_LOCALE_UUID,
+								name: 'Throne room'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
+					name: 'The Oresteia',
+					format: 'trilogy of plays',
+					year: 500,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: AESCHYLUS_PERSON_UUID,
+									name: 'Aeschylus'
+								},
+								{
+									model: 'COMPANY',
+									uuid: THE_FATHERS_OF_TRAGEDY_COMPANY_UUID,
+									name: 'The Fathers of Tragedy'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWELFTH_CENTURY_BCE_TIME_UUID,
+								name: '12th century BCE'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: PELOPONNESE_PLACE_UUID,
+								name: 'Peloponnese'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: ROYAL_PALACE_LOCALE_UUID,
+								name: 'Royal palace'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = royalPalaceLocale.body;
 
 			assert.deepEqual(materials, expectedMaterials);
 		});

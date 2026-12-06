@@ -16,7 +16,12 @@ import {
 	getListQuery as getFestivalListQuery
 } from './festival/index.js';
 import { getShowQueries as getFestivalSeriesShowQueries } from './festival-series/index.js';
-import { getShowQueries as getLocaleShowQueries } from './locale/index.js';
+import {
+	getCreateQuery as getLocaleCreateQuery,
+	getEditQuery as getLocaleEditQuery,
+	getUpdateQuery as getLocaleUpdateQuery,
+	getShowQueries as getLocaleShowQueries
+} from './locale/index.js';
 import {
 	getCreateQuery as getMaterialCreateQuery,
 	getEditQuery as getMaterialEditQuery,
@@ -63,6 +68,7 @@ import {
 	getSubMaterialChecksQuery,
 	getSubProductionChecksQuery,
 	getSubVenueChecksQuery,
+	getSurLocaleChecksQuery,
 	getSurPlaceChecksQuery
 } from './validation/index.js';
 import {
@@ -77,6 +83,7 @@ import { MODELS } from '../../utils/constants.js';
 const getCreateQueries = {
 	[MODELS.AWARD_CEREMONY]: getAwardCeremonyCreateQuery,
 	[MODELS.FESTIVAL]: getFestivalCreateQuery,
+	[MODELS.LOCALE]: getLocaleCreateQuery,
 	[MODELS.MATERIAL]: getMaterialCreateQuery,
 	[MODELS.PLACE]: getPlaceCreateQuery,
 	[MODELS.PRODUCTION]: getProductionCreateQuery,
@@ -87,6 +94,7 @@ const getCreateQueries = {
 const getEditQueries = {
 	[MODELS.AWARD_CEREMONY]: getAwardCeremonyEditQuery,
 	[MODELS.FESTIVAL]: getFestivalEditQuery,
+	[MODELS.LOCALE]: getLocaleEditQuery,
 	[MODELS.MATERIAL]: getMaterialEditQuery,
 	[MODELS.PLACE]: getPlaceEditQuery,
 	[MODELS.PRODUCTION]: getProductionEditQuery,
@@ -97,6 +105,7 @@ const getEditQueries = {
 const getUpdateQueries = {
 	[MODELS.AWARD_CEREMONY]: getAwardCeremonyUpdateQuery,
 	[MODELS.FESTIVAL]: getFestivalUpdateQuery,
+	[MODELS.LOCALE]: getLocaleUpdateQuery,
 	[MODELS.MATERIAL]: getMaterialUpdateQuery,
 	[MODELS.PLACE]: getPlaceUpdateQuery,
 	[MODELS.PRODUCTION]: getProductionUpdateQuery,
@@ -147,6 +156,7 @@ const validationQueries = {
 	getSubMaterialChecksQuery,
 	getSubProductionChecksQuery,
 	getSubVenueChecksQuery,
+	getSurLocaleChecksQuery,
 	getSurPlaceChecksQuery
 };
 

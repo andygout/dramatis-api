@@ -53,6 +53,12 @@ describe('Input validation failures: Locale instance', () => {
 					hasErrors: true,
 					errors: {
 						name: ['Value is too short']
+					},
+					surLocale: {
+						uuid: undefined,
+						name: '',
+						differentiator: '',
+						errors: {}
 					}
 				};
 
@@ -77,6 +83,12 @@ describe('Input validation failures: Locale instance', () => {
 					hasErrors: true,
 					errors: {
 						name: ['Value is too long']
+					},
+					surLocale: {
+						uuid: undefined,
+						name: '',
+						differentiator: '',
+						errors: {}
 					}
 				};
 
@@ -102,6 +114,113 @@ describe('Input validation failures: Locale instance', () => {
 					hasErrors: true,
 					errors: {
 						differentiator: ['Value is too long']
+					},
+					surLocale: {
+						uuid: undefined,
+						name: '',
+						differentiator: '',
+						errors: {}
+					}
+				};
+
+				assert.deepStrictEqual(toPlainObject(result), expectedResponseBody);
+			});
+		}
+	});
+
+	describe('sur-locale name value exceeds maximum limit', () => {
+		for (const method of methods) {
+			it(`assigns appropriate error (${method} method)`, async () => {
+				const instance = createInstance({
+					name: 'Hillside',
+					surLocale: {
+						name: ABOVE_MAX_LENGTH_STRING
+					}
+				});
+
+				const result = await instance[method]();
+
+				const expectedResponseBody = {
+					uuid: undefined,
+					name: 'Hillside',
+					differentiator: '',
+					hasErrors: true,
+					errors: {},
+					surLocale: {
+						uuid: undefined,
+						name: ABOVE_MAX_LENGTH_STRING,
+						differentiator: '',
+						errors: {
+							name: ['Value is too long']
+						}
+					}
+				};
+
+				assert.deepStrictEqual(toPlainObject(result), expectedResponseBody);
+			});
+		}
+	});
+
+	describe('sur-locale differentiator value exceeds maximum limit', () => {
+		for (const method of methods) {
+			it(`assigns appropriate error (${method} method)`, async () => {
+				const instance = createInstance({
+					name: 'Hillside',
+					surLocale: {
+						name: 'Hill',
+						differentiator: ABOVE_MAX_LENGTH_STRING
+					}
+				});
+
+				const result = await instance[method]();
+
+				const expectedResponseBody = {
+					uuid: undefined,
+					name: 'Hillside',
+					differentiator: '',
+					hasErrors: true,
+					errors: {},
+					surLocale: {
+						uuid: undefined,
+						name: 'Hill',
+						differentiator: ABOVE_MAX_LENGTH_STRING,
+						errors: {
+							differentiator: ['Value is too long']
+						}
+					}
+				};
+
+				assert.deepStrictEqual(toPlainObject(result), expectedResponseBody);
+			});
+		}
+	});
+
+	describe('locale instance assigns itself as the sur-locale', () => {
+		for (const method of methods) {
+			it(`assigns appropriate error (${method} method)`, async () => {
+				const instance = createInstance({
+					name: 'Hillside',
+					surLocale: {
+						name: 'Hillside'
+					}
+				});
+
+				const result = await instance[method]();
+
+				const expectedResponseBody = {
+					uuid: undefined,
+					name: 'Hillside',
+					differentiator: '',
+					hasErrors: true,
+					errors: {},
+					surLocale: {
+						uuid: undefined,
+						name: 'Hillside',
+						differentiator: '',
+						errors: {
+							name: ['Instance cannot form association with itself'],
+							differentiator: ['Instance cannot form association with itself']
+						}
 					}
 				};
 

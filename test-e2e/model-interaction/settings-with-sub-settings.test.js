@@ -60,11 +60,24 @@ const BROOKLYN_PLACE_UUID = 'BROOKLYN_PLACE_UUID';
 const MANHATTAN_PLACE_UUID = 'MANHATTAN_PLACE_UUID';
 const THE_BRONX_PLACE_UUID = 'THE_BRONX_PLACE_UUID';
 const CENTER_CITY_PLACE_UUID = 'CENTER_CITY_PLACE_UUID';
+const HOSPITAL_LOCALE_UUID = 'HOSPITAL_LOCALE_UUID';
+const HOSPITAL_WING_LOCALE_UUID = 'HOSPITAL_WING_LOCALE_UUID';
+const OPERATING_THEATRE_LOCALE_UUID = 'OPERATING_THEATRE_LOCALE_UUID';
+const HOSPITAL_WARD_LOCALE_UUID = 'HOSPITAL_WARD_LOCALE_UUID';
+const PATIENT_ROOM_LOCALE_UUID = 'PATIENT_ROOM_LOCALE_UUID';
+const HOTEL_LOCALE_UUID = 'HOTEL_LOCALE_UUID';
+const HOTEL_FLOOR_LOCALE_UUID = 'HOTEL_FLOOR_LOCALE_UUID';
+const HOTEL_SUITE_LOCALE_UUID = 'HOTEL_SUITE_LOCALE_UUID';
+const UNIVERSITY_CAMPUS_LOCALE_UUID = 'UNIVERSITY_CAMPUS_LOCALE_UUID';
+const UNIVERSITY_LIBRARY_LOCALE_UUID = 'UNIVERSITY_LIBRARY_LOCALE_UUID';
+const READING_ROOM_LOCALE_UUID = 'READING_ROOM_LOCALE_UUID';
+const THEATRE_LOCALE_UUID = 'THEATRE_LOCALE_UUID';
+const AUDITORIUM_LOCALE_UUID = 'AUDITORIUM_LOCALE_UUID';
+const THEATRE_BOX_LOCALE_UUID = 'THEATRE_BOX_LOCALE_UUID';
 const GRAULT_MATERIAL_UUID = 'GRAULT_MATERIAL_UUID';
 const BEATRICE_BAR_PERSON_UUID = 'BEATRICE_BAR_PERSON_UUID';
 const XIANYANG_PLACE_UUID = 'XIANYANG_PLACE_UUID';
 const AUDIENCE_HALL_LOCALE_UUID = 'AUDIENCE_HALL_LOCALE_UUID';
-const RIVERSIDE_LOCALE_UUID = 'RIVERSIDE_LOCALE_UUID';
 const GARPLY_MATERIAL_UUID = 'GARPLY_MATERIAL_UUID';
 const CONOR_CORGE_PERSON_UUID = 'CONOR_CORGE_PERSON_UUID';
 const STAGECRAFT_LTD_COMPANY_UUID = 'STAGECRAFT_LTD_COMPANY_UUID';
@@ -74,10 +87,6 @@ const NANYANG_PLACE_UUID = 'NANYANG_PLACE_UUID';
 const CITY_GATE_LOCALE_UUID = 'CITY_GATE_LOCALE_UUID';
 const LUOYANG_PLACE_UUID = 'LUOYANG_PLACE_UUID';
 const PALACE_LOCALE_UUID = 'PALACE_LOCALE_UUID';
-const RAILWAY_STATION_LOCALE_UUID = 'RAILWAY_STATION_LOCALE_UUID';
-const HOSPITAL_WARD_LOCALE_UUID = 'HOSPITAL_WARD_LOCALE_UUID';
-const UNIVERSITY_CAMPUS_LOCALE_UUID = 'UNIVERSITY_CAMPUS_LOCALE_UUID';
-const COURTYARD_LOCALE_UUID = 'COURTYARD_LOCALE_UUID';
 const WALDO_MATERIAL_UUID = 'WALDO_MATERIAL_UUID';
 const JANE_ROE_PERSON_UUID = 'JANE_ROE_PERSON_UUID';
 const MOTEL_ROOM_LOCALE_UUID = 'MOTEL_ROOM_LOCALE_UUID';
@@ -93,12 +102,8 @@ const POMPEII_PLACE_UUID = 'POMPEII_PLACE_UUID';
 const VILLA_LOCALE_UUID = 'VILLA_LOCALE_UUID';
 const EPHESUS_PLACE_UUID = 'EPHESUS_PLACE_UUID';
 const LIBRARY_LOCALE_UUID = 'LIBRARY_LOCALE_UUID';
-const CAFE_LOCALE_UUID = 'CAFE_LOCALE_UUID';
-const SUBWAY_PLATFORM_LOCALE_UUID = 'SUBWAY_PLATFORM_LOCALE_UUID';
-const OFFICE_LOCALE_UUID = 'OFFICE_LOCALE_UUID';
 const DINER_LOCALE_UUID = 'DINER_LOCALE_UUID';
 const BEACH_LOCALE_UUID = 'BEACH_LOCALE_UUID';
-const NIGHTCLUB_LOCALE_UUID = 'NIGHTCLUB_LOCALE_UUID';
 const XYZZY_MATERIAL_UUID = 'XYZZY_MATERIAL_UUID';
 const NOLA_PLACE_UUID = 'NOLA_PLACE_UUID';
 const SENATE_CHAMBER_LOCALE_UUID = 'SENATE_CHAMBER_LOCALE_UUID';
@@ -112,16 +117,11 @@ const OSTIA_PLACE_UUID = 'OSTIA_PLACE_UUID';
 const ROAD_LOCALE_UUID = 'ROAD_LOCALE_UUID';
 const CAPUA_PLACE_UUID = 'CAPUA_PLACE_UUID';
 const MARKET_LOCALE_UUID = 'MARKET_LOCALE_UUID';
-const DOCKYARD_LOCALE_UUID = 'DOCKYARD_LOCALE_UUID';
 const COURTHOUSE_LOCALE_UUID = 'COURTHOUSE_LOCALE_UUID';
 const DRAWING_ROOM_LOCALE_UUID = 'DRAWING_ROOM_LOCALE_UUID';
 const SCHOOL_CLASSROOM_LOCALE_UUID = 'SCHOOL_CLASSROOM_LOCALE_UUID';
-const GARDEN_LOCALE_UUID = 'GARDEN_LOCALE_UUID';
-const HOTEL_LOBBY_LOCALE_UUID = 'HOTEL_LOBBY_LOCALE_UUID';
-const OPERATING_THEATRE_LOCALE_UUID = 'OPERATING_THEATRE_LOCALE_UUID';
 const COUNTRY_HOUSE_LOCALE_UUID = 'COUNTRY_HOUSE_LOCALE_UUID';
 const HARBOUR_LOCALE_UUID = 'HARBOUR_LOCALE_UUID';
-const APARTMENT_LOCALE_UUID = 'APARTMENT_LOCALE_UUID';
 
 let twentiethCenturyTime;
 let nineteenSixtiesTime;
@@ -131,6 +131,10 @@ let unitedStatesOfAmericaPlace;
 let newYorkPlace;
 let newYorkCityPlace;
 let manhattanPlace;
+let hospitalLocale;
+let hospitalWingLocale;
+let hospitalWardLocale;
+let patientRoomLocale;
 let hanDynastyTime;
 let westernHanDynastyTime;
 let firstCenturyTime;
@@ -532,6 +536,112 @@ describe('Settings with sub-settings', () => {
 				}
 			});
 
+		await request(app).post('/locales').send({
+			name: 'Hospital'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Hospital wing',
+				surLocale: {
+					name: 'Hospital'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Operating theatre',
+				surLocale: {
+					name: 'Hospital wing'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Hospital ward',
+				surLocale: {
+					name: 'Hospital wing'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Patient room',
+				surLocale: {
+					name: 'Hospital ward'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Hotel'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Hotel floor',
+				surLocale: {
+					name: 'Hotel'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Hotel suite',
+				surLocale: {
+					name: 'Hotel floor'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'University campus'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'University library',
+				surLocale: {
+					name: 'University campus'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Reading room',
+				surLocale: {
+					name: 'University library'
+				}
+			});
+
+		await request(app).post('/locales').send({
+			name: 'Theatre'
+		});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Auditorium',
+				surLocale: {
+					name: 'Theatre'
+				}
+			});
+
+		await request(app)
+			.post('/locales')
+			.send({
+				name: 'Theatre box',
+				surLocale: {
+					name: 'Auditorium'
+				}
+			});
+
 		await request(app)
 			.post('/materials')
 			.send({
@@ -567,7 +677,7 @@ describe('Settings with sub-settings', () => {
 							name: 'United States of America'
 						},
 						locale: {
-							name: 'Riverside'
+							name: 'Hospital'
 						}
 					}
 				]
@@ -634,7 +744,7 @@ describe('Settings with sub-settings', () => {
 							name: 'New York'
 						},
 						locale: {
-							name: 'Railway station'
+							name: 'Hotel'
 						}
 					},
 					{
@@ -645,7 +755,7 @@ describe('Settings with sub-settings', () => {
 							name: 'New Jersey'
 						},
 						locale: {
-							name: 'Hospital ward'
+							name: 'University campus'
 						}
 					},
 					{
@@ -656,7 +766,7 @@ describe('Settings with sub-settings', () => {
 							name: 'New York'
 						},
 						locale: {
-							name: 'University campus'
+							name: 'Hospital wing'
 						}
 					},
 					{
@@ -667,7 +777,7 @@ describe('Settings with sub-settings', () => {
 							name: 'Pennsylvania'
 						},
 						locale: {
-							name: 'Courtyard'
+							name: 'Theatre'
 						}
 					}
 				]
@@ -802,7 +912,7 @@ describe('Settings with sub-settings', () => {
 							name: 'Newark'
 						},
 						locale: {
-							name: 'Café'
+							name: 'University library'
 						}
 					},
 					{
@@ -813,7 +923,7 @@ describe('Settings with sub-settings', () => {
 							name: 'New York City'
 						},
 						locale: {
-							name: 'Subway platform'
+							name: 'Hotel floor'
 						}
 					},
 					{
@@ -824,7 +934,7 @@ describe('Settings with sub-settings', () => {
 							name: 'New York City'
 						},
 						locale: {
-							name: 'Office'
+							name: 'Hospital ward'
 						}
 					},
 					{
@@ -857,7 +967,7 @@ describe('Settings with sub-settings', () => {
 							name: 'Philadelphia'
 						},
 						locale: {
-							name: 'Nightclub'
+							name: 'Auditorium'
 						}
 					},
 					{
@@ -964,7 +1074,7 @@ describe('Settings with sub-settings', () => {
 							name: 'The Ironbound'
 						},
 						locale: {
-							name: 'Dockyard'
+							name: 'Reading room'
 						}
 					},
 					{
@@ -1008,7 +1118,7 @@ describe('Settings with sub-settings', () => {
 							name: 'Brooklyn'
 						},
 						locale: {
-							name: 'Garden'
+							name: 'Hotel suite'
 						}
 					},
 					{
@@ -1019,7 +1129,7 @@ describe('Settings with sub-settings', () => {
 							name: 'Manhattan'
 						},
 						locale: {
-							name: 'Hotel lobby'
+							name: 'Patient room'
 						}
 					},
 					{
@@ -1063,7 +1173,7 @@ describe('Settings with sub-settings', () => {
 							name: 'Center City'
 						},
 						locale: {
-							name: 'Apartment'
+							name: 'Theatre box'
 						}
 					}
 				]
@@ -1084,6 +1194,14 @@ describe('Settings with sub-settings', () => {
 		newYorkCityPlace = await request(app).get(`/places/${NEW_YORK_CITY_PLACE_UUID}`);
 
 		manhattanPlace = await request(app).get(`/places/${MANHATTAN_PLACE_UUID}`);
+
+		hospitalLocale = await request(app).get(`/locales/${HOSPITAL_LOCALE_UUID}`);
+
+		hospitalWingLocale = await request(app).get(`/locales/${HOSPITAL_WING_LOCALE_UUID}`);
+
+		hospitalWardLocale = await request(app).get(`/locales/${HOSPITAL_WARD_LOCALE_UUID}`);
+
+		patientRoomLocale = await request(app).get(`/locales/${PATIENT_ROOM_LOCALE_UUID}`);
 
 		hanDynastyTime = await request(app).get(`/times/${HAN_DYNASTY_TIME_UUID}`);
 
@@ -1244,8 +1362,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: DOCKYARD_LOCALE_UUID,
-								name: 'Dockyard'
+								uuid: READING_ROOM_LOCALE_UUID,
+								name: 'Reading room'
 							}
 						},
 						{
@@ -1316,8 +1434,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -1334,8 +1452,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -1406,8 +1524,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: APARTMENT_LOCALE_UUID,
-								name: 'Apartment'
+								uuid: THEATRE_BOX_LOCALE_UUID,
+								name: 'Theatre box'
 							}
 						}
 					]
@@ -1529,8 +1647,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: RIVERSIDE_LOCALE_UUID,
-								name: 'Riverside'
+								uuid: HOSPITAL_LOCALE_UUID,
+								name: 'Hospital'
 							}
 						}
 					]
@@ -1570,8 +1688,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: CAFE_LOCALE_UUID,
-								name: 'Café'
+								uuid: UNIVERSITY_LIBRARY_LOCALE_UUID,
+								name: 'University library'
 							}
 						},
 						{
@@ -1588,8 +1706,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: SUBWAY_PLATFORM_LOCALE_UUID,
-								name: 'Subway platform'
+								uuid: HOTEL_FLOOR_LOCALE_UUID,
+								name: 'Hotel floor'
 							}
 						},
 						{
@@ -1606,8 +1724,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: OFFICE_LOCALE_UUID,
-								name: 'Office'
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
 							}
 						},
 						{
@@ -1660,8 +1778,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: NIGHTCLUB_LOCALE_UUID,
-								name: 'Nightclub'
+								uuid: AUDITORIUM_LOCALE_UUID,
+								name: 'Auditorium'
 							}
 						}
 					]
@@ -1706,8 +1824,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: RAILWAY_STATION_LOCALE_UUID,
-								name: 'Railway station'
+								uuid: HOTEL_LOCALE_UUID,
+								name: 'Hotel'
 							}
 						},
 						{
@@ -1724,8 +1842,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOSPITAL_WARD_LOCALE_UUID,
-								name: 'Hospital ward'
+								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
+								name: 'University campus'
 							}
 						},
 						{
@@ -1742,8 +1860,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
-								name: 'University campus'
+								uuid: HOSPITAL_WING_LOCALE_UUID,
+								name: 'Hospital wing'
 							}
 						},
 						{
@@ -1760,8 +1878,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: COURTYARD_LOCALE_UUID,
-								name: 'Courtyard'
+								uuid: THEATRE_LOCALE_UUID,
+								name: 'Theatre'
 							}
 						}
 					]
@@ -1939,8 +2057,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -1957,8 +2075,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -2052,8 +2170,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: SUBWAY_PLATFORM_LOCALE_UUID,
-								name: 'Subway platform'
+								uuid: HOTEL_FLOOR_LOCALE_UUID,
+								name: 'Hotel floor'
 							}
 						},
 						{
@@ -2070,8 +2188,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: OFFICE_LOCALE_UUID,
-								name: 'Office'
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
 							}
 						},
 						{
@@ -2152,8 +2270,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOSPITAL_WARD_LOCALE_UUID,
-								name: 'Hospital ward'
+								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
+								name: 'University campus'
 							}
 						},
 						{
@@ -2170,8 +2288,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
-								name: 'University campus'
+								uuid: HOSPITAL_WING_LOCALE_UUID,
+								name: 'Hospital wing'
 							}
 						}
 					]
@@ -2293,8 +2411,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -2311,8 +2429,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -2370,8 +2488,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: OFFICE_LOCALE_UUID,
-								name: 'Office'
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
 							}
 						},
 						{
@@ -2482,8 +2600,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -2500,8 +2618,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						}
 					]
@@ -2664,8 +2782,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: DOCKYARD_LOCALE_UUID,
-								name: 'Dockyard'
+								uuid: READING_ROOM_LOCALE_UUID,
+								name: 'Reading room'
 							}
 						},
 						{
@@ -2736,8 +2854,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -2754,8 +2872,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -2826,8 +2944,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: APARTMENT_LOCALE_UUID,
-								name: 'Apartment'
+								uuid: THEATRE_BOX_LOCALE_UUID,
+								name: 'Theatre box'
 							}
 						}
 					]
@@ -2949,8 +3067,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: RIVERSIDE_LOCALE_UUID,
-								name: 'Riverside'
+								uuid: HOSPITAL_LOCALE_UUID,
+								name: 'Hospital'
 							}
 						}
 					]
@@ -2990,8 +3108,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: CAFE_LOCALE_UUID,
-								name: 'Café'
+								uuid: UNIVERSITY_LIBRARY_LOCALE_UUID,
+								name: 'University library'
 							}
 						},
 						{
@@ -3008,8 +3126,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: SUBWAY_PLATFORM_LOCALE_UUID,
-								name: 'Subway platform'
+								uuid: HOTEL_FLOOR_LOCALE_UUID,
+								name: 'Hotel floor'
 							}
 						},
 						{
@@ -3026,8 +3144,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: OFFICE_LOCALE_UUID,
-								name: 'Office'
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
 							}
 						},
 						{
@@ -3080,8 +3198,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: NIGHTCLUB_LOCALE_UUID,
-								name: 'Nightclub'
+								uuid: AUDITORIUM_LOCALE_UUID,
+								name: 'Auditorium'
 							}
 						}
 					]
@@ -3126,8 +3244,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: RAILWAY_STATION_LOCALE_UUID,
-								name: 'Railway station'
+								uuid: HOTEL_LOCALE_UUID,
+								name: 'Hotel'
 							}
 						},
 						{
@@ -3144,8 +3262,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOSPITAL_WARD_LOCALE_UUID,
-								name: 'Hospital ward'
+								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
+								name: 'University campus'
 							}
 						},
 						{
@@ -3162,8 +3280,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
-								name: 'University campus'
+								uuid: HOSPITAL_WING_LOCALE_UUID,
+								name: 'Hospital wing'
 							}
 						},
 						{
@@ -3180,8 +3298,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: COURTYARD_LOCALE_UUID,
-								name: 'Courtyard'
+								uuid: THEATRE_LOCALE_UUID,
+								name: 'Theatre'
 							}
 						}
 					]
@@ -3359,8 +3477,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -3377,8 +3495,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -3472,8 +3590,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: SUBWAY_PLATFORM_LOCALE_UUID,
-								name: 'Subway platform'
+								uuid: HOTEL_FLOOR_LOCALE_UUID,
+								name: 'Hotel floor'
 							}
 						},
 						{
@@ -3490,8 +3608,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: OFFICE_LOCALE_UUID,
-								name: 'Office'
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
 							}
 						},
 						{
@@ -3572,8 +3690,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: RAILWAY_STATION_LOCALE_UUID,
-								name: 'Railway station'
+								uuid: HOTEL_LOCALE_UUID,
+								name: 'Hotel'
 							}
 						},
 						{
@@ -3590,8 +3708,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: UNIVERSITY_CAMPUS_LOCALE_UUID,
-								name: 'University campus'
+								uuid: HOSPITAL_WING_LOCALE_UUID,
+								name: 'Hospital wing'
 							}
 						}
 					]
@@ -3703,8 +3821,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: GARDEN_LOCALE_UUID,
-								name: 'Garden'
+								uuid: HOTEL_SUITE_LOCALE_UUID,
+								name: 'Hotel suite'
 							}
 						},
 						{
@@ -3721,8 +3839,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -3780,8 +3898,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: SUBWAY_PLATFORM_LOCALE_UUID,
-								name: 'Subway platform'
+								uuid: HOTEL_FLOOR_LOCALE_UUID,
+								name: 'Hotel floor'
 							}
 						},
 						{
@@ -3798,8 +3916,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: OFFICE_LOCALE_UUID,
-								name: 'Office'
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
 							}
 						}
 					]
@@ -3882,8 +4000,8 @@ describe('Settings with sub-settings', () => {
 							},
 							locale: {
 								model: 'LOCALE',
-								uuid: HOTEL_LOBBY_LOCALE_UUID,
-								name: 'Hotel lobby'
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
 							}
 						},
 						{
@@ -3909,6 +4027,646 @@ describe('Settings with sub-settings', () => {
 			];
 
 			const { materials } = manhattanPlace.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Hospital (locale)', () => {
+		it('includes no sur-locales as there are no broader locales available', async () => {
+			const expectedSurLocales = [];
+
+			const { surLocales } = hospitalLocale.body;
+
+			assert.deepEqual(surLocales, expectedSurLocales);
+		});
+
+		it('includes all descendent sub-locales', async () => {
+			const expectedSubLocales = [
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_WARD_LOCALE_UUID,
+					name: 'Hospital ward'
+				},
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_WING_LOCALE_UUID,
+					name: 'Hospital wing'
+				},
+				{
+					model: 'LOCALE',
+					uuid: OPERATING_THEATRE_LOCALE_UUID,
+					name: 'Operating theatre'
+				},
+				{
+					model: 'LOCALE',
+					uuid: PATIENT_ROOM_LOCALE_UUID,
+					name: 'Patient room'
+				}
+			];
+
+			const { subLocales } = hospitalLocale.body;
+
+			assert.deepEqual(subLocales, expectedSubLocales);
+		});
+
+		it('includes materials for which it and all its descendent sub-locales were a setting', async () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: XYZZY_MATERIAL_UUID,
+					name: 'Xyzzy',
+					format: 'play',
+					year: 2019,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CONOR_CORGE_PERSON_UUID,
+									name: 'Conor Corge'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: MAY_NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: 'May 1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MANHATTAN_PLACE_UUID,
+								name: 'Manhattan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
+							}
+						},
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: DECEMBER_NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: 'December 1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MANHATTAN_PLACE_UUID,
+								name: 'Manhattan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: OPERATING_THEATRE_LOCALE_UUID,
+								name: 'Operating theatre'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: GRAULT_MATERIAL_UUID,
+					name: 'Grault',
+					format: 'play',
+					year: 2016,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: BEATRICE_BAR_PERSON_UUID,
+									name: 'Beatrice Bar'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: TWENTIETH_CENTURY_TIME_UUID,
+								name: '20th century'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: UNITED_STATES_OF_AMERICA_PLACE_UUID,
+								name: 'United States of America'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: HOSPITAL_LOCALE_UUID,
+								name: 'Hospital'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: PLUGH_MATERIAL_UUID,
+					name: 'Plugh',
+					format: 'play',
+					year: 2015,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'COMPANY',
+									uuid: STAGECRAFT_LTD_COMPANY_UUID,
+									name: 'Stagecraft Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: '1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: NEW_YORK_CITY_PLACE_UUID,
+								name: 'New York City'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: GARPLY_MATERIAL_UUID,
+					name: 'Garply',
+					format: 'play',
+					year: 2014,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CONOR_CORGE_PERSON_UUID,
+									name: 'Conor Corge'
+								},
+								{
+									model: 'COMPANY',
+									uuid: STAGECRAFT_LTD_COMPANY_UUID,
+									name: 'Stagecraft Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_SIXTIES_TIME_UUID,
+								name: '1960s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: NEW_YORK_PLACE_UUID,
+								name: 'New York'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: HOSPITAL_WING_LOCALE_UUID,
+								name: 'Hospital wing'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = hospitalLocale.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Hospital wing (locale)', () => {
+		it('includes sur-locales', async () => {
+			const expectedSurLocales = [
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_LOCALE_UUID,
+					name: 'Hospital'
+				}
+			];
+
+			const { surLocales } = hospitalWingLocale.body;
+
+			assert.deepEqual(surLocales, expectedSurLocales);
+		});
+
+		it('includes all descendent sub-locales', async () => {
+			const expectedSubLocales = [
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_WARD_LOCALE_UUID,
+					name: 'Hospital ward'
+				},
+				{
+					model: 'LOCALE',
+					uuid: OPERATING_THEATRE_LOCALE_UUID,
+					name: 'Operating theatre'
+				},
+				{
+					model: 'LOCALE',
+					uuid: PATIENT_ROOM_LOCALE_UUID,
+					name: 'Patient room'
+				}
+			];
+
+			const { subLocales } = hospitalWingLocale.body;
+
+			assert.deepEqual(subLocales, expectedSubLocales);
+		});
+
+		it('includes materials for which it and all its descendent sub-locales were a setting', async () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: XYZZY_MATERIAL_UUID,
+					name: 'Xyzzy',
+					format: 'play',
+					year: 2019,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CONOR_CORGE_PERSON_UUID,
+									name: 'Conor Corge'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: MAY_NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: 'May 1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MANHATTAN_PLACE_UUID,
+								name: 'Manhattan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
+							}
+						},
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: DECEMBER_NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: 'December 1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MANHATTAN_PLACE_UUID,
+								name: 'Manhattan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: OPERATING_THEATRE_LOCALE_UUID,
+								name: 'Operating theatre'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: PLUGH_MATERIAL_UUID,
+					name: 'Plugh',
+					format: 'play',
+					year: 2015,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'COMPANY',
+									uuid: STAGECRAFT_LTD_COMPANY_UUID,
+									name: 'Stagecraft Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: '1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: NEW_YORK_CITY_PLACE_UUID,
+								name: 'New York City'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: GARPLY_MATERIAL_UUID,
+					name: 'Garply',
+					format: 'play',
+					year: 2014,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CONOR_CORGE_PERSON_UUID,
+									name: 'Conor Corge'
+								},
+								{
+									model: 'COMPANY',
+									uuid: STAGECRAFT_LTD_COMPANY_UUID,
+									name: 'Stagecraft Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_SIXTIES_TIME_UUID,
+								name: '1960s'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: NEW_YORK_PLACE_UUID,
+								name: 'New York'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: HOSPITAL_WING_LOCALE_UUID,
+								name: 'Hospital wing'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = hospitalWingLocale.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Hospital ward (locale)', () => {
+		it('includes all ancestor sur-locales', async () => {
+			const expectedSurLocales = [
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_LOCALE_UUID,
+					name: 'Hospital'
+				},
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_WING_LOCALE_UUID,
+					name: 'Hospital wing'
+				}
+			];
+
+			const { surLocales } = hospitalWardLocale.body;
+
+			assert.deepEqual(surLocales, expectedSurLocales);
+		});
+
+		it('includes sub-locales', async () => {
+			const expectedSubLocales = [
+				{
+					model: 'LOCALE',
+					uuid: PATIENT_ROOM_LOCALE_UUID,
+					name: 'Patient room'
+				}
+			];
+
+			const { subLocales } = hospitalWardLocale.body;
+
+			assert.deepEqual(subLocales, expectedSubLocales);
+		});
+
+		it('includes materials for which it and its sub-locales were a setting', async () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: XYZZY_MATERIAL_UUID,
+					name: 'Xyzzy',
+					format: 'play',
+					year: 2019,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CONOR_CORGE_PERSON_UUID,
+									name: 'Conor Corge'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: MAY_NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: 'May 1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MANHATTAN_PLACE_UUID,
+								name: 'Manhattan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
+							}
+						}
+					]
+				},
+				{
+					model: 'MATERIAL',
+					uuid: PLUGH_MATERIAL_UUID,
+					name: 'Plugh',
+					format: 'play',
+					year: 2015,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'COMPANY',
+									uuid: STAGECRAFT_LTD_COMPANY_UUID,
+									name: 'Stagecraft Ltd'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: '1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: NEW_YORK_CITY_PLACE_UUID,
+								name: 'New York City'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: HOSPITAL_WARD_LOCALE_UUID,
+								name: 'Hospital ward'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = hospitalWardLocale.body;
+
+			assert.deepEqual(materials, expectedMaterials);
+		});
+	});
+
+	describe('Patient room (locale)', () => {
+		it('includes all ancestor sur-locales', async () => {
+			const expectedSurLocales = [
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_LOCALE_UUID,
+					name: 'Hospital'
+				},
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_WARD_LOCALE_UUID,
+					name: 'Hospital ward'
+				},
+				{
+					model: 'LOCALE',
+					uuid: HOSPITAL_WING_LOCALE_UUID,
+					name: 'Hospital wing'
+				}
+			];
+
+			const { surLocales } = patientRoomLocale.body;
+
+			assert.deepEqual(surLocales, expectedSurLocales);
+		});
+
+		it('includes no sub-locales as there are no narrower locales', async () => {
+			const expectedSubLocales = [];
+
+			const { subLocales } = patientRoomLocale.body;
+
+			assert.deepEqual(subLocales, expectedSubLocales);
+		});
+
+		it('includes materials for which it was a setting', async () => {
+			const expectedMaterials = [
+				{
+					model: 'MATERIAL',
+					uuid: XYZZY_MATERIAL_UUID,
+					name: 'Xyzzy',
+					format: 'play',
+					year: 2019,
+					surMaterial: null,
+					writingCredits: [
+						{
+							model: 'WRITING_CREDIT',
+							name: 'by',
+							entities: [
+								{
+									model: 'PERSON',
+									uuid: CONOR_CORGE_PERSON_UUID,
+									name: 'Conor Corge'
+								}
+							]
+						}
+					],
+					settings: [
+						{
+							model: 'SETTING',
+							time: {
+								model: 'TIME',
+								uuid: MAY_NINETEEN_SIXTY_FIVE_TIME_UUID,
+								name: 'May 1965'
+							},
+							place: {
+								model: 'PLACE',
+								uuid: MANHATTAN_PLACE_UUID,
+								name: 'Manhattan'
+							},
+							locale: {
+								model: 'LOCALE',
+								uuid: PATIENT_ROOM_LOCALE_UUID,
+								name: 'Patient room'
+							}
+						}
+					]
+				}
+			];
+
+			const { materials } = patientRoomLocale.body;
 
 			assert.deepEqual(materials, expectedMaterials);
 		});
