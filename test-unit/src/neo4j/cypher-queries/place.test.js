@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import * as cypherQueriesVenue from '../../../../src/neo4j/cypher-queries/place/index.js';
+import * as cypherQueriesPlace from '../../../../src/neo4j/cypher-queries/place/index.js';
 import removeExcessWhitespace from '../../../test-helpers/remove-excess-whitespace.js';
 
 describe('Cypher Queries Place module', () => {
 	describe('getCreateQuery function', () => {
 		it('returns requisite query', () => {
-			const result = cypherQueriesVenue.getCreateQuery();
+			const result = cypherQueriesPlace.getCreateQuery();
 
 			const compactedResult = removeExcessWhitespace(result);
 
@@ -40,7 +40,7 @@ describe('Cypher Queries Place module', () => {
 
 	describe('getUpdateQuery function', () => {
 		it('returns requisite query', () => {
-			const result = cypherQueriesVenue.getUpdateQuery();
+			const result = cypherQueriesPlace.getUpdateQuery();
 
 			const compactedResult = removeExcessWhitespace(result);
 
