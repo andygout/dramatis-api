@@ -1145,7 +1145,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 	});
 
 	describe('The Shire (place)', () => {
-		it("includes in its and its contained sub-places' material data the writers and rights grantors of the material", () => {
+		it("includes in its and its sub-places' material data the writers and rights grantors of the material", () => {
 			const expectedMaterials = [
 				{
 					model: 'MATERIAL',

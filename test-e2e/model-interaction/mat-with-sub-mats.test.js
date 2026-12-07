@@ -1051,7 +1051,7 @@ describe('Material with sub-materials', () => {
 	});
 
 	describe('Russia (place)', () => {
-		it('includes materials for which it and its contained sub-places were a setting, including the sur-material where applicable', () => {
+		it('includes materials for which it and its sub-places were a setting, including the sur-material where applicable', () => {
 			const expectedMaterials = [
 				{
 					model: 'MATERIAL',

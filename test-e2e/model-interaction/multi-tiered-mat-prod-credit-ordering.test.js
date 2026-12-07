@@ -7730,7 +7730,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 	});
 
 	describe('Central Asia (place)', () => {
-		it('includes materials for which it and its contained sub-places were a setting, including the sur-material and sur-sur-material as separate credits (ordered sub to sur ascending)', () => {
+		it('includes materials for which it and its sub-places were a setting, including the sur-material and sur-sur-material as separate credits (ordered sub to sur ascending)', () => {
 			const expectedMaterials = [
 				{
 					model: 'MATERIAL',

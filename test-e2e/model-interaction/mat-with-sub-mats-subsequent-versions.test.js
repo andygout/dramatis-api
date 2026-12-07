@@ -1503,7 +1503,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 	});
 
 	describe('Peloponnese (place)', () => {
-		it("includes in its and its contained sub-places' material data the writers and (for subsequent versions) original version writers of the material", () => {
+		it("includes in its and its sub-places' material data the writers and (for subsequent versions) original version writers of the material", () => {
 			const expectedMaterials = [
 				{
 					model: 'MATERIAL',

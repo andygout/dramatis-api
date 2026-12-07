@@ -1710,7 +1710,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 	});
 
 	describe('Tower Liberty (place)', () => {
-		it("includes in its and its contained sub-places' material data the writers of the material and its source material (with corresponding sur-material)", () => {
+		it("includes in its and its sub-places' material data the writers of the material and its source material (with corresponding sur-material)", () => {
 			const expectedMaterials = [
 				{
 					model: 'MATERIAL',
