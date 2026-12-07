@@ -7,8 +7,7 @@ const __dirname = path.dirname(__filename); // eslint-disable-line no-underscore
 
 import jsonlint from 'jsonlint';
 
-import localesQuery from './seed-queries/locales.js';
-import placesQuery from './seed-queries/places.js';
+import { getSeedLocalesBatchQuery, getSeedPlacesBatchQuery } from './seed-batch-queries/index.js';
 import { getDriver } from '../src/neo4j/get-driver.js';
 import { neo4jQuery } from '../src/neo4j/query.js';
 
@@ -23,6 +22,11 @@ const PLURALISED_MODEL_TO_EMOJI_MAP = {
 	productions: '🎭',
 	times: '🕰',
 	venues: '🏛️'
+};
+
+const PLURALISED_MODEL_TO_SEED_BATCH_QUERY_MAP = {
+	locales: getSeedLocalesBatchQuery,
+	places: getSeedPlacesBatchQuery
 };
 
 const PAUSE_DURATION_IN_MILLISECONDS = 500;
@@ -104,6 +108,23 @@ async function seedInstances(pluralisedModel) {
 	return;
 }
 
+async function runSeedingBatchQuery(pluralisedModel) {
+	const modelEmoji = PLURALISED_MODEL_TO_EMOJI_MAP[pluralisedModel];
+
+	// eslint-disable-next-line no-console
+	console.log(`🟢 Seeding Neo4j database: ${modelEmoji} Commenced sowing ${pluralisedModel} seeds`);
+
+	await neo4jQuery(
+		{ query: PLURALISED_MODEL_TO_SEED_BATCH_QUERY_MAP[pluralisedModel]() },
+		{ isOptionalResult: true }
+	);
+
+	// eslint-disable-next-line no-console
+	console.log(`✔️  Seeding Neo4j database: ${modelEmoji} Finished sowing ${pluralisedModel} seeds`);
+
+	return;
+}
+
 async function seedDatabase() {
 	// eslint-disable-next-line no-console
 	console.log('🟢 Seeding Neo4j database: Commenced');
@@ -114,21 +135,9 @@ async function seedDatabase() {
 
 	await seedInstances('times');
 
-	// eslint-disable-next-line no-console
-	console.log(`🟢 Seeding Neo4j database: ${PLURALISED_MODEL_TO_EMOJI_MAP['places']} Commenced sowing place seeds`);
+	await runSeedingBatchQuery('places');
 
-	await neo4jQuery({ query: placesQuery() }, { isOptionalResult: true });
-
-	// eslint-disable-next-line no-console
-	console.log(`✔️  Seeding Neo4j database: ${PLURALISED_MODEL_TO_EMOJI_MAP['places']} Place seeds sown`);
-
-	// eslint-disable-next-line no-console
-	console.log(`🟢 Seeding Neo4j database: ${PLURALISED_MODEL_TO_EMOJI_MAP['locales']} Commenced sowing locale seeds`);
-
-	await neo4jQuery({ query: localesQuery() }, { isOptionalResult: true });
-
-	// eslint-disable-next-line no-console
-	console.log(`✔️  Seeding Neo4j database: ${PLURALISED_MODEL_TO_EMOJI_MAP['locales']} Locale seeds sown`);
+	await runSeedingBatchQuery('locales');
 
 	await seedInstances('materials');
 
