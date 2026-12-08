@@ -4,7 +4,7 @@ export default () => `
 	CALL (company) {
 		OPTIONAL MATCH path=(company)
 			<-[:HAS_WRITING_ENTITY*0..1]-(creditingMaterial)-[:HAS_SUB_MATERIAL*0..2]-(nominatedMaterial)
-			<-[nomineeRel:HAS_NOMINEE]-(category:AwardCeremonyCategory)
+			<-[nomineeRel:HAS_NOMINEE]-(nomination:Nomination)<-[:HAS_NOMINATION]-(category:AwardCeremonyCategory)
 			<-[categoryRel:PRESENTS_CATEGORY]-(ceremony:AwardCeremony)
 			WHERE
 				(NONE(rel IN RELATIONSHIPS(path)
@@ -14,39 +14,33 @@ export default () => `
 						(company)
 						<-[:HAS_WRITING_ENTITY]-(:Material)
 						<-[:SUBSEQUENT_VERSION_OF]-(:Material)-[:HAS_SUB_MATERIAL*0..2]-(:Material)
-						<-[:HAS_NOMINEE]-(category)
+						<-[:HAS_NOMINEE]-(:Nomination)<-[:HAS_NOMINATION]-(category)
 					)
 				) AND (
 					(creditingMaterial)-[:HAS_SUB_MATERIAL*0..2]->(nominatedMaterial) OR
 					(creditingMaterial)<-[:HAS_SUB_MATERIAL*0..2]-(nominatedMaterial)
 				)
 
-		WITH company, nomineeRel, category, categoryRel, ceremony
+		WITH company, nomination, nomineeRel, category, categoryRel, ceremony
 
-		UNWIND (CASE WHEN nomineeRel IS NOT NULL AND nomineeRel.nominatedMemberUuids IS NOT NULL
+		UNWIND (CASE WHEN nomination IS NOT NULL AND nomineeRel.nominatedMemberUuids IS NOT NULL
 			THEN nomineeRel.nominatedMemberUuids
 			ELSE [null]
 		END) AS nominatedMemberUuid
 
-			OPTIONAL MATCH (category)-[nominatedMemberRel:HAS_NOMINEE]->
+			OPTIONAL MATCH (category)-[:HAS_NOMINATION]->(nomination)-[nominatedMemberRel:HAS_NOMINEE]->
 				(nominatedMember:Person { uuid: nominatedMemberUuid })
-				WHERE
-					nomineeRel.nominationPosition IS NULL OR
-					nomineeRel.nominationPosition = nominatedMemberRel.nominationPosition
 
-			WITH company, nomineeRel, category, categoryRel, ceremony, nominatedMember
+			WITH company, nomination, nomineeRel, category, categoryRel, ceremony, nominatedMember
 				ORDER BY nominatedMemberRel.memberPosition
 
-			WITH company, nomineeRel, category, categoryRel, ceremony,
+			WITH company, nomination, nomineeRel, category, categoryRel, ceremony,
 				COLLECT(nominatedMember { model: 'PERSON', .uuid, .name }) AS nominatedMembers
 
-		OPTIONAL MATCH (category)-[coNominatedEntityRel:HAS_NOMINEE]->(coNominatedEntity:Person|Company)
+		OPTIONAL MATCH (category)-[:HAS_NOMINATION]->
+			(nomination)-[coNominatedEntityRel:HAS_NOMINEE]->(coNominatedEntity:Person|Company)
 			WHERE
 				coNominatedEntityRel.nominatedCompanyUuid IS NULL AND
-				(
-					nomineeRel.nominationPosition IS NULL OR
-					nomineeRel.nominationPosition = coNominatedEntityRel.nominationPosition
-				) AND
 				coNominatedEntity.uuid <> company.uuid
 
 		UNWIND (CASE WHEN coNominatedEntityRel IS NOT NULL AND coNominatedEntityRel.nominatedMemberUuids IS NOT NULL
@@ -54,14 +48,13 @@ export default () => `
 			ELSE [null]
 		END) AS coNominatedCompanyNominatedMemberUuid
 
-			OPTIONAL MATCH (category)-[coNominatedCompanyNominatedMemberRel:HAS_NOMINEE]->
+			OPTIONAL MATCH (category)-[:HAS_NOMINATION]->
+				(nomination)-[coNominatedCompanyNominatedMemberRel:HAS_NOMINEE]->
 				(coNominatedCompanyNominatedMember:Person { uuid: coNominatedCompanyNominatedMemberUuid })
-				WHERE
-					coNominatedEntityRel.nominationPosition IS NULL OR
-					coNominatedEntityRel.nominationPosition = coNominatedCompanyNominatedMemberRel.nominationPosition
 
 			WITH
 				nominatedMembers,
+				nomination,
 				nomineeRel,
 				category,
 				categoryRel,
@@ -71,13 +64,21 @@ export default () => `
 				coNominatedCompanyNominatedMember
 				ORDER BY coNominatedCompanyNominatedMemberRel.memberPosition
 
-			WITH nominatedMembers, nomineeRel, category, categoryRel, ceremony, coNominatedEntityRel, coNominatedEntity,
+			WITH
+				nominatedMembers,
+				nomination,
+				nomineeRel,
+				category,
+				categoryRel,
+				ceremony,
+				coNominatedEntityRel,
+				coNominatedEntity,
 				COLLECT(coNominatedCompanyNominatedMember {
 					model: 'PERSON', .uuid, .name
 				}) AS coNominatedCompanyNominatedMembers
 				ORDER BY coNominatedEntityRel.entityPosition
 
-		WITH nominatedMembers, nomineeRel, category, categoryRel, ceremony,
+		WITH nominatedMembers, nomination, nomineeRel, category, categoryRel, ceremony,
 			COLLECT(
 				CASE WHEN coNominatedEntity IS NULL
 					THEN null
@@ -90,16 +91,14 @@ export default () => `
 				END
 			) AS coNominatedEntities
 
-		WITH nominatedMembers, nomineeRel, category, categoryRel, ceremony,
+		WITH nominatedMembers, nomination, nomineeRel, category, categoryRel, ceremony,
 			[coNominatedEntity IN coNominatedEntities | CASE coNominatedEntity.model WHEN 'COMPANY'
 				THEN coNominatedEntity
 				ELSE coNominatedEntity { .model, .uuid, .name }
 			END] AS coNominatedEntities
 
-		OPTIONAL MATCH (category)-[nominatedProductionRel:HAS_NOMINEE]->(nominatedProduction:Production)
-			WHERE
-				nomineeRel.nominationPosition IS NULL OR
-				nomineeRel.nominationPosition = nominatedProductionRel.nominationPosition
+		OPTIONAL MATCH (category)-[:HAS_NOMINATION]->
+			(nomination)-[nominatedProductionRel:HAS_NOMINEE]->(nominatedProduction:Production)
 
 		OPTIONAL MATCH (nominatedProduction)-[:PLAYS_AT]->(venue:Venue)
 
@@ -110,6 +109,7 @@ export default () => `
 		OPTIONAL MATCH (surProduction)<-[:HAS_SUB_PRODUCTION]-(surSurProduction:Production)
 
 		WITH
+			nomination,
 			nomineeRel,
 			category,
 			categoryRel,
@@ -124,7 +124,7 @@ export default () => `
 			surSurProduction
 			ORDER BY nominatedProductionRel.productionPosition
 
-		WITH nomineeRel, category, categoryRel, ceremony, nominatedMembers, coNominatedEntities,
+		WITH nomination, nomineeRel, category, categoryRel, ceremony, nominatedMembers, coNominatedEntities,
 			COLLECT(
 				CASE WHEN nominatedProduction IS NULL
 					THEN null
@@ -162,12 +162,11 @@ export default () => `
 				END
 			) AS nominatedProductions
 
-		OPTIONAL MATCH (category)-[nominatedMaterialRel:HAS_NOMINEE]->(nominatedMaterial:Material)
-			WHERE
-				nomineeRel.nominationPosition IS NULL OR
-				nomineeRel.nominationPosition = nominatedMaterialRel.nominationPosition
+		OPTIONAL MATCH (category)-[:HAS_NOMINATION]->
+			(nomination)-[nominatedMaterialRel:HAS_NOMINEE]->(nominatedMaterial:Material)
 
 		WITH
+			nomination,
 			nomineeRel,
 			category,
 			categoryRel,
@@ -183,7 +182,15 @@ export default () => `
 
 		OPTIONAL MATCH (nominatedSurMaterial)<-[:HAS_SUB_MATERIAL]-(nominatedSurSurMaterial:Material)
 
-		WITH nomineeRel, category, categoryRel, ceremony, nominatedMembers, coNominatedEntities, nominatedProductions,
+		WITH
+			nomination,
+			nomineeRel,
+			category,
+			categoryRel,
+			ceremony,
+			nominatedMembers,
+			coNominatedEntities,
+			nominatedProductions,
 			COLLECT(
 				CASE WHEN nominatedMaterial IS NULL
 					THEN null
@@ -208,15 +215,15 @@ export default () => `
 					}
 				END
 			) AS nominatedMaterials
-			ORDER BY nomineeRel.nominationPosition
+			ORDER BY nomination.position
 
 		WITH category, categoryRel, ceremony,
 			COLLECT({
 				model: 'NOMINATION',
-				isWinner: COALESCE(nomineeRel.isWinner, false),
+				isWinner: COALESCE(nomination.isWinner, false),
 				type: COALESCE(
-					nomineeRel.customType,
-					CASE WHEN nomineeRel.isWinner THEN 'Winner' ELSE 'Nomination' END
+					nomination.customType,
+					CASE WHEN nomination.isWinner THEN 'Winner' ELSE 'Nomination' END
 				),
 				members: nominatedMembers,
 				coEntities: coNominatedEntities,

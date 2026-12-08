@@ -14,7 +14,7 @@ export default () => `
 	CALL (ceremony) {
 		OPTIONAL MATCH (ceremony)-[categoryRel:PRESENTS_CATEGORY]->(category:AwardCeremonyCategory)
 
-		OPTIONAL MATCH (category)-[nomineeRel:HAS_NOMINEE]->(nominee)
+		OPTIONAL MATCH (category)-[:HAS_NOMINATION]->(nomination:Nomination)-[nomineeRel:HAS_NOMINEE]->(nominee)
 			WHERE
 				(nominee:Person AND nomineeRel.nominatedCompanyUuid IS NULL) OR
 				nominee:Company OR
@@ -30,6 +30,7 @@ export default () => `
 		WITH
 			categoryRel,
 			category,
+			nomination,
 			nomineeRel,
 			nominee,
 			entityRel,
@@ -41,6 +42,7 @@ export default () => `
 		WITH
 			categoryRel,
 			category,
+			nomination,
 			nomineeRel,
 			nominee,
 			entityRel,
@@ -53,7 +55,7 @@ export default () => `
 				END
 			) AS sourceMaterialWriters
 
-		WITH categoryRel, category, nomineeRel, nominee, entityRel, entity,
+		WITH categoryRel, category, nomination, nomineeRel, nominee, entityRel, entity,
 			COLLECT(
 				CASE SIZE(sourceMaterialWriters) WHEN 0
 					THEN null
@@ -73,6 +75,7 @@ export default () => `
 		WITH
 			categoryRel,
 			category,
+			nomination,
 			nomineeRel,
 			nominee,
 			entityRel.credit AS writingCreditName,
@@ -102,7 +105,7 @@ export default () => `
 				END
 			) AS entities
 
-		WITH categoryRel, category, nomineeRel, nominee, writingCreditName,
+		WITH categoryRel, category, nomination, nomineeRel, nominee, writingCreditName,
 			[entity IN entities | CASE entity.model WHEN 'MATERIAL'
 				THEN entity
 				ELSE entity { .model, .uuid, .name }
@@ -115,6 +118,7 @@ export default () => `
 		WITH
 			categoryRel,
 			category,
+			nomination,
 			nomineeRel,
 			nominee,
 			CASE WHEN surMaterial IS NULL
@@ -148,7 +152,7 @@ export default () => `
 
 		OPTIONAL MATCH (surProduction)<-[:HAS_SUB_PRODUCTION]-(surSurProduction:Production)
 
-		WITH categoryRel, category, nomineeRel,
+		WITH categoryRel, category, nomination, nomineeRel,
 			COLLECT(nominee {
 				model: TOUPPER(HEAD(LABELS(nominee))),
 				.uuid,
@@ -156,6 +160,9 @@ export default () => `
 				.startDate,
 				.endDate,
 				nominatedMemberUuids: nomineeRel.nominatedMemberUuids,
+				entityPosition: nomineeRel.entityPosition,
+				productionPosition: nomineeRel.productionPosition,
+				materialPosition: nomineeRel.materialPosition,
 				venue: CASE WHEN venue IS NULL
 					THEN null
 					ELSE venue {
@@ -190,31 +197,28 @@ export default () => `
 
 			UNWIND (COALESCE(nominee.nominatedMemberUuids, [null])) AS nominatedMemberUuid
 
-				OPTIONAL MATCH (category)-[nominatedMemberRel:HAS_NOMINEE]->
+				OPTIONAL MATCH (category)-[:HAS_NOMINATION]->(nomination)-[nominatedMemberRel:HAS_NOMINEE]->
 					(nominatedMember:Person { uuid: nominatedMemberUuid })
-					WHERE
-						nomineeRel.nominationPosition IS NULL OR
-						nomineeRel.nominationPosition = nominatedMemberRel.nominationPosition
 
-				WITH categoryRel, category, nomineeRel, nominee, nominatedMember
+				WITH categoryRel, category, nomination, nominee, nominatedMember
 					ORDER BY nominatedMemberRel.memberPosition
 
-				WITH categoryRel, category, nomineeRel, nominee,
+				WITH categoryRel, category, nomination, nominee,
 					COLLECT(nominatedMember { model: 'PERSON', .uuid, .name }) AS nominatedMembers
 
-		WITH categoryRel, category, nomineeRel, nominee, nominatedMembers
+		WITH categoryRel, category, nomination, nominee, nominatedMembers
 			ORDER BY
-				nomineeRel.nominationPosition,
-				nomineeRel.entityPosition,
-				nomineeRel.productionPosition,
-				nomineeRel.materialPosition
+				nomination.position,
+				nominee.entityPosition,
+				nominee.productionPosition,
+				nominee.materialPosition
 
 		WITH
 			categoryRel,
 			category,
-			nomineeRel.nominationPosition AS nominationPosition,
-			nomineeRel.isWinner AS isWinner,
-			nomineeRel.customType AS customType,
+			nomination.position AS nominationPosition,
+			nomination.isWinner AS isWinner,
+			nomination.customType AS customType,
 			COLLECT(
 				CASE WHEN nominee IS NULL
 					THEN null

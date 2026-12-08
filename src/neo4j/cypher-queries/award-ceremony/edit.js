@@ -5,14 +5,14 @@ export default () => `
 
 	OPTIONAL MATCH (ceremony)-[categoryRel:PRESENTS_CATEGORY]->(category:AwardCeremonyCategory)
 
-	OPTIONAL MATCH (category)-[nomineeRel:HAS_NOMINEE]->(nominee)
+	OPTIONAL MATCH (category)-[:HAS_NOMINATION]->(nomination:Nomination)-[nomineeRel:HAS_NOMINEE]->(nominee)
 		WHERE
 			(nominee:Person AND nomineeRel.nominatedCompanyUuid IS NULL) OR
 			nominee:Company OR
 			nominee:Production OR
 			nominee:Material
 
-	WITH ceremony, award, categoryRel, category, nomineeRel,
+	WITH ceremony, award, categoryRel, category, nomination, nomineeRel,
 		COLLECT(nominee {
 			model: TOUPPER(HEAD(LABELS(nominee))),
 			.uuid,
@@ -25,21 +25,18 @@ export default () => `
 
 		UNWIND (COALESCE(nominee.nominatedMemberUuids, [null])) AS nominatedMemberUuid
 
-			OPTIONAL MATCH (category)-[nominatedMemberRel:HAS_NOMINEE]->
+			OPTIONAL MATCH (category)-[:HAS_NOMINATION]->(nomination)-[nominatedMemberRel:HAS_NOMINEE]->
 				(nominatedMember:Person { uuid: nominatedMemberUuid })
-				WHERE
-					nomineeRel.nominationPosition IS NULL OR
-					nomineeRel.nominationPosition = nominatedMemberRel.nominationPosition
 
-			WITH ceremony, award, categoryRel, category, nomineeRel, nominee, nominatedMember
+			WITH ceremony, award, categoryRel, category, nomination, nomineeRel, nominee, nominatedMember
 				ORDER BY nominatedMemberRel.memberPosition
 
-			WITH ceremony, award, categoryRel, category, nomineeRel, nominee,
+			WITH ceremony, award, categoryRel, category, nomination, nomineeRel, nominee,
 				COLLECT(nominatedMember { .name, .differentiator }) + [{}] AS nominatedMembers
 
-	WITH ceremony, award, categoryRel, category, nomineeRel, nominee, nominatedMembers
+	WITH ceremony, award, categoryRel, category, nomination, nomineeRel, nominee, nominatedMembers
 		ORDER BY
-			nomineeRel.nominationPosition,
+			nomination.position,
 			nomineeRel.entityPosition,
 			nomineeRel.productionPosition,
 			nomineeRel.materialPosition
@@ -49,9 +46,9 @@ export default () => `
 		award,
 		categoryRel,
 		category,
-		nomineeRel.nominationPosition AS nominationPosition,
-		nomineeRel.isWinner AS isWinner,
-		nomineeRel.customType AS customType,
+		nomination.position AS nominationPosition,
+		nomination.isWinner AS isWinner,
+		nomination.customType AS customType,
 		COLLECT(
 			CASE WHEN nominee IS NULL
 				THEN null

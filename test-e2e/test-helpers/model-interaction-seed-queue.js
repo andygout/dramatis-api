@@ -46,6 +46,11 @@ const replaceQueryParamsWithRowProperties = (query) =>
 
 const preserveRowAcrossWithClauses = (query) =>
 	query
+		.replace(/^(\s*(?:OPTIONAL\s+)?CALL\s*\()([^)]*)(\)\s*\{)/gm, (match, prefix, variables, suffix) => {
+			const importedVariables = variables.split(',').map((variable) => variable.trim());
+
+			return importedVariables.includes('row') ? match : `${prefix}row, ${variables}${suffix}`;
+		})
 		.replace(/^(\s*)WITH DISTINCT\s+/gm, '$1WITH DISTINCT row, ')
 		.replace(/^(\s*)WITH\s*$/gm, '$1WITH\n$1\trow,')
 		.replace(/^(\s*)WITH\s+(?!row\b|DISTINCT row\b)/gm, '$1WITH row, ');
