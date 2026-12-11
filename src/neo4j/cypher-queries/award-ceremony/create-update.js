@@ -62,12 +62,33 @@ const getCreateUpdateQuery = (action) => {
 			UNWIND (CASE categoryParam.nominations WHEN []
 				THEN [{ entities: [], productions: [], materials: [] }]
 				ELSE categoryParam.nominations
-			END) AS nomination
+			END) AS nominationParam
+
+				OPTIONAL CALL (category, nominationParam) {
+					WITH category, nominationParam
+					WHERE
+						category IS NOT NULL AND
+						(
+							SIZE(nominationParam.entities) > 0 OR
+							SIZE(nominationParam.productions) > 0 OR
+							SIZE(nominationParam.materials) > 0
+						)
+
+					CREATE (category)-[:HAS_NOMINATION]->(nomination:Nomination {
+						position: nominationParam.position,
+						isWinner: nominationParam.isWinner,
+						customType: nominationParam.customType
+					})
+
+					RETURN nomination
+				}
+
+				WITH ceremony, categoryParam, category, nominationParam, nomination
 
 				UNWIND
-					CASE SIZE([entity IN nomination.entities WHERE entity.model = 'PERSON']) WHEN 0
+					CASE SIZE([entity IN nominationParam.entities WHERE entity.model = 'PERSON']) WHEN 0
 						THEN [null]
-						ELSE [entity IN nomination.entities WHERE entity.model = 'PERSON']
+						ELSE [entity IN nominationParam.entities WHERE entity.model = 'PERSON']
 					END AS nomineePersonParam
 
 					OPTIONAL MATCH (existingNomineePerson:Person { name: nomineePersonParam.name })
@@ -86,21 +107,18 @@ const getCreateUpdateQuery = (action) => {
 						})
 							ON CREATE SET nomineePerson.differentiator = nomineePersonParam.differentiator
 
-						CREATE (category)-
+						CREATE (nomination)-
 							[:HAS_NOMINEE {
-								nominationPosition: nomination.position,
-								entityPosition: nomineePersonParam.position,
-								isWinner: nomination.isWinner,
-								customType: nomination.customType
+								entityPosition: nomineePersonParam.position
 							}]->(nomineePerson)
 					)
 
-				WITH DISTINCT ceremony, category, nomination
+				WITH DISTINCT ceremony, category, nominationParam, nomination
 
 				UNWIND
-					CASE SIZE([entity IN nomination.entities WHERE entity.model = 'COMPANY']) WHEN 0
+					CASE SIZE([entity IN nominationParam.entities WHERE entity.model = 'COMPANY']) WHEN 0
 						THEN [null]
-						ELSE [entity IN nomination.entities WHERE entity.model = 'COMPANY']
+						ELSE [entity IN nominationParam.entities WHERE entity.model = 'COMPANY']
 					END AS nomineeCompanyParam
 
 					OPTIONAL MATCH (existingNomineeCompany:Company { name: nomineeCompanyParam.name })
@@ -119,16 +137,13 @@ const getCreateUpdateQuery = (action) => {
 						})
 							ON CREATE SET nomineeCompany.differentiator = nomineeCompanyParam.differentiator
 
-						CREATE (category)-
+						CREATE (nomination)-
 							[:HAS_NOMINEE {
-								nominationPosition: nomination.position,
-								entityPosition: nomineeCompanyParam.position,
-								isWinner: nomination.isWinner,
-								customType: nomination.customType
+								entityPosition: nomineeCompanyParam.position
 							}]->(nomineeCompany)
 					)
 
-					WITH DISTINCT ceremony, category, nomination, nomineeCompanyParam
+					WITH DISTINCT ceremony, category, nominationParam, nomination, nomineeCompanyParam
 
 					UNWIND
 						CASE WHEN nomineeCompanyParam IS NOT NULL AND SIZE(nomineeCompanyParam.members) > 0
@@ -145,10 +160,7 @@ const getCreateUpdateQuery = (action) => {
 									nomineeCompanyParam.differentiator = nominatedCompany.differentiator
 								)
 
-						OPTIONAL MATCH (nominatedCompany)<-[nominatedCompanyRel:HAS_NOMINEE]-(category)
-							WHERE
-								nomination.position IS NULL OR
-								nomination.position = nominatedCompanyRel.nominationPosition
+						OPTIONAL MATCH (nomination)-[nominatedCompanyRel:HAS_NOMINEE]->(nominatedCompany)
 
 						OPTIONAL MATCH (existingPerson:Person { name: nominatedMemberParam.name })
 							WHERE
@@ -171,9 +183,8 @@ const getCreateUpdateQuery = (action) => {
 							})
 								ON CREATE SET nominatedMember.differentiator = nominatedMemberParam.differentiator
 
-							CREATE (category)-
+							CREATE (nomination)-
 								[:HAS_NOMINEE {
-									nominationPosition: nomination.position,
 									memberPosition: nominatedMemberParam.position,
 									nominatedCompanyUuid: nominatedCompany.uuid
 								}]->(nominatedMember)
@@ -182,32 +193,29 @@ const getCreateUpdateQuery = (action) => {
 								nominatedCompanyRel.nominatedMemberUuids + nominatedMember.uuid
 						)
 
-				WITH DISTINCT ceremony, category, nomination
+				WITH DISTINCT ceremony, category, nominationParam, nomination
 
 				UNWIND
-					(CASE nomination.productions WHEN []
+					(CASE nominationParam.productions WHEN []
 						THEN [null]
-						ELSE nomination.productions
+						ELSE nominationParam.productions
 					END) AS nomineeProductionParam
 
 					OPTIONAL MATCH (existingNomineeProduction:Production { uuid: nomineeProductionParam.uuid })
 
 					FOREACH (item IN CASE WHEN existingNomineeProduction IS NULL THEN [] ELSE [1] END |
-						CREATE (category)-
+						CREATE (nomination)-
 							[:HAS_NOMINEE {
-								nominationPosition: nomination.position,
-								productionPosition: nomineeProductionParam.position,
-								isWinner: nomination.isWinner,
-								customType: nomination.customType
+								productionPosition: nomineeProductionParam.position
 							}]->(existingNomineeProduction)
 					)
 
-				WITH DISTINCT ceremony, category, nomination
+				WITH DISTINCT ceremony, category, nominationParam, nomination
 
 				UNWIND
-					(CASE nomination.materials WHEN []
+					(CASE nominationParam.materials WHEN []
 						THEN [null]
-						ELSE nomination.materials
+						ELSE nominationParam.materials
 					END) AS nomineeMaterialParam
 
 					OPTIONAL MATCH (existingNomineeMaterial:Material { name: nomineeMaterialParam.name })
@@ -226,12 +234,9 @@ const getCreateUpdateQuery = (action) => {
 						})
 							ON CREATE SET nomineeMaterial.differentiator = nomineeMaterialParam.differentiator
 
-						CREATE (category)-
+						CREATE (nomination)-
 							[:HAS_NOMINEE {
-								nominationPosition: nomination.position,
-								materialPosition: nomineeMaterialParam.position,
-								isWinner: nomination.isWinner,
-								customType: nomination.customType
+								materialPosition: nomineeMaterialParam.position
 							}]->(nomineeMaterial)
 					)
 
