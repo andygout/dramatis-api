@@ -2,9 +2,11 @@ export default () => `
 	MATCH (person:Person { uuid: $uuid })
 
 	CALL (person) {
-		OPTIONAL MATCH (person)<-[:HAS_PRODUCER_ENTITY]-(production:Production)
+		OPTIONAL MATCH (person)<-[:HAS_PRODUCER_ENTITY]-(producerCredit:Credit)
+			<-[:HAS_PRODUCER_CREDIT]-(production:Production)
 
-		OPTIONAL MATCH (production)-[entityRel:HAS_PRODUCER_ENTITY WHERE entityRel.creditedCompanyUuid IS NULL]->
+		OPTIONAL MATCH (production)-[:HAS_PRODUCER_CREDIT]->
+			(producerCredit:Credit)-[entityRel:HAS_PRODUCER_ENTITY WHERE entityRel.creditedCompanyUuid IS NULL]->
 			(entity:Person|Company)
 
 		UNWIND (CASE WHEN entityRel IS NOT NULL AND entityRel.creditedMemberUuids IS NOT NULL
@@ -12,20 +14,21 @@ export default () => `
 			ELSE [null]
 		END) AS creditedMemberUuid
 
-			OPTIONAL MATCH (production)-[creditedMemberRel:HAS_PRODUCER_ENTITY]->
+			OPTIONAL MATCH (production)-[:HAS_PRODUCER_CREDIT]->
+				(producerCredit)-[creditedMemberRel:HAS_PRODUCER_ENTITY]->
 				(creditedMember:Person { uuid: creditedMemberUuid })
 				WHERE
 					entityRel.creditPosition IS NULL OR
 					entityRel.creditPosition = creditedMemberRel.creditPosition
 
-			WITH production, entityRel, entity, creditedMember
+			WITH production, entityRel, producerCredit, entity, creditedMember
 				ORDER BY creditedMemberRel.memberPosition
 
-			WITH production, entityRel, entity,
+			WITH production, entityRel, producerCredit, entity,
 				COLLECT(DISTINCT(creditedMember { model: 'PERSON', .uuid, .name })) AS creditedMembers
 			ORDER BY entityRel.creditPosition, entityRel.entityPosition
 
-		WITH production, entityRel.credit AS producerCreditName,
+		WITH production, producerCredit.name AS producerCreditName,
 			COLLECT(
 				CASE WHEN entity IS NULL
 					THEN null
@@ -208,9 +211,11 @@ export default () => `
 	}
 
 	CALL (person) {
-		OPTIONAL MATCH (person)<-[creativeRel:HAS_CREATIVE_ENTITY]-(production:Production)
+		OPTIONAL MATCH (person)<-[creativeRel:HAS_CREATIVE_ENTITY]-(creativeCredit:Credit)
+			<-[:HAS_CREATIVE_CREDIT]-(production:Production)
 
-		OPTIONAL MATCH (production)-[creativeCompanyRel:HAS_CREATIVE_ENTITY]->
+		OPTIONAL MATCH (production)-[:HAS_CREATIVE_CREDIT]->
+			(creativeCredit:Credit)-[creativeCompanyRel:HAS_CREATIVE_ENTITY]->
 			(creditedEmployerCompany:Company { uuid: creativeRel.creditedCompanyUuid })
 			WHERE
 				creativeRel.creditPosition IS NULL OR
@@ -221,7 +226,8 @@ export default () => `
 			ELSE [null]
 		END) AS coCreditedMemberUuid
 
-			OPTIONAL MATCH (production)-[coCreditedMemberRel:HAS_CREATIVE_ENTITY]->
+			OPTIONAL MATCH (production)-[:HAS_CREATIVE_CREDIT]->
+				(creativeCredit:Credit)-[coCreditedMemberRel:HAS_CREATIVE_ENTITY]->
 				(coCreditedMember:Person { uuid: coCreditedMemberUuid })
 				WHERE
 					coCreditedMember.uuid <> person.uuid AND
@@ -232,7 +238,7 @@ export default () => `
 
 			WITH
 				person,
-				creativeRel,
+				creativeRel, creativeCredit,
 				production,
 				creativeCompanyRel,
 				creditedEmployerCompany,
@@ -241,7 +247,7 @@ export default () => `
 
 			WITH
 				person,
-				creativeRel,
+				creativeRel, creativeCredit,
 				production,
 				creativeCompanyRel,
 				creditedEmployerCompany,
@@ -254,9 +260,11 @@ export default () => `
 				ELSE creditedEmployerCompany { model: 'COMPANY', .uuid, .name, coMembers: coCreditedMembers }
 			END AS creditedEmployerCompany,
 			COALESCE(creditedEmployerCompany, person) AS entity,
-			COALESCE(creativeCompanyRel, creativeRel) AS entityRel
+			COALESCE(creativeCompanyRel, creativeRel) AS entityRel,
+			creativeCredit
 
-		OPTIONAL MATCH (production)-[coCreditedEntityRel:HAS_CREATIVE_ENTITY]->(coCreditedEntity:Person|Company)
+		OPTIONAL MATCH (production)-[:HAS_CREATIVE_CREDIT]->
+			(creativeCredit)-[coCreditedEntityRel:HAS_CREATIVE_ENTITY]->(coCreditedEntity:Person|Company)
 			WHERE
 				coCreditedEntityRel.creditedCompanyUuid IS NULL AND
 				(
@@ -270,7 +278,8 @@ export default () => `
 			ELSE [null]
 		END) AS coCreditedCompanyCreditedMemberUuid
 
-			OPTIONAL MATCH (production)-[coCreditedCompanyCreditedMemberRel:HAS_CREATIVE_ENTITY]->
+			OPTIONAL MATCH (production)-[:HAS_CREATIVE_CREDIT]->
+				(creativeCredit)-[coCreditedCompanyCreditedMemberRel:HAS_CREATIVE_ENTITY]->
 				(coCreditedCompanyCreditedMember:Person { uuid: coCreditedCompanyCreditedMemberUuid })
 				WHERE
 					coCreditedEntityRel.creditPosition IS NULL OR
@@ -278,8 +287,7 @@ export default () => `
 
 			WITH
 				production,
-				entityRel,
-				creditedEmployerCompany,
+				entityRel, creativeCredit, creditedEmployerCompany,
 				coCreditedEntityRel,
 				coCreditedEntity,
 				coCreditedCompanyCreditedMember
@@ -287,8 +295,7 @@ export default () => `
 
 			WITH
 				production,
-				entityRel,
-				creditedEmployerCompany,
+				entityRel, creativeCredit, creditedEmployerCompany,
 				coCreditedEntityRel,
 				coCreditedEntity,
 				COLLECT(coCreditedCompanyCreditedMember {
@@ -300,8 +307,7 @@ export default () => `
 
 		WITH
 			production,
-			entityRel,
-			creditedEmployerCompany,
+			entityRel, creativeCredit, creditedEmployerCompany,
 			COLLECT(
 				CASE WHEN coCreditedEntity IS NULL
 					THEN null
@@ -317,8 +323,7 @@ export default () => `
 
 		WITH
 			production,
-			entityRel,
-			creditedEmployerCompany,
+			entityRel, creativeCredit, creditedEmployerCompany,
 			[coCreditedEntity IN coCreditedEntities | CASE coCreditedEntity.model WHEN 'COMPANY'
 				THEN coCreditedEntity
 				ELSE coCreditedEntity { .model, .uuid, .name }
@@ -342,7 +347,7 @@ export default () => `
 			surSurProductionRel,
 			COLLECT({
 				model: 'CREATIVE_CREDIT',
-				name: entityRel.credit,
+				name: creativeCredit.name,
 				employerCompany: creditedEmployerCompany,
 				coEntities: coCreditedEntities
 			}) AS creativeCredits
@@ -397,9 +402,10 @@ export default () => `
 	}
 
 	CALL (person) {
-		OPTIONAL MATCH (person)<-[crewRel:HAS_CREW_ENTITY]-(production:Production)
+		OPTIONAL MATCH (person)<-[crewRel:HAS_CREW_ENTITY]-(crewCredit:Credit)
+			<-[:HAS_CREW_CREDIT]-(production:Production)
 
-		OPTIONAL MATCH (production)-[crewCompanyRel:HAS_CREW_ENTITY]->
+		OPTIONAL MATCH (production)-[:HAS_CREW_CREDIT]->(crewCredit:Credit)-[crewCompanyRel:HAS_CREW_ENTITY]->
 			(creditedEmployerCompany:Company { uuid: crewRel.creditedCompanyUuid })
 			WHERE
 				crewRel.creditPosition IS NULL OR
@@ -410,7 +416,7 @@ export default () => `
 			ELSE [null]
 		END) AS coCreditedMemberUuid
 
-			OPTIONAL MATCH (production)-[coCreditedMemberRel:HAS_CREW_ENTITY]->
+			OPTIONAL MATCH (production)-[:HAS_CREW_CREDIT]->(crewCredit:Credit)-[coCreditedMemberRel:HAS_CREW_ENTITY]->
 				(coCreditedMember:Person { uuid: coCreditedMemberUuid })
 				WHERE
 					coCreditedMember.uuid <> person.uuid AND
@@ -421,7 +427,7 @@ export default () => `
 
 			WITH
 				person,
-				crewRel,
+				crewRel, crewCredit,
 				production,
 				crewCompanyRel,
 				creditedEmployerCompany,
@@ -430,7 +436,7 @@ export default () => `
 
 			WITH
 				person,
-				crewRel,
+				crewRel, crewCredit,
 				production,
 				crewCompanyRel,
 				creditedEmployerCompany,
@@ -443,9 +449,11 @@ export default () => `
 				ELSE creditedEmployerCompany { model: 'COMPANY', .uuid, .name, coMembers: coCreditedMembers }
 			END AS creditedEmployerCompany,
 			COALESCE(creditedEmployerCompany, person) AS entity,
-			COALESCE(crewCompanyRel, crewRel) AS entityRel
+			COALESCE(crewCompanyRel, crewRel) AS entityRel,
+			crewCredit
 
-		OPTIONAL MATCH (production)-[coCreditedEntityRel:HAS_CREW_ENTITY]->(coCreditedEntity:Person|Company)
+		OPTIONAL MATCH (production)-[:HAS_CREW_CREDIT]->
+			(crewCredit)-[coCreditedEntityRel:HAS_CREW_ENTITY]->(coCreditedEntity:Person|Company)
 			WHERE
 				coCreditedEntityRel.creditedCompanyUuid IS NULL AND
 				(
@@ -459,7 +467,8 @@ export default () => `
 			ELSE [null]
 		END) AS coCreditedCompanyCreditedMemberUuid
 
-			OPTIONAL MATCH (production)-[coCreditedCompanyCreditedMemberRel:HAS_CREW_ENTITY]->
+			OPTIONAL MATCH (production)-[:HAS_CREW_CREDIT]->
+				(crewCredit)-[coCreditedCompanyCreditedMemberRel:HAS_CREW_ENTITY]->
 				(coCreditedCompanyCreditedMember:Person { uuid: coCreditedCompanyCreditedMemberUuid })
 				WHERE
 					coCreditedEntityRel.creditPosition IS NULL OR
@@ -467,8 +476,7 @@ export default () => `
 
 			WITH
 				production,
-				entityRel,
-				creditedEmployerCompany,
+				entityRel, crewCredit, creditedEmployerCompany,
 				coCreditedEntityRel,
 				coCreditedEntity,
 				coCreditedCompanyCreditedMember
@@ -476,8 +484,7 @@ export default () => `
 
 			WITH
 				production,
-				entityRel,
-				creditedEmployerCompany,
+				entityRel, crewCredit, creditedEmployerCompany,
 				coCreditedEntityRel,
 				coCreditedEntity,
 				COLLECT(coCreditedCompanyCreditedMember {
@@ -489,8 +496,7 @@ export default () => `
 
 		WITH
 			production,
-			entityRel,
-			creditedEmployerCompany,
+			entityRel, crewCredit, creditedEmployerCompany,
 			COLLECT(
 				CASE WHEN coCreditedEntity IS NULL
 					THEN null
@@ -506,8 +512,7 @@ export default () => `
 
 		WITH
 			production,
-			entityRel,
-			creditedEmployerCompany,
+			entityRel, crewCredit, creditedEmployerCompany,
 			[coCreditedEntity IN coCreditedEntities | CASE coCreditedEntity.model WHEN 'COMPANY'
 				THEN coCreditedEntity
 				ELSE coCreditedEntity { .model, .uuid, .name }
@@ -531,7 +536,7 @@ export default () => `
 			surSurProductionRel,
 			COLLECT({
 				model: 'CREW_CREDIT',
-				name: entityRel.credit,
+				name: crewCredit.name,
 				employerCompany: creditedEmployerCompany,
 				coEntities: coCreditedEntities
 			}) AS crewCredits

@@ -77,6 +77,12 @@ describe('Cypher Queries Production module', () => {
 
 				WITH production
 
+				OPTIONAL MATCH (production)-[:HAS_CREDIT]->(credit:Credit)
+
+				DETACH DELETE credit
+
+				WITH production
+
 				OPTIONAL MATCH (production)-[relationship]-()
 					WHERE NOT EXISTS((production)<-[relationship:HAS_SUB_PRODUCTION]-(:Production))
 
