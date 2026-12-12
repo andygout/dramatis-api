@@ -71,6 +71,12 @@ describe('Cypher Queries Production module', () => {
 			const startSegment = removeExcessWhitespace(`
 				MATCH (production:Production { uuid: $uuid })
 
+				OPTIONAL MATCH (production)-[:HAS_CREDIT]->(credit:CreativeCredit|CrewCredit)
+
+				DETACH DELETE credit
+
+				WITH production
+
 				OPTIONAL MATCH (production)-[:HAS_REVIEW]-(review:Review)
 
 				DETACH DELETE review

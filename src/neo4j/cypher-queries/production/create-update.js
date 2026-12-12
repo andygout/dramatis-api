@@ -16,6 +16,12 @@ const getCreateUpdateQuery = (action) => {
 		[ACTIONS.UPDATE]: `
 			MATCH (production:Production { uuid: $uuid })
 
+			OPTIONAL MATCH (production)-[:HAS_CREDIT]->(credit:CreativeCredit|CrewCredit)
+
+			DETACH DELETE credit
+
+			WITH production
+
 			OPTIONAL MATCH (production)-[:HAS_REVIEW]-(review:Review)
 
 			DETACH DELETE review
@@ -263,12 +269,24 @@ const getCreateUpdateQuery = (action) => {
 
 		WITH DISTINCT production
 
-		UNWIND (CASE $creativeCredits WHEN [] THEN [{ entities: [] }] ELSE $creativeCredits END) AS creativeCredit
+		UNWIND (CASE $creativeCredits WHEN [] THEN [{ entities: [] }] ELSE $creativeCredits END) AS creativeCreditParam
+
+			OPTIONAL CALL (production, creativeCreditParam) {
+				WITH production, creativeCreditParam
+				WHERE SIZE(creativeCreditParam.entities) > 0
+
+				CREATE (production)-[:HAS_CREDIT]->(creativeCredit:CreativeCredit {
+					name: creativeCreditParam.name,
+					position: creativeCreditParam.position
+				})
+
+				RETURN creativeCredit
+			}
 
 			UNWIND
-				CASE SIZE([entity IN creativeCredit.entities WHERE entity.model = 'PERSON']) WHEN 0
+				CASE SIZE([entity IN creativeCreditParam.entities WHERE entity.model = 'PERSON']) WHEN 0
 					THEN [null]
-					ELSE [entity IN creativeCredit.entities WHERE entity.model = 'PERSON']
+					ELSE [entity IN creativeCreditParam.entities WHERE entity.model = 'PERSON']
 				END AS creativePersonParam
 
 				OPTIONAL MATCH (existingCreativePerson:Person { name: creativePersonParam.name })
@@ -287,20 +305,16 @@ const getCreateUpdateQuery = (action) => {
 					})
 						ON CREATE SET creativePerson.differentiator = creativePersonParam.differentiator
 
-					CREATE (production)-
-						[:HAS_CREATIVE_ENTITY {
-							creditPosition: creativeCredit.position,
-							entityPosition: creativePersonParam.position,
-							credit: creativeCredit.name
-						}]->(creativePerson)
+					CREATE (creativeCredit)-
+						[:HAS_CREDITED_ENTITY { entityPosition: creativePersonParam.position }]->(creativePerson)
 				)
 
-			WITH DISTINCT production, creativeCredit
+			WITH DISTINCT production, creativeCreditParam, creativeCredit
 
 			UNWIND
-				CASE SIZE([entity IN creativeCredit.entities WHERE entity.model = 'COMPANY']) WHEN 0
+				CASE SIZE([entity IN creativeCreditParam.entities WHERE entity.model = 'COMPANY']) WHEN 0
 					THEN [null]
-					ELSE [entity IN creativeCredit.entities WHERE entity.model = 'COMPANY']
+					ELSE [entity IN creativeCreditParam.entities WHERE entity.model = 'COMPANY']
 				END AS creativeCompanyParam
 
 				OPTIONAL MATCH (existingCreativeCompany:Company { name: creativeCompanyParam.name })
@@ -319,15 +333,11 @@ const getCreateUpdateQuery = (action) => {
 					})
 						ON CREATE SET creativeCompany.differentiator = creativeCompanyParam.differentiator
 
-					CREATE (production)-
-						[:HAS_CREATIVE_ENTITY {
-							creditPosition: creativeCredit.position,
-							entityPosition: creativeCompanyParam.position,
-							credit: creativeCredit.name
-						}]->(creativeCompany)
+					CREATE (creativeCredit)-[:HAS_CREDITED_ENTITY { entityPosition: creativeCompanyParam.position }]->
+						(creativeCompany)
 				)
 
-				WITH production, creativeCredit, creativeCompanyParam
+				WITH production, creativeCompanyParam, creativeCredit
 
 				UNWIND
 					CASE WHEN creativeCompanyParam IS NOT NULL AND SIZE(creativeCompanyParam.members) > 0
@@ -336,14 +346,10 @@ const getCreateUpdateQuery = (action) => {
 					END AS creditedMemberParam
 
 					OPTIONAL MATCH (creditedCompany:Company { name: creativeCompanyParam.name })
+						<-[creativeCompanyRel:HAS_CREDITED_ENTITY]-(creativeCredit)
 						WHERE
 							(creativeCompanyParam.differentiator IS NULL AND creditedCompany.differentiator IS NULL) OR
 							creativeCompanyParam.differentiator = creditedCompany.differentiator
-
-					OPTIONAL MATCH (creditedCompany)<-[creativeCompanyRel:HAS_CREATIVE_ENTITY]-(production)
-						WHERE
-							creativeCredit.position IS NULL OR
-							creativeCredit.position = creativeCompanyRel.creditPosition
 
 					OPTIONAL MATCH (existingPerson:Person { name: creditedMemberParam.name })
 						WHERE
@@ -361,9 +367,8 @@ const getCreateUpdateQuery = (action) => {
 						})
 							ON CREATE SET creditedMember.differentiator = creditedMemberParam.differentiator
 
-						CREATE (production)-
-							[:HAS_CREATIVE_ENTITY {
-								creditPosition: creativeCredit.position,
+						CREATE (creativeCredit)-
+							[:HAS_CREDITED_ENTITY {
 								memberPosition: creditedMemberParam.position,
 								creditedCompanyUuid: creditedCompany.uuid
 							}]->(creditedMember)
@@ -374,12 +379,24 @@ const getCreateUpdateQuery = (action) => {
 
 		WITH DISTINCT production
 
-		UNWIND (CASE $crewCredits WHEN [] THEN [{ entities: [] }] ELSE $crewCredits END) AS crewCredit
+		UNWIND (CASE $crewCredits WHEN [] THEN [{ entities: [] }] ELSE $crewCredits END) AS crewCreditParam
+
+			OPTIONAL CALL (production, crewCreditParam) {
+				WITH production, crewCreditParam
+				WHERE SIZE(crewCreditParam.entities) > 0
+
+				CREATE (production)-[:HAS_CREDIT]->(crewCredit:CrewCredit {
+					name: crewCreditParam.name,
+					position: crewCreditParam.position
+				})
+
+				RETURN crewCredit
+			}
 
 			UNWIND
-				CASE SIZE([entity IN crewCredit.entities WHERE entity.model = 'PERSON']) WHEN 0
+				CASE SIZE([entity IN crewCreditParam.entities WHERE entity.model = 'PERSON']) WHEN 0
 					THEN [null]
-					ELSE [entity IN crewCredit.entities WHERE entity.model = 'PERSON']
+					ELSE [entity IN crewCreditParam.entities WHERE entity.model = 'PERSON']
 				END AS crewPersonParam
 
 				OPTIONAL MATCH (existingCrewPerson:Person { name: crewPersonParam.name })
@@ -398,20 +415,16 @@ const getCreateUpdateQuery = (action) => {
 					})
 						ON CREATE SET crewPerson.differentiator = crewPersonParam.differentiator
 
-					CREATE (production)-
-						[:HAS_CREW_ENTITY {
-							creditPosition: crewCredit.position,
-							entityPosition: crewPersonParam.position,
-							credit: crewCredit.name
-						}]->(crewPerson)
+					CREATE (crewCredit)-[:HAS_CREDITED_ENTITY { entityPosition: crewPersonParam.position }]->
+						(crewPerson)
 				)
 
-			WITH DISTINCT production, crewCredit
+			WITH DISTINCT production, crewCreditParam, crewCredit
 
 			UNWIND
-				CASE SIZE([entity IN crewCredit.entities WHERE entity.model = 'COMPANY']) WHEN 0
+				CASE SIZE([entity IN crewCreditParam.entities WHERE entity.model = 'COMPANY']) WHEN 0
 					THEN [null]
-					ELSE [entity IN crewCredit.entities WHERE entity.model = 'COMPANY']
+					ELSE [entity IN crewCreditParam.entities WHERE entity.model = 'COMPANY']
 				END AS crewCompanyParam
 
 				OPTIONAL MATCH (existingCrewCompany:Company { name: crewCompanyParam.name })
@@ -430,15 +443,11 @@ const getCreateUpdateQuery = (action) => {
 					})
 						ON CREATE SET crewCompany.differentiator = crewCompanyParam.differentiator
 
-					CREATE (production)-
-						[:HAS_CREW_ENTITY {
-							creditPosition: crewCredit.position,
-							entityPosition: crewCompanyParam.position,
-							credit: crewCredit.name
-						}]->(crewCompany)
+					CREATE (crewCredit)-[:HAS_CREDITED_ENTITY { entityPosition: crewCompanyParam.position }]->
+						(crewCompany)
 				)
 
-				WITH production, crewCredit, crewCompanyParam
+				WITH production, crewCompanyParam, crewCredit
 
 				UNWIND
 					CASE WHEN crewCompanyParam IS NOT NULL AND SIZE(crewCompanyParam.members) > 0
@@ -447,14 +456,10 @@ const getCreateUpdateQuery = (action) => {
 					END AS creditedMemberParam
 
 					OPTIONAL MATCH (creditedCompany:Company { name: crewCompanyParam.name })
+						<-[crewCompanyRel:HAS_CREDITED_ENTITY]-(crewCredit)
 						WHERE
 							(crewCompanyParam.differentiator IS NULL AND creditedCompany.differentiator IS NULL) OR
 							crewCompanyParam.differentiator = creditedCompany.differentiator
-
-					OPTIONAL MATCH (creditedCompany)<-[crewCompanyRel:HAS_CREW_ENTITY]-(production)
-						WHERE
-							crewCredit.position IS NULL OR
-							crewCredit.position = crewCompanyRel.creditPosition
 
 					OPTIONAL MATCH (existingPerson:Person { name: creditedMemberParam.name })
 						WHERE
@@ -472,9 +477,8 @@ const getCreateUpdateQuery = (action) => {
 						})
 							ON CREATE SET creditedMember.differentiator = creditedMemberParam.differentiator
 
-						CREATE (production)-
-							[:HAS_CREW_ENTITY {
-								creditPosition: crewCredit.position,
+						CREATE (crewCredit)-
+							[:HAS_CREDITED_ENTITY {
 								memberPosition: creditedMemberParam.position,
 								creditedCompanyUuid: creditedCompany.uuid
 							}]->(creditedMember)
