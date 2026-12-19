@@ -82,9 +82,9 @@ const getCreateUpdateQuery = (action) => {
 						)
 
 					CREATE (category)-[:HAS_NOMINATION]->(nomination:Nomination {
-						position: nominationParam.position,
 						isWinner: nominationParam.isWinner,
-						customType: nominationParam.customType
+						customType: nominationParam.customType,
+						position: nominationParam.position
 					})
 
 					RETURN nomination
