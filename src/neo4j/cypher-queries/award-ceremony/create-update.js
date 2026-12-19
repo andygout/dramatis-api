@@ -242,9 +242,7 @@ const getCreateUpdateQuery = (action) => {
 							ON CREATE SET nomineeMaterial.differentiator = nomineeMaterialParam.differentiator
 
 						CREATE (nomination)-
-							[:HAS_NOMINEE {
-								materialPosition: nomineeMaterialParam.position
-							}]->(nomineeMaterial)
+							[:HAS_NOMINEE { materialPosition: nomineeMaterialParam.position }]->(nomineeMaterial)
 					)
 
 		WITH DISTINCT ceremony
