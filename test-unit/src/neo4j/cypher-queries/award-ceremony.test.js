@@ -53,6 +53,13 @@ describe('Cypher Queries Award Ceremony module', () => {
 			const startSegment = removeExcessWhitespace(`
 				MATCH (ceremony:AwardCeremony { uuid: $uuid })
 
+				OPTIONAL MATCH (ceremony)-[:PRESENTS_CATEGORY]->
+					(:AwardCeremonyCategory)-[:HAS_NOMINATION]->(nomination:Nomination)
+
+				DETACH DELETE nomination
+
+				WITH ceremony
+
 				OPTIONAL MATCH (ceremony)-[:PRESENTS_CATEGORY]->(category:AwardCeremonyCategory)
 
 				DETACH DELETE category

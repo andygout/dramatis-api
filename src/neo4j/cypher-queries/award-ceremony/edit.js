@@ -46,9 +46,9 @@ export default () => `
 		award,
 		categoryRel,
 		category,
-		nomination.position AS nominationPosition,
 		nomination.isWinner AS isWinner,
 		nomination.customType AS customType,
+		nomination.position AS nominationPosition,
 		COLLECT(
 			CASE WHEN nominee IS NULL
 				THEN null
@@ -61,9 +61,9 @@ export default () => `
 		award,
 		categoryRel,
 		category,
-		nominationPosition,
 		isWinner,
 		customType,
+		nominationPosition,
 		[nominee IN nominees | CASE nominee.model
 			WHEN 'COMPANY' THEN nominee { .model, .name, .differentiator, .members }
 			WHEN 'PERSON' THEN nominee { .model, .name, .differentiator }

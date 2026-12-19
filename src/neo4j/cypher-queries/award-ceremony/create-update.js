@@ -9,6 +9,13 @@ const getCreateUpdateQuery = (action) => {
 		[ACTIONS.UPDATE]: `
 			MATCH (ceremony:AwardCeremony { uuid: $uuid })
 
+			OPTIONAL MATCH (ceremony)-[:PRESENTS_CATEGORY]->
+				(:AwardCeremonyCategory)-[:HAS_NOMINATION]->(nomination:Nomination)
+
+			DETACH DELETE nomination
+
+			WITH ceremony
+
 			OPTIONAL MATCH (ceremony)-[:PRESENTS_CATEGORY]->(category:AwardCeremonyCategory)
 
 			DETACH DELETE category
@@ -75,9 +82,9 @@ const getCreateUpdateQuery = (action) => {
 						)
 
 					CREATE (category)-[:HAS_NOMINATION]->(nomination:Nomination {
-						position: nominationParam.position,
 						isWinner: nominationParam.isWinner,
-						customType: nominationParam.customType
+						customType: nominationParam.customType,
+						position: nominationParam.position
 					})
 
 					RETURN nomination
@@ -235,9 +242,7 @@ const getCreateUpdateQuery = (action) => {
 							ON CREATE SET nomineeMaterial.differentiator = nomineeMaterialParam.differentiator
 
 						CREATE (nomination)-
-							[:HAS_NOMINEE {
-								materialPosition: nomineeMaterialParam.position
-							}]->(nomineeMaterial)
+							[:HAS_NOMINEE { materialPosition: nomineeMaterialParam.position }]->(nomineeMaterial)
 					)
 
 		WITH DISTINCT ceremony
