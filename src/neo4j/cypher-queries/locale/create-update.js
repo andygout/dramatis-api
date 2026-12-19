@@ -39,7 +39,10 @@ const getCreateUpdateQuery = (action) => {
 					$surLocale.differentiator = existingSurLocale.differentiator
 				)
 
-		FOREACH (item IN CASE WHEN $surLocale.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingSurLocale, locale) {
+			WITH existingSurLocale, locale
+			WHERE NOT ($surLocale.name IS NULL)
+
 			MERGE (surLocale:Locale {
 				uuid: COALESCE(existingSurLocale.uuid, $surLocale.uuid),
 				name: $surLocale.name
@@ -47,7 +50,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET surLocale.differentiator = $surLocale.differentiator
 
 			CREATE (surLocale)-[:CONTAINS]->(locale)
-		)
+		}
 
 		WITH locale
 
