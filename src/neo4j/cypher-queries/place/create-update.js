@@ -39,7 +39,10 @@ const getCreateUpdateQuery = (action) => {
 					$surPlace.differentiator = existingSurPlace.differentiator
 				)
 
-		FOREACH (item IN CASE WHEN $surPlace.name IS NULL THEN [] ELSE [1] END |
+		OPTIONAL CALL (existingSurPlace, place) {
+			WITH existingSurPlace, place
+			WHERE NOT ($surPlace.name IS NULL)
+
 			MERGE (surPlace:Place {
 				uuid: COALESCE(existingSurPlace.uuid, $surPlace.uuid),
 				name: $surPlace.name
@@ -47,7 +50,9 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET surPlace.differentiator = $surPlace.differentiator
 
 			CREATE (surPlace)-[:CONTAINS]->(place)
-		)
+
+			RETURN surPlace
+		}
 
 		WITH place
 

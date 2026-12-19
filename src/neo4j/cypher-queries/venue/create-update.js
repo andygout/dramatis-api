@@ -31,7 +31,10 @@ const getCreateUpdateQuery = (action) => {
 					(subVenueParam.differentiator IS NULL AND existingVenue.differentiator IS NULL) OR
 					subVenueParam.differentiator = existingVenue.differentiator
 
-			FOREACH (item IN CASE WHEN subVenueParam IS NULL THEN [] ELSE [1] END |
+			OPTIONAL CALL (existingVenue, venue, subVenueParam) {
+				WITH existingVenue, venue, subVenueParam
+				WHERE NOT (subVenueParam IS NULL)
+
 				MERGE (subVenue:Venue {
 					uuid: COALESCE(existingVenue.uuid, subVenueParam.uuid),
 					name: subVenueParam.name
@@ -39,7 +42,9 @@ const getCreateUpdateQuery = (action) => {
 					ON CREATE SET subVenue.differentiator = subVenueParam.differentiator
 
 				CREATE (venue)-[:HAS_SUB_VENUE { position: subVenueParam.position }]->(subVenue)
-			)
+
+				RETURN subVenue
+			}
 
 		WITH DISTINCT venue
 

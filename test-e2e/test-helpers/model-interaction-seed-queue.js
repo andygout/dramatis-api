@@ -49,11 +49,13 @@ const preserveRowAcrossWithClauses = (query) =>
 		.replace(/^(\s*(?:OPTIONAL\s+)?CALL\s*\()([^)]*)(\)\s*\{)/gm, (match, prefix, variables, suffix) => {
 			const importedVariables = variables.split(',').map((variable) => variable.trim());
 
-			return importedVariables.includes('row') ? match : `${prefix}row, ${variables}${suffix}`;
+			return importedVariables.includes('row') || importedVariables.includes('*')
+				? match
+				: `${prefix}row, ${variables}${suffix}`;
 		})
 		.replace(/^(\s*)WITH DISTINCT\s+/gm, '$1WITH DISTINCT row, ')
 		.replace(/^(\s*)WITH\s*$/gm, '$1WITH\n$1\trow,')
-		.replace(/^(\s*)WITH\s+(?!row\b|DISTINCT row\b)/gm, '$1WITH row, ');
+		.replace(/^(\s*)WITH\s+(?!row\b|DISTINCT row\b|\*)/gm, '$1WITH row, ');
 
 const stripEditQuery = (model, query) => {
 	const scopeVariable = MODEL_TO_QUERY_SCOPE_VARIABLE_MAP.get(model);

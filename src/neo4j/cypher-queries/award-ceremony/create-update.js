@@ -42,7 +42,10 @@ const getCreateUpdateQuery = (action) => {
 				($award.differentiator IS NULL AND existingAward.differentiator IS NULL) OR
 				$award.differentiator = existingAward.differentiator
 
-		FOREACH (item IN CASE WHEN $award.name IS NULL THEN [] ELSE [1] END |
+		OPTIONAL CALL (existingAward, ceremony) {
+			WITH existingAward, ceremony
+			WHERE NOT ($award.name IS NULL)
+
 			MERGE (award:Award {
 				uuid: COALESCE(existingAward.uuid, $award.uuid),
 				name: $award.name
@@ -50,21 +53,23 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET award.differentiator = $award.differentiator
 
 			CREATE (ceremony)<-[:PRESENTED_AT]-(award)
-		)
+
+			RETURN award
+		}
 
 		WITH DISTINCT ceremony
 
 		UNWIND (CASE $categories WHEN [] THEN [{ nominations: [] }] ELSE $categories END) AS categoryParam
 
-			FOREACH (item IN CASE WHEN categoryParam.name IS NULL THEN [] ELSE [1] END |
-				CREATE (:AwardCeremonyCategory { name: categoryParam.name })
+			OPTIONAL CALL (ceremony, categoryParam) {
+				WITH ceremony, categoryParam
+				WHERE categoryParam.name IS NOT NULL
+
+				CREATE (category:AwardCeremonyCategory { name: categoryParam.name })
 					<-[:PRESENTS_CATEGORY { position: categoryParam.position }]-(ceremony)
-			)
 
-			WITH ceremony, categoryParam
-
-			OPTIONAL MATCH (category:AwardCeremonyCategory { name: categoryParam.name })
-				<-[:PRESENTS_CATEGORY]-(ceremony)
+				RETURN category
+			}
 
 			UNWIND (CASE categoryParam.nominations WHEN []
 				THEN [{ entities: [], productions: [], materials: [] }]
@@ -107,7 +112,10 @@ const getCreateUpdateQuery = (action) => {
 								nomineePersonParam.differentiator = existingNomineePerson.differentiator
 							)
 
-					FOREACH (item IN CASE WHEN nomineePersonParam IS NULL THEN [] ELSE [1] END |
+					OPTIONAL CALL (existingNomineePerson, nomination, nomineePersonParam) {
+						WITH existingNomineePerson, nomination, nomineePersonParam
+						WHERE NOT (nomineePersonParam IS NULL)
+
 						MERGE (nomineePerson:Person {
 							uuid: COALESCE(existingNomineePerson.uuid, nomineePersonParam.uuid),
 							name: nomineePersonParam.name
@@ -118,7 +126,9 @@ const getCreateUpdateQuery = (action) => {
 							[:HAS_NOMINEE {
 								entityPosition: nomineePersonParam.position
 							}]->(nomineePerson)
-					)
+
+						RETURN nomineePerson
+					}
 
 				WITH DISTINCT ceremony, category, nominationParam, nomination
 
@@ -137,7 +147,10 @@ const getCreateUpdateQuery = (action) => {
 								nomineeCompanyParam.differentiator = existingNomineeCompany.differentiator
 							)
 
-					FOREACH (item IN CASE WHEN nomineeCompanyParam IS NULL THEN [] ELSE [1] END |
+					OPTIONAL CALL (existingNomineeCompany, nomination, nomineeCompanyParam) {
+						WITH existingNomineeCompany, nomination, nomineeCompanyParam
+						WHERE NOT (nomineeCompanyParam IS NULL)
+
 						MERGE (nomineeCompany:Company {
 							uuid: COALESCE(existingNomineeCompany.uuid, nomineeCompanyParam.uuid),
 							name: nomineeCompanyParam.name
@@ -148,7 +161,9 @@ const getCreateUpdateQuery = (action) => {
 							[:HAS_NOMINEE {
 								entityPosition: nomineeCompanyParam.position
 							}]->(nomineeCompany)
-					)
+
+						RETURN nomineeCompany
+					}
 
 					WITH DISTINCT ceremony, category, nominationParam, nomination, nomineeCompanyParam
 
@@ -178,12 +193,17 @@ const getCreateUpdateQuery = (action) => {
 									nominatedMemberParam.differentiator = existingPerson.differentiator
 								)
 
-						FOREACH (item IN CASE WHEN SIZE(nomineeCompanyParam.members) > 0
-							THEN [1]
-							ELSE []
-						END | SET nominatedCompanyRel.nominatedMemberUuids = [])
+						OPTIONAL CALL (nomineeCompanyParam, nominatedCompanyRel) {
+							WITH nomineeCompanyParam, nominatedCompanyRel
+							WHERE SIZE(nomineeCompanyParam.members) > 0 SET nominatedCompanyRel.nominatedMemberUuids = []
 
-						FOREACH (item IN CASE WHEN nominatedMemberParam IS NULL THEN [] ELSE [1] END |
+							RETURN nominatedCompanyRel.nominatedMemberUuids AS nominatedMemberUuids
+						}
+
+						OPTIONAL CALL (existingPerson, nomination, nominatedCompany, nominatedCompanyRel, nominatedMemberParam) {
+							WITH existingPerson, nomination, nominatedCompany, nominatedCompanyRel, nominatedMemberParam
+							WHERE NOT (nominatedMemberParam IS NULL)
+
 							MERGE (nominatedMember:Person {
 								uuid: COALESCE(existingPerson.uuid, nominatedMemberParam.uuid),
 								name: nominatedMemberParam.name
@@ -198,7 +218,9 @@ const getCreateUpdateQuery = (action) => {
 
 							SET nominatedCompanyRel.nominatedMemberUuids =
 								nominatedCompanyRel.nominatedMemberUuids + nominatedMember.uuid
-						)
+
+							RETURN nominatedMember
+						}
 
 				WITH DISTINCT ceremony, category, nominationParam, nomination
 
@@ -210,12 +232,16 @@ const getCreateUpdateQuery = (action) => {
 
 					OPTIONAL MATCH (existingNomineeProduction:Production { uuid: nomineeProductionParam.uuid })
 
-					FOREACH (item IN CASE WHEN existingNomineeProduction IS NULL THEN [] ELSE [1] END |
-						CREATE (nomination)-
-							[:HAS_NOMINEE {
+					OPTIONAL CALL (existingNomineeProduction, nomination, nomineeProductionParam) {
+						WITH existingNomineeProduction, nomination, nomineeProductionParam
+						WHERE NOT (existingNomineeProduction IS NULL)
+
+						CREATE (nomination)-[nomineeProductionRel:HAS_NOMINEE {
 								productionPosition: nomineeProductionParam.position
 							}]->(existingNomineeProduction)
-					)
+
+						RETURN nomineeProductionRel
+					}
 
 				WITH DISTINCT ceremony, category, nominationParam, nomination
 
@@ -234,7 +260,10 @@ const getCreateUpdateQuery = (action) => {
 								nomineeMaterialParam.differentiator = existingNomineeMaterial.differentiator
 							)
 
-					FOREACH (item IN CASE WHEN nomineeMaterialParam IS NULL THEN [] ELSE [1] END |
+					OPTIONAL CALL (existingNomineeMaterial, nomination, nomineeMaterialParam) {
+						WITH existingNomineeMaterial, nomination, nomineeMaterialParam
+						WHERE NOT (nomineeMaterialParam IS NULL)
+
 						MERGE (nomineeMaterial:Material {
 							uuid: COALESCE(existingNomineeMaterial.uuid, nomineeMaterialParam.uuid),
 							name: nomineeMaterialParam.name
@@ -243,7 +272,9 @@ const getCreateUpdateQuery = (action) => {
 
 						CREATE (nomination)-
 							[:HAS_NOMINEE { materialPosition: nomineeMaterialParam.position }]->(nomineeMaterial)
-					)
+
+						RETURN nomineeMaterial
+					}
 
 		WITH DISTINCT ceremony
 

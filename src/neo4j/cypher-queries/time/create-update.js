@@ -47,9 +47,14 @@ const getCreateUpdateQuery = (action) => {
 					surTime.toDate >= time.toDate
 				)
 
-		FOREACH (surTimeToConnect IN CASE WHEN surTime IS NULL THEN [] ELSE [surTime] END |
-			CREATE (surTimeToConnect)-[:CONTAINS]->(time)
-		)
+		OPTIONAL CALL (surTime, time) {
+			WITH surTime, time
+			WHERE NOT (surTime IS NULL)
+
+			CREATE (surTime)-[surTimeRel:CONTAINS]->(time)
+
+			RETURN surTimeRel
+		}
 
 		WITH DISTINCT time
 
@@ -60,9 +65,14 @@ const getCreateUpdateQuery = (action) => {
 					subTime.toDate <= time.toDate
 				)
 
-		FOREACH (subTimeToConnect IN CASE WHEN subTime IS NULL THEN [] ELSE [subTime] END |
-			CREATE (time)-[:CONTAINS]->(subTimeToConnect)
-		)
+		OPTIONAL CALL (subTime, time) {
+			WITH subTime, time
+			WHERE NOT (subTime IS NULL)
+
+			CREATE (time)-[subTimeRel:CONTAINS]->(subTime)
+
+			RETURN subTimeRel
+		}
 
 		WITH DISTINCT time
 
