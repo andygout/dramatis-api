@@ -228,7 +228,6 @@ export default () => `
 		WITH
 			nomination.isWinner AS isWinner,
 			nomination.customType AS customType,
-			nomination,
 			category,
 			categoryRel,
 			ceremony,
