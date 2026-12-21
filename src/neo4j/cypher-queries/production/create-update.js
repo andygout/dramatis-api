@@ -54,7 +54,10 @@ const getCreateUpdateQuery = (action) => {
 				($material.differentiator IS NULL AND existingMaterial.differentiator IS NULL) OR
 				$material.differentiator = existingMaterial.differentiator
 
-		FOREACH (item IN CASE WHEN $material.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingMaterial, production) {
+			WITH existingMaterial, production
+			WHERE NOT ($material.name IS NULL)
+
 			MERGE (material:Material {
 				uuid: COALESCE(existingMaterial.uuid, $material.uuid),
 				name: $material.name
@@ -62,7 +65,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET material.differentiator = $material.differentiator
 
 			CREATE (production)-[:PRODUCTION_OF]->(material)
-		)
+		}
 
 		WITH production
 
@@ -71,7 +74,10 @@ const getCreateUpdateQuery = (action) => {
 				($venue.differentiator IS NULL AND existingVenue.differentiator IS NULL) OR
 				$venue.differentiator = existingVenue.differentiator
 
-		FOREACH (item IN CASE WHEN $venue.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingVenue, production) {
+			WITH existingVenue, production
+			WHERE NOT ($venue.name IS NULL)
+
 			MERGE (venue:Venue {
 				uuid: COALESCE(existingVenue.uuid, $venue.uuid),
 				name: $venue.name
@@ -79,7 +85,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET venue.differentiator = $venue.differentiator
 
 			CREATE (production)-[:PLAYS_AT]->(venue)
-		)
+		}
 
 		WITH production
 
@@ -88,7 +94,10 @@ const getCreateUpdateQuery = (action) => {
 				($season.differentiator IS NULL AND existingSeason.differentiator IS NULL) OR
 				$season.differentiator = existingSeason.differentiator
 
-		FOREACH (item IN CASE WHEN $season.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingSeason, production) {
+			WITH existingSeason, production
+			WHERE NOT ($season.name IS NULL)
+
 			MERGE (season:Season {
 				uuid: COALESCE(existingSeason.uuid, $season.uuid),
 				name: $season.name
@@ -96,7 +105,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET season.differentiator = $season.differentiator
 
 			CREATE (production)-[:PART_OF_SEASON]->(season)
-		)
+		}
 
 		WITH production
 
@@ -105,7 +114,10 @@ const getCreateUpdateQuery = (action) => {
 				($festival.differentiator IS NULL AND existingFestival.differentiator IS NULL) OR
 				$festival.differentiator = existingFestival.differentiator
 
-		FOREACH (item IN CASE WHEN $festival.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingFestival, production) {
+			WITH existingFestival, production
+			WHERE NOT ($festival.name IS NULL)
+
 			MERGE (festival:Festival {
 				uuid: COALESCE(existingFestival.uuid, $festival.uuid),
 				name: $festival.name
@@ -113,7 +125,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET festival.differentiator = $festival.differentiator
 
 			CREATE (production)-[:PART_OF_FESTIVAL]->(festival)
-		)
+		}
 
 		WITH DISTINCT production
 
@@ -121,10 +133,13 @@ const getCreateUpdateQuery = (action) => {
 
 			OPTIONAL MATCH (existingSubProduction:Production { uuid: subProductionParam.uuid })
 
-			FOREACH (item IN CASE WHEN existingSubProduction IS NULL THEN [] ELSE [1] END |
+			CALL (existingSubProduction, production, subProductionParam) {
+				WITH existingSubProduction, production, subProductionParam
+				WHERE NOT (existingSubProduction IS NULL)
+
 				CREATE (production)-[:HAS_SUB_PRODUCTION { position: subProductionParam.position }]->
 					(existingSubProduction)
-			)
+			}
 
 		WITH DISTINCT production
 
@@ -145,7 +160,10 @@ const getCreateUpdateQuery = (action) => {
 							producerPersonParam.differentiator = existingProducerPerson.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN producerPersonParam IS NULL THEN [] ELSE [1] END |
+				CALL (existingProducerPerson, producerCredit, producerPersonParam, production) {
+					WITH existingProducerPerson, producerCredit, producerPersonParam, production
+					WHERE NOT (producerPersonParam IS NULL)
+
 					MERGE (producerPerson:Person {
 						uuid: COALESCE(existingProducerPerson.uuid, producerPersonParam.uuid),
 						name: producerPersonParam.name
@@ -158,7 +176,7 @@ const getCreateUpdateQuery = (action) => {
 							entityPosition: producerPersonParam.position,
 							credit: producerCredit.name
 						}]->(producerPerson)
-				)
+				}
 
 			WITH DISTINCT production, producerCredit
 
@@ -177,7 +195,10 @@ const getCreateUpdateQuery = (action) => {
 							producerCompanyParam.differentiator = existingProducerCompany.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN producerCompanyParam IS NULL THEN [] ELSE [1] END |
+				CALL (existingProducerCompany, producerCompanyParam, producerCredit, production) {
+					WITH existingProducerCompany, producerCompanyParam, producerCredit, production
+					WHERE NOT (producerCompanyParam IS NULL)
+
 					MERGE (producerCompany:Company {
 						uuid: COALESCE(existingProducerCompany.uuid, producerCompanyParam.uuid),
 						name: producerCompanyParam.name
@@ -190,7 +211,7 @@ const getCreateUpdateQuery = (action) => {
 							entityPosition: producerCompanyParam.position,
 							credit: producerCredit.name
 						}]->(producerCompany)
-				)
+				}
 
 				WITH production, producerCredit, producerCompanyParam
 
@@ -215,11 +236,17 @@ const getCreateUpdateQuery = (action) => {
 							(creditedMemberParam.differentiator IS NULL AND existingPerson.differentiator IS NULL) OR
 							creditedMemberParam.differentiator = existingPerson.differentiator
 
-					FOREACH (item IN CASE WHEN SIZE(producerCompanyParam.members) > 0 THEN [1] ELSE [] END |
-						SET producerCompanyRel.creditedMemberUuids = []
-					)
+					CALL (producerCompanyParam, producerCompanyRel) {
+						WITH producerCompanyParam, producerCompanyRel
+						WHERE SIZE(producerCompanyParam.members) > 0
 
-					FOREACH (item IN CASE WHEN creditedMemberParam IS NULL THEN [] ELSE [1] END |
+						SET producerCompanyRel.creditedMemberUuids = []
+					}
+
+					CALL (creditedCompany, creditedMemberParam, existingPerson, producerCompanyRel, producerCredit, production) {
+						WITH creditedCompany, creditedMemberParam, existingPerson, producerCompanyRel, producerCredit, production
+						WHERE NOT (creditedMemberParam IS NULL)
+
 						MERGE (creditedMember:Person {
 							uuid: COALESCE(existingPerson.uuid, creditedMemberParam.uuid),
 							name: creditedMemberParam.name
@@ -235,7 +262,7 @@ const getCreateUpdateQuery = (action) => {
 
 						SET producerCompanyRel.creditedMemberUuids =
 							producerCompanyRel.creditedMemberUuids + creditedMember.uuid
-					)
+					}
 
 		WITH DISTINCT production
 
@@ -246,7 +273,10 @@ const getCreateUpdateQuery = (action) => {
 					(castMemberParam.differentiator IS NULL AND existingPerson.differentiator IS NULL) OR
 					castMemberParam.differentiator = existingPerson.differentiator
 
-			FOREACH (item IN CASE WHEN castMemberParam IS NULL THEN [] ELSE [1] END |
+			CALL (castMemberParam, existingPerson, production) {
+				WITH castMemberParam, existingPerson, production
+				WHERE NOT (castMemberParam IS NULL)
+
 				MERGE (castMember:Person {
 					uuid: COALESCE(existingPerson.uuid, castMemberParam.uuid),
 					name: castMemberParam.name
@@ -264,8 +294,8 @@ const getCreateUpdateQuery = (action) => {
 							qualifier: role.qualifier,
 							isAlternate: role.isAlternate
 						}]->(castMember)
-				)
-			)
+					)
+			}
 
 		WITH DISTINCT production
 
@@ -298,7 +328,10 @@ const getCreateUpdateQuery = (action) => {
 							creativePersonParam.differentiator = existingCreativePerson.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN creativePersonParam IS NULL THEN [] ELSE [1] END |
+				CALL (creativeCredit, creativePersonParam, existingCreativePerson) {
+					WITH creativeCredit, creativePersonParam, existingCreativePerson
+					WHERE NOT (creativePersonParam IS NULL)
+
 					MERGE (creativePerson:Person {
 						uuid: COALESCE(existingCreativePerson.uuid, creativePersonParam.uuid),
 						name: creativePersonParam.name
@@ -307,7 +340,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CREATE (creativeCredit)-
 						[:HAS_CREDITED_ENTITY { entityPosition: creativePersonParam.position }]->(creativePerson)
-				)
+				}
 
 			WITH DISTINCT production, creativeCreditParam, creativeCredit
 
@@ -326,7 +359,10 @@ const getCreateUpdateQuery = (action) => {
 							creativeCompanyParam.differentiator = existingCreativeCompany.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN creativeCompanyParam IS NULL THEN [] ELSE [1] END |
+				CALL (creativeCompanyParam, creativeCredit, existingCreativeCompany) {
+					WITH creativeCompanyParam, creativeCredit, existingCreativeCompany
+					WHERE NOT (creativeCompanyParam IS NULL)
+
 					MERGE (creativeCompany:Company {
 						uuid: COALESCE(existingCreativeCompany.uuid, creativeCompanyParam.uuid),
 						name: creativeCompanyParam.name
@@ -335,7 +371,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CREATE (creativeCredit)-[:HAS_CREDITED_ENTITY { entityPosition: creativeCompanyParam.position }]->
 						(creativeCompany)
-				)
+				}
 
 				WITH production, creativeCompanyParam, creativeCredit
 
@@ -356,11 +392,17 @@ const getCreateUpdateQuery = (action) => {
 							(creditedMemberParam.differentiator IS NULL AND existingPerson.differentiator IS NULL) OR
 							creditedMemberParam.differentiator = existingPerson.differentiator
 
-					FOREACH (item IN CASE WHEN SIZE(creativeCompanyParam.members) > 0 THEN [1] ELSE [] END |
-						SET creativeCompanyRel.creditedMemberUuids = []
-					)
+					CALL (creativeCompanyParam, creativeCompanyRel) {
+						WITH creativeCompanyParam, creativeCompanyRel
+						WHERE SIZE(creativeCompanyParam.members) > 0
 
-					FOREACH (item IN CASE WHEN creditedMemberParam IS NULL THEN [] ELSE [1] END |
+						SET creativeCompanyRel.creditedMemberUuids = []
+					}
+
+					CALL (creditedCompany, creditedMemberParam, creativeCompanyRel, creativeCredit, existingPerson) {
+						WITH creditedCompany, creditedMemberParam, creativeCompanyRel, creativeCredit, existingPerson
+						WHERE NOT (creditedMemberParam IS NULL)
+
 						MERGE (creditedMember:Person {
 							uuid: COALESCE(existingPerson.uuid, creditedMemberParam.uuid),
 							name: creditedMemberParam.name
@@ -375,7 +417,7 @@ const getCreateUpdateQuery = (action) => {
 
 						SET creativeCompanyRel.creditedMemberUuids =
 							creativeCompanyRel.creditedMemberUuids + creditedMember.uuid
-					)
+					}
 
 		WITH DISTINCT production
 
@@ -408,7 +450,10 @@ const getCreateUpdateQuery = (action) => {
 							crewPersonParam.differentiator = existingCrewPerson.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN crewPersonParam IS NULL THEN [] ELSE [1] END |
+				CALL (crewCredit, crewPersonParam, existingCrewPerson) {
+					WITH crewCredit, crewPersonParam, existingCrewPerson
+					WHERE NOT (crewPersonParam IS NULL)
+
 					MERGE (crewPerson:Person {
 						uuid: COALESCE(existingCrewPerson.uuid, crewPersonParam.uuid),
 						name: crewPersonParam.name
@@ -417,7 +462,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CREATE (crewCredit)-[:HAS_CREDITED_ENTITY { entityPosition: crewPersonParam.position }]->
 						(crewPerson)
-				)
+				}
 
 			WITH DISTINCT production, crewCreditParam, crewCredit
 
@@ -436,7 +481,10 @@ const getCreateUpdateQuery = (action) => {
 							crewCompanyParam.differentiator = existingCrewCompany.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN crewCompanyParam IS NULL THEN [] ELSE [1] END |
+				CALL (crewCompanyParam, crewCredit, existingCrewCompany) {
+					WITH crewCompanyParam, crewCredit, existingCrewCompany
+					WHERE NOT (crewCompanyParam IS NULL)
+
 					MERGE (crewCompany:Company {
 						uuid: COALESCE(existingCrewCompany.uuid, crewCompanyParam.uuid),
 						name: crewCompanyParam.name
@@ -445,7 +493,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CREATE (crewCredit)-[:HAS_CREDITED_ENTITY { entityPosition: crewCompanyParam.position }]->
 						(crewCompany)
-				)
+				}
 
 				WITH production, crewCompanyParam, crewCredit
 
@@ -466,11 +514,17 @@ const getCreateUpdateQuery = (action) => {
 							(creditedMemberParam.differentiator IS NULL AND existingPerson.differentiator IS NULL) OR
 							creditedMemberParam.differentiator = existingPerson.differentiator
 
-					FOREACH (item IN CASE WHEN SIZE(crewCompanyParam.members) > 0 THEN [1] ELSE [] END |
-						SET crewCompanyRel.creditedMemberUuids = []
-					)
+					CALL (crewCompanyParam, crewCompanyRel) {
+						WITH crewCompanyParam, crewCompanyRel
+						WHERE SIZE(crewCompanyParam.members) > 0
 
-					FOREACH (item IN CASE WHEN creditedMemberParam IS NULL THEN [] ELSE [1] END |
+						SET crewCompanyRel.creditedMemberUuids = []
+					}
+
+					CALL (creditedCompany, creditedMemberParam, crewCompanyRel, crewCredit, existingPerson) {
+						WITH creditedCompany, creditedMemberParam, crewCompanyRel, crewCredit, existingPerson
+						WHERE NOT (creditedMemberParam IS NULL)
+
 						MERGE (creditedMember:Person {
 							uuid: COALESCE(existingPerson.uuid, creditedMemberParam.uuid),
 							name: creditedMemberParam.name
@@ -485,7 +539,7 @@ const getCreateUpdateQuery = (action) => {
 
 						SET crewCompanyRel.creditedMemberUuids =
 							crewCompanyRel.creditedMemberUuids + creditedMember.uuid
-					)
+					}
 
 		WITH DISTINCT production
 
@@ -501,7 +555,10 @@ const getCreateUpdateQuery = (action) => {
 					(reviewParam.critic.differentiator IS NULL AND existingPerson.differentiator IS NULL) OR
 					reviewParam.critic.differentiator = existingPerson.differentiator
 
-			FOREACH (item IN CASE WHEN reviewParam IS NULL THEN [] ELSE [1] END |
+			CALL (existingCompany, existingPerson, production, reviewParam) {
+				WITH existingCompany, existingPerson, production, reviewParam
+				WHERE NOT (reviewParam IS NULL)
+
 				CREATE (production)-[:HAS_REVIEW { position: reviewParam.position }]->
 					(review:Review { url: reviewParam.url, date: reviewParam.date })
 
@@ -520,7 +577,7 @@ const getCreateUpdateQuery = (action) => {
 					ON CREATE SET critic.differentiator = reviewParam.critic.differentiator
 
 				CREATE (review)-[:HAS_CRITIC]->(critic)
-			)
+			}
 
 		WITH DISTINCT production
 

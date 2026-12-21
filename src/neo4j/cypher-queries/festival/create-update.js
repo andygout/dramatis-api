@@ -31,7 +31,10 @@ const getCreateUpdateQuery = (action) => {
 				($festivalSeries.differentiator IS NULL AND existingFestivalSeries.differentiator IS NULL) OR
 				$festivalSeries.differentiator = existingFestivalSeries.differentiator
 
-		FOREACH (item IN CASE WHEN $festivalSeries.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingFestivalSeries, festival) {
+			WITH existingFestivalSeries, festival
+			WHERE NOT ($festivalSeries.name IS NULL)
+
 			MERGE (festivalSeries:FestivalSeries {
 				uuid: COALESCE(existingFestivalSeries.uuid, $festivalSeries.uuid),
 				name: $festivalSeries.name
@@ -39,7 +42,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET festivalSeries.differentiator = $festivalSeries.differentiator
 
 			CREATE (festival)-[:PART_OF_FESTIVAL_SERIES]->(festivalSeries)
-		)
+		}
 
 		WITH DISTINCT festival
 

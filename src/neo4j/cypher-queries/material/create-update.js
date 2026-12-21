@@ -75,7 +75,10 @@ const getCreateUpdateQuery = (action) => {
 					$originalVersionMaterial.differentiator = existingOriginalVersionMaterial.differentiator
 				)
 
-		FOREACH (item IN CASE WHEN $originalVersionMaterial.name IS NULL THEN [] ELSE [1] END |
+		CALL (existingOriginalVersionMaterial, material) {
+			WITH existingOriginalVersionMaterial, material
+			WHERE NOT ($originalVersionMaterial.name IS NULL)
+
 			MERGE (originalVersionMaterial:Material {
 				uuid: COALESCE(existingOriginalVersionMaterial.uuid, $originalVersionMaterial.uuid),
 				name: $originalVersionMaterial.name
@@ -83,7 +86,7 @@ const getCreateUpdateQuery = (action) => {
 				ON CREATE SET originalVersionMaterial.differentiator = $originalVersionMaterial.differentiator
 
 			CREATE (material)-[:SUBSEQUENT_VERSION_OF]->(originalVersionMaterial)
-		)
+		}
 
 		WITH material
 
@@ -100,7 +103,10 @@ const getCreateUpdateQuery = (action) => {
 						(writingPersonParam.differentiator IS NULL AND existingWritingPerson.differentiator IS NULL) OR
 						writingPersonParam.differentiator = existingWritingPerson.differentiator
 
-				FOREACH (item IN CASE WHEN writingPersonParam IS NULL THEN [] ELSE [1] END |
+				CALL (existingWritingPerson, material, writingCredit, writingPersonParam) {
+					WITH existingWritingPerson, material, writingCredit, writingPersonParam
+					WHERE NOT (writingPersonParam IS NULL)
+
 					MERGE (writingPerson:Person {
 						uuid: COALESCE(existingWritingPerson.uuid, writingPersonParam.uuid),
 						name: writingPersonParam.name
@@ -114,7 +120,7 @@ const getCreateUpdateQuery = (action) => {
 							credit: writingCredit.name,
 							creditType: writingCredit.creditType
 						}]->(writingPerson)
-				)
+				}
 
 			WITH DISTINCT material, writingCredit
 
@@ -133,7 +139,10 @@ const getCreateUpdateQuery = (action) => {
 							writingCompanyParam.differentiator = existingWritingCompany.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN writingCompanyParam IS NULL THEN [] ELSE [1] END |
+				CALL (existingWritingCompany, material, writingCredit, writingCompanyParam) {
+					WITH existingWritingCompany, material, writingCredit, writingCompanyParam
+					WHERE NOT (writingCompanyParam IS NULL)
+
 					MERGE (writingCompany:Company {
 						uuid: COALESCE(existingWritingCompany.uuid, writingCompanyParam.uuid),
 						name: writingCompanyParam.name
@@ -147,7 +156,7 @@ const getCreateUpdateQuery = (action) => {
 							credit: writingCredit.name,
 							creditType: writingCredit.creditType
 						}]->(writingCompany)
-				)
+				}
 
 			WITH DISTINCT material, writingCredit
 
@@ -166,7 +175,10 @@ const getCreateUpdateQuery = (action) => {
 							sourceMaterialParam.differentiator = existingSourceMaterial.differentiator
 						)
 
-				FOREACH (item IN CASE WHEN sourceMaterialParam IS NULL THEN [] ELSE [1] END |
+				CALL (existingSourceMaterial, material, sourceMaterialParam, writingCredit) {
+					WITH existingSourceMaterial, material, sourceMaterialParam, writingCredit
+					WHERE NOT (sourceMaterialParam IS NULL)
+
 					MERGE (sourceMaterial:Material {
 						uuid: COALESCE(existingSourceMaterial.uuid, sourceMaterialParam.uuid),
 						name: sourceMaterialParam.name
@@ -179,7 +191,7 @@ const getCreateUpdateQuery = (action) => {
 							entityPosition: sourceMaterialParam.position,
 							credit: writingCredit.name
 						}]->(sourceMaterial)
-				)
+				}
 
 		WITH DISTINCT material
 
@@ -190,7 +202,10 @@ const getCreateUpdateQuery = (action) => {
 					(subMaterialParam.differentiator IS NULL AND existingSubMaterial.differentiator IS NULL) OR
 					subMaterialParam.differentiator = existingSubMaterial.differentiator
 
-			FOREACH (item IN CASE WHEN subMaterialParam IS NULL THEN [] ELSE [1] END |
+			CALL (existingSubMaterial, material, subMaterialParam) {
+				WITH existingSubMaterial, material, subMaterialParam
+				WHERE NOT (subMaterialParam IS NULL)
+
 				MERGE (subMaterial:Material {
 					uuid: COALESCE(existingSubMaterial.uuid, subMaterialParam.uuid),
 					name: subMaterialParam.name
@@ -201,7 +216,7 @@ const getCreateUpdateQuery = (action) => {
 						subMaterial.year = subMaterialParam.year
 
 				CREATE (material)-[:HAS_SUB_MATERIAL { position: subMaterialParam.position }]->(subMaterial)
-			)
+			}
 
 		WITH DISTINCT material
 
@@ -222,10 +237,18 @@ const getCreateUpdateQuery = (action) => {
 					(settingParam.locale.differentiator IS NULL AND existingLocale.differentiator IS NULL) OR
 					settingParam.locale.differentiator = existingLocale.differentiator
 
-			FOREACH (item IN CASE WHEN settingParam IS NULL THEN [] ELSE [1] END |
+			CALL (existingTime, existingPlace, existingLocale, material, settingParam) {
+				WITH existingTime, existingPlace, existingLocale, material, settingParam
+				WHERE NOT (settingParam IS NULL)
+
 				CREATE (material)-[:HAS_SETTING { position: settingParam.position }]->(setting:Setting)
 
-				FOREACH (item IN CASE WHEN settingParam.time.name IS NULL THEN [] ELSE [1] END |
+				WITH existingTime, existingPlace, existingLocale, material, settingParam, setting
+
+				CALL (existingTime, setting, settingParam) {
+					WITH existingTime, setting, settingParam
+					WHERE NOT (settingParam.time.name IS NULL)
+
 					MERGE (time:Time {
 						uuid: COALESCE(existingTime.uuid, settingParam.time.uuid),
 						name: settingParam.time.name
@@ -233,9 +256,12 @@ const getCreateUpdateQuery = (action) => {
 						ON CREATE SET time.differentiator = settingParam.time.differentiator
 
 					CREATE (setting)-[:HAS_TIME]->(time)
-				)
+				}
 
-				FOREACH (item IN CASE WHEN settingParam.place.name IS NULL THEN [] ELSE [1] END |
+				CALL (existingPlace, setting, settingParam) {
+					WITH existingPlace, setting, settingParam
+					WHERE NOT (settingParam.place.name IS NULL)
+
 					MERGE (place:Place {
 						uuid: COALESCE(existingPlace.uuid, settingParam.place.uuid),
 						name: settingParam.place.name
@@ -243,9 +269,12 @@ const getCreateUpdateQuery = (action) => {
 						ON CREATE SET place.differentiator = settingParam.place.differentiator
 
 					CREATE (setting)-[:HAS_PLACE]->(place)
-				)
+				}
 
-				FOREACH (item IN CASE WHEN settingParam.locale.name IS NULL THEN [] ELSE [1] END |
+				CALL (existingLocale, setting, settingParam) {
+					WITH existingLocale, setting, settingParam
+					WHERE NOT (settingParam.locale.name IS NULL)
+
 					MERGE (locale:Locale {
 						uuid: COALESCE(existingLocale.uuid, settingParam.locale.uuid),
 						name: settingParam.locale.name
@@ -253,9 +282,8 @@ const getCreateUpdateQuery = (action) => {
 						ON CREATE SET locale.differentiator = settingParam.locale.differentiator
 
 					CREATE (setting)-[:HAS_LOCALE]->(locale)
-				)
-			)
-
+				}
+			}
 		WITH DISTINCT material
 
 		UNWIND (CASE $characterGroups WHEN [] THEN [{ characters: [] }] ELSE $characterGroups END) AS characterGroup
@@ -272,7 +300,10 @@ const getCreateUpdateQuery = (action) => {
 						(characterParam.differentiator IS NULL AND existingCharacter.differentiator IS NULL) OR
 						characterParam.differentiator = existingCharacter.differentiator
 
-				FOREACH (item IN CASE WHEN characterParam IS NULL THEN [] ELSE [1] END |
+				CALL (characterGroup, characterParam, existingCharacter, material) {
+					WITH characterGroup, characterParam, existingCharacter, material
+					WHERE NOT (characterParam IS NULL)
+
 					MERGE (character:Character {
 						uuid: COALESCE(existingCharacter.uuid, characterParam.uuid),
 						name: COALESCE(characterParam.underlyingName, characterParam.name)
@@ -290,7 +321,7 @@ const getCreateUpdateQuery = (action) => {
 							qualifier: characterParam.qualifier,
 							group: characterGroup.name
 						}]->(character)
-				)
+				}
 
 		WITH DISTINCT material
 
