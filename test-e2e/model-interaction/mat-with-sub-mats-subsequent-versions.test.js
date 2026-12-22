@@ -119,7 +119,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'Agamemnon',
 				differentiator: '1',
 				format: 'play',
-				year: '500',
+				year: '-458',
 				writingCredits: [
 					{
 						entities: [
@@ -163,7 +163,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'The Oresteia',
 				differentiator: '1',
 				format: 'trilogy of plays',
-				year: '500',
+				year: '-458',
 				writingCredits: [
 					{
 						entities: [
@@ -700,7 +700,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 				name: 'Agamemnon',
 				format: 'play',
-				year: 500,
+				year: -458,
 				surMaterial: {
 					model: 'MATERIAL',
 					uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -779,7 +779,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'The Oresteia',
 					format: 'trilogy of plays',
-					year: 500,
+					year: -458,
 					writingCredits: [
 						{
 							model: 'WRITING_CREDIT',
@@ -879,7 +879,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 						uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 						name: 'Agamemnon',
 						format: 'play',
-						year: 500,
+						year: -458,
 						writingCredits: [
 							{
 								model: 'WRITING_CREDIT',
@@ -1273,7 +1273,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -1324,7 +1324,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'The Oresteia',
 					format: 'trilogy of plays',
-					year: 500,
+					year: -458,
 					surMaterial: null,
 					writingCredits: [
 						{
@@ -1448,7 +1448,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -1639,7 +1639,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -1690,7 +1690,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'The Oresteia',
 					format: 'trilogy of plays',
-					year: 500,
+					year: -458,
 					surMaterial: null,
 					writingCredits: [
 						{
@@ -1814,7 +1814,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -2005,7 +2005,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -2056,7 +2056,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'The Oresteia',
 					format: 'trilogy of plays',
-					year: 500,
+					year: -458,
 					surMaterial: null,
 					writingCredits: [
 						{
@@ -2180,7 +2180,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,
@@ -2290,7 +2290,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 					uuid: AGAMEMNON_ORIGINAL_VERSION_MATERIAL_UUID,
 					name: 'Agamemnon',
 					format: 'play',
-					year: 500,
+					year: -458,
 					surMaterial: {
 						model: 'MATERIAL',
 						uuid: THE_ORESTEIA_ORIGINAL_VERSION_MATERIAL_UUID,

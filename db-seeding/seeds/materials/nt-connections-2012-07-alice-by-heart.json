@@ -152,7 +152,8 @@
 					"name": "Cards"
 				},
 				{
-					"name": "Children"
+					"name": "Children",
+					"differentiator": "Alice by Heart"
 				}
 			]
 		}

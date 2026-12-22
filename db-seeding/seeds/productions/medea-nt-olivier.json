@@ -1,0 +1,684 @@
+{
+	"name": "Medea",
+	"startDate": "2014-07-14",
+	"pressDate": "2014-07-21",
+	"endDate": "2014-09-04",
+	"material": {
+		"name": "Medea",
+		"differentiator": "2"
+	},
+	"venue": {
+		"name": "Olivier Theatre"
+	},
+	"producerCredits": [
+		{
+			"entities": [
+				{
+					"model": "COMPANY",
+					"name": "National Theatre Company"
+				}
+			]
+		}
+	],
+	"cast": [
+		{
+			"name": "Michaela Coel",
+			"roles": [
+				{
+					"name": "Nurse"
+				}
+			]
+		},
+		{
+			"name": "Helen McCrory",
+			"roles": [
+				{
+					"name": "Medea"
+				}
+			]
+		},
+		{
+			"name": "Dominic Rowan",
+			"roles": [
+				{
+					"name": "Aegeus, King of Athens"
+				}
+			]
+		},
+		{
+			"name": "Danny Sapani",
+			"roles": [
+				{
+					"name": "Jason"
+				}
+			]
+		},
+		{
+			"name": "Clemmie Sveaas",
+			"roles": [
+				{
+					"name": "Kreusa"
+				},
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Martin Turner",
+			"roles": [
+				{
+					"name": "Kreon, King of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Toby Wharton",
+			"roles": [
+				{
+					"name": "Jason's attendant"
+				}
+			]
+		},
+		{
+			"name": "T'Jai Adu-Yeboah",
+			"roles": [
+				{
+					"name": "Medea's son (group #1)",
+					"characterName": "Medea's sons",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Ricco Godfrey Brown",
+			"roles": [
+				{
+					"name": "Medea's son (group #1)",
+					"characterName": "Medea's sons",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Trevor Imani",
+			"roles": [
+				{
+					"name": "Medea's son (group #2)",
+					"characterName": "Medea's sons",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Kyron Wilson",
+			"roles": [
+				{
+					"name": "Medea's son (group #2)",
+					"characterName": "Medea's sons",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Joel McDermott",
+			"roles": [
+				{
+					"name": "Medea's son (group #3)",
+					"characterName": "Medea's sons",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Jude Pearce",
+			"roles": [
+				{
+					"name": "Medea's son (group #3)",
+					"characterName": "Medea's sons",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Lorna Brown",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Vivien Carter",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Amy Griffiths",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Hazel Holder",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Jane Leaney",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Caroline Martin",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Daisy Maywood",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Yuyu Rau",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Petra Söör",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Naomi Tadevossian",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Cath Whitefield",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Jane Wymark",
+			"roles": [
+				{
+					"name": "Chorus",
+					"characterName": "The Chorus, Women of Corinth"
+				}
+			]
+		},
+		{
+			"name": "Simon Desborough",
+			"roles": [
+				{
+					"name": "Ensemble"
+				}
+			]
+		},
+		{
+			"name": "Adrian Grove",
+			"roles": [
+				{
+					"name": "Ensemble"
+				}
+			]
+		}
+	],
+	"creativeCredits": [
+		{
+			"name": "Director",
+			"entities": [
+				{
+					"name": "Carrie Cracknell"
+				}
+			]
+		},
+		{
+			"name": "Designer",
+			"entities": [
+				{
+					"name": "Tom Scutt"
+				}
+			]
+		},
+		{
+			"name": "Lighting Designer",
+			"entities": [
+				{
+					"name": "Lucy Carter"
+				}
+			]
+		},
+		{
+			"name": "Sound Designer",
+			"entities": [
+				{
+					"name": "Gregory Clarke"
+				}
+			]
+		},
+		{
+			"name": "Music",
+			"entities": [
+				{
+					"name": "Will Gregory"
+				},
+				{
+					"name": "Alison Goldfrapp"
+				}
+			]
+		},
+		{
+			"name": "Musical Director",
+			"entities": [
+				{
+					"name": "Ian Watson"
+				}
+			]
+		},
+		{
+			"name": "Choreography",
+			"entities": [
+				{
+					"name": "Lucy Guerin"
+				}
+			]
+		},
+		{
+			"name": "Fight Director",
+			"entities": [
+				{
+					"name": "Owain Gwynn"
+				}
+			]
+		},
+		{
+			"name": "Staff Director",
+			"entities": [
+				{
+					"name": "Ned Bennett"
+				}
+			]
+		},
+		{
+			"name": "Company Voice and Dialect Work",
+			"entities": [
+				{
+					"name": "Jeanette Nelson"
+				},
+				{
+					"name": "Daniele Lydon"
+				}
+			]
+		},
+		{
+			"name": "Casting Directors",
+			"entities": [
+				{
+					"name": "Wendy Spon"
+				},
+				{
+					"name": "Charlotte Sutton"
+				}
+			]
+		}
+	],
+	"crewCredits": [
+		{
+			"name": "Production Manager",
+			"entities": [
+				{
+					"name": "Martin Barron"
+				}
+			]
+		},
+		{
+			"name": "Deputy Production Manager",
+			"entities": [
+				{
+					"name": "Gary Pell"
+				}
+			]
+		},
+		{
+			"name": "Stage Manager",
+			"entities": [
+				{
+					"name": "Alison Rankin"
+				}
+			]
+		},
+		{
+			"name": "Deputy Stage Manager",
+			"entities": [
+				{
+					"name": "Ben Donoghue"
+				}
+			]
+		},
+		{
+			"name": "Assistant Stage Managers",
+			"entities": [
+				{
+					"name": "Gareth Newcombe"
+				},
+				{
+					"name": "Laura Sully"
+				}
+			]
+		},
+		{
+			"name": "Stage Supervisor",
+			"entities": [
+				{
+					"name": "Bob Cross"
+				}
+			]
+		},
+		{
+			"name": "Costume Supervisor",
+			"entities": [
+				{
+					"name": "Rebecca Elson"
+				}
+			]
+		},
+		{
+			"name": "Costume Show Buyer",
+			"entities": [
+				{
+					"name": "Fiona Parker"
+				}
+			]
+		},
+		{
+			"name": "Wigs, Hair and Make-up Supervisor",
+			"entities": [
+				{
+					"name": "Sarah Louise Packham"
+				}
+			]
+		},
+		{
+			"name": "Prop Supervisor",
+			"entities": [
+				{
+					"name": "Eleanor Smith"
+				}
+			]
+		},
+		{
+			"name": "Prop Buyer",
+			"entities": [
+				{
+					"name": "Camilla Winter"
+				}
+			]
+		},
+		{
+			"name": "Assistants to the Designer",
+			"entities": [
+				{
+					"name": "Amy Cook"
+				},
+				{
+					"name": "Cai Dyfan"
+				},
+				{
+					"name": "Holly Piggot"
+				},
+				{
+					"name": "James Turner"
+				}
+			]
+		},
+		{
+			"name": "Lighting Supervisor",
+			"entities": [
+				{
+					"name": "Marc Williams"
+				}
+			]
+		},
+		{
+			"name": "Lighting Programmer",
+			"entities": [
+				{
+					"name": "Daniel Haggerty"
+				}
+			]
+		},
+		{
+			"name": "Sound Operator",
+			"entities": [
+				{
+					"name": "Mike Winship"
+				}
+			]
+		},
+		{
+			"name": "Production Sound Engineer",
+			"entities": [
+				{
+					"name": "Ed Ferguson"
+				}
+			]
+		},
+		{
+			"name": "Project Draughting",
+			"entities": [
+				{
+					"name": "Alan Bain"
+				}
+			]
+		},
+		{
+			"name": "Digital Art",
+			"entities": [
+				{
+					"name": "Emma Pile"
+				}
+			]
+		},
+		{
+			"name": "Rigging Supervisor",
+			"entities": [
+				{
+					"name": "Kieron Gonzalez"
+				}
+			]
+		},
+		{
+			"name": "Automation Programmer",
+			"entities": [
+				{
+					"name": "Adam Fretwell"
+				}
+			]
+		},
+		{
+			"name": "Armourer and Special Effect Supervisor",
+			"entities": [
+				{
+					"name": "Paul Wanklin"
+				}
+			]
+		},
+		{
+			"name": "Production Carpenter",
+			"entities": [
+				{
+					"name": "Craig Emerson"
+				}
+			]
+		},
+		{
+			"name": "Production Placement",
+			"entities": [
+				{
+					"name": "Zoe Davies"
+				}
+			]
+		},
+		{
+			"name": "Classical Theatre Consultant",
+			"entities": [
+				{
+					"name": "Lucy Jackson"
+				}
+			]
+		},
+		{
+			"name": "Production Photographer",
+			"entities": [
+				{
+					"name": "Richard Hubert Smith"
+				}
+			]
+		}
+	],
+	"reviews": [
+		{
+			"url": "https://www.telegraph.co.uk/culture/theatre/theatre-reviews/10980862/Medea-National-Theatre-review-thrilling-and-merciless.html",
+			"date": "2014-07-22",
+			"publication": {
+				"name": "Daily Telegraph"
+			},
+			"critic": {
+				"name": "Charles Spencer"
+			}
+		},
+		{
+			"url": "https://www.dailymail.com/tvshowbiz/article-2700820/An-exciting-fashionable-production-horrid-play-QUENTIN-LETTS-reviews-Medea.html",
+			"date": "2014-07-22",
+			"publication": {
+				"name": "Daily Mail"
+			},
+			"critic": {
+				"name": "Quentin Letts"
+			}
+		},
+		{
+			"url": "https://www.theguardian.com/stage/2014/jul/22/medea-carrie-cracknell-helen-mccrory-national-theatre-review",
+			"date": "2014-07-22",
+			"publication": {
+				"name": "The Guardian"
+			},
+			"critic": {
+				"name": "Michael Billington"
+			}
+		},
+		{
+			"url": "https://www.ft.com/content/0bc57680-1182-11e4-b356-00144feabdc0",
+			"date": "2014-07-22",
+			"publication": {
+				"name": "Financial Times"
+			},
+			"critic": {
+				"name": "Ian Shuttleworth"
+			}
+		},
+		{
+			"url": "https://www.thetimes.com/culture/theatre-dance/article/medea-at-the-olivier-se1-fvqjwpkxt98?eafs_enabled=false",
+			"date": "2014-07-22",
+			"publication": {
+				"name": "The Times"
+			},
+			"critic": {
+				"name": "Kate Bassett"
+			}
+		},
+		{
+			"url": "https://www.thejc.com/life/theatre/review-medea-hv1e9avw",
+			"date": "2014-07-24",
+			"publication": {
+				"name": "Jewish Chronicle"
+			},
+			"critic": {
+				"name": "Ian Nathan"
+			}
+		},
+		{
+			"url": "https://www.express.co.uk/entertainment/theatre/491278/Greek-tragedy-Medea-at-the-National-Theatre",
+			"date": "2014-07-24",
+			"publication": {
+				"name": "Daily Express"
+			},
+			"critic": {
+				"name": "Neil Norman"
+			}
+		},
+		{
+			"url": "https://www.thetimes.com/culture/theatre-dance/article/medea-national-theatre-cmtvw87v328",
+			"date": "2014-07-27",
+			"publication": {
+				"name": "Sunday Times"
+			},
+			"critic": {
+				"name": "Maxie Szalwinska"
+			}
+		},
+		{
+			"url": "https://www.theguardian.com/stage/2014/jul/27/medea-helen-mccrory-review",
+			"date": "2014-07-27",
+			"publication": {
+				"name": "Observer"
+			},
+			"critic": {
+				"name": "Susannah Clapp"
+			}
+		},
+		{
+			"url": "https://spectator.com/article/let-s-face-it-greek-tragedy-is-often-earnest-obscure-or-boring-not-this-medea/",
+			"date": "2014-07-31",
+			"publication": {
+				"name": "The Spectator"
+			},
+			"critic": {
+				"name": "Lloyd Evans"
+			}
+		}
+	]
+}

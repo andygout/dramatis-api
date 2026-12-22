@@ -1,0 +1,69 @@
+{
+	"name": "Oedipus",
+	"differentiator": "1",
+	"format": "play",
+	"year": "-429",
+	"writingCredits": [
+		{
+			"entities": [
+				{
+					"name": "Sophocles"
+				}
+			]
+		}
+	],
+	"settings": [
+		{
+			"time": {
+				"name": "Ancient Greece"
+			},
+			"place": {
+				"name": "Thebes"
+			},
+			"locale": {
+				"name": "Royal palace"
+			}
+		}
+	],
+	"characterGroups": [
+		{
+			"characters": [
+				{
+					"name": "Oedipus"
+				},
+				{
+					"name": "Priest",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Creon",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Tiresias"
+				},
+				{
+					"name": "Boy with Tiresias"
+				},
+				{
+					"name": "Jocasta"
+				},
+				{
+					"name": "Messenger from Corinth"
+				},
+				{
+					"name": "Shepherd",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Messenger",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Chorus",
+					"differentiator": "Oedipus"
+				}
+			]
+		}
+	]
+}

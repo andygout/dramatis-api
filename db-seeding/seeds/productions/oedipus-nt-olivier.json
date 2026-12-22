@@ -1,0 +1,517 @@
+{
+	"name": "Oedipus",
+	"startDate": "2008-10-08",
+	"pressDate": "2008-10-15",
+	"endDate": "2009-01-04",
+	"material": {
+		"name": "Oedipus",
+		"differentiator": "2"
+	},
+	"venue": {
+		"name": "Olivier Theatre"
+	},
+	"producerCredits": [
+		{
+			"entities": [
+				{
+					"model": "COMPANY",
+					"name": "National Theatre Company"
+				}
+			]
+		}
+	],
+	"cast": [
+		{
+			"name": "Ralph Fiennes",
+			"roles": [
+				{
+					"name": "Oedipus"
+				}
+			]
+		},
+		{
+			"name": "David Burke",
+			"roles": [
+				{
+					"name": "Priest"
+				}
+			]
+		},
+		{
+			"name": "Jasper Britton",
+			"roles": [
+				{
+					"name": "Creon"
+				}
+			]
+		},
+		{
+			"name": "Alan Howard",
+			"roles": [
+				{
+					"name": "Teiresias"
+				}
+			]
+		},
+		{
+			"name": "Clare Higgins",
+			"roles": [
+				{
+					"name": "Jocasta"
+				}
+			]
+		},
+		{
+			"name": "Malcolm Storry",
+			"roles": [
+				{
+					"name": "Stranger from Corinth"
+				}
+			]
+		},
+		{
+			"name": "Alfred Burke",
+			"roles": [
+				{
+					"name": "Shepherd"
+				}
+			]
+		},
+		{
+			"name": "Gwilym Lee",
+			"roles": [
+				{
+					"name": "Messenger"
+				}
+			]
+		},
+		{
+			"name": "Reece Beaumont",
+			"roles": [
+				{
+					"name": "Boy with Teiresias"
+				}
+			]
+		},
+		{
+			"name": "Derek Barnes",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Patrick Brennan",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Edward Clayton",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Sam Cox",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Russell Dixon",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Darren Fox",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Richard Freeman",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Neil McCaul",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Paul McCleary",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Seymour Matthews",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Stanley Page",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Steven Page",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Christopher Saul",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "David Shaw-Parker",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Robert Willox",
+			"roles": [
+				{
+					"name": "Chorus"
+				}
+			]
+		},
+		{
+			"name": "Polly Dartford",
+			"roles": [
+				{
+					"name": "Child (group #1)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Otto Farrant",
+			"roles": [
+				{
+					"name": "Child (group #1)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Theo Fewell",
+			"roles": [
+				{
+					"name": "Child (group #1)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Francesca Marshall",
+			"roles": [
+				{
+					"name": "Child (group #1)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Christopher Ashley",
+			"roles": [
+				{
+					"name": "Child (group #2)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Gabrielle Donaldson",
+			"roles": [
+				{
+					"name": "Child (group #2)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Shannon-Fleur Roux",
+			"roles": [
+				{
+					"name": "Child (group #2)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		},
+		{
+			"name": "Felix Zadek-Eding",
+			"roles": [
+				{
+					"name": "Child (group #2)",
+					"characterName": "Children",
+					"isAlternate": true
+				}
+			]
+		}
+	],
+	"creativeCredits": [
+		{
+			"name": "Director",
+			"entities": [
+				{
+					"name": "Jonathan Kent"
+				}
+			]
+		},
+		{
+			"name": "Designer",
+			"entities": [
+				{
+					"name": "Paul Brown"
+				}
+			]
+		},
+		{
+			"name": "Lighting Designer",
+			"entities": [
+				{
+					"name": "Neil Austin"
+				}
+			]
+		},
+		{
+			"name": "Sound Designer",
+			"entities": [
+				{
+					"name": "Paul Groothuis"
+				}
+			]
+		},
+		{
+			"name": "Choreography",
+			"entities": [
+				{
+					"name": "Denni Sayers"
+				}
+			]
+		},
+		{
+			"name": "Music",
+			"entities": [
+				{
+					"name": "Jonathan Dove"
+				}
+			]
+		},
+		{
+			"name": "Musical Director",
+			"entities": [
+				{
+					"name": "Derek Barnes"
+				}
+			]
+		},
+		{
+			"name": "Staff Director",
+			"entities": [
+				{
+					"name": "Elly Green"
+				}
+			]
+		},
+		{
+			"name": "Company Voice and Dialect Work",
+			"entities": [
+				{
+					"name": "Jeanette Nelson"
+				}
+			]
+		},
+		{
+			"name": "Casting Directors",
+			"entities": [
+				{
+					"name": "Wendy Spon"
+				},
+				{
+					"name": "Alastair Coomer"
+				}
+			]
+		}
+	],
+	"crewCredits": [
+		{
+			"name": "Production Manager",
+			"entities": [
+				{
+					"name": "Diane Willmott"
+				}
+			]
+		},
+		{
+			"name": "Assistant Production Manager",
+			"entities": [
+				{
+					"name": "Jonathan Yeoman"
+				}
+			]
+		},
+		{
+			"name": "Stage Manager",
+			"entities": [
+				{
+					"name": "David Milling"
+				}
+			]
+		},
+		{
+			"name": "Deputy Stage Manager",
+			"entities": [
+				{
+					"name": "Anna Hill"
+				}
+			]
+		},
+		{
+			"name": "Assistant Stage Managers",
+			"entities": [
+				{
+					"name": "Ian Farmery"
+				},
+				{
+					"name": "Ali Biggs"
+				}
+			]
+		},
+		{
+			"name": "Customer Supervisor",
+			"entities": [
+				{
+					"name": "Rachel Dickson"
+				}
+			]
+		},
+		{
+			"name": "Prop Supervisor",
+			"entities": [
+				{
+					"name": "Ellie Smith"
+				}
+			]
+		},
+		{
+			"name": "Design Associate",
+			"entities": [
+				{
+					"name": "Adam Tayloe"
+				}
+			]
+		},
+		{
+			"name": "Assistant Designer",
+			"entities": [
+				{
+					"name": "Mauricio Elorriaga"
+				}
+			]
+		},
+		{
+			"name": "Assistant to the Lighting Designer",
+			"entities": [
+				{
+					"name": "Tom Snell"
+				}
+			]
+		},
+		{
+			"name": "Production Photographer",
+			"entities": [
+				{
+					"name": "Catherine Ashmore"
+				}
+			]
+		}
+	],
+	"reviews": [
+		{
+			"url": "https://www.telegraph.co.uk/culture/culturereviews/3562228/Oedipus-at-the-National-Theatre-Review.html",
+			"date": "2008-10-16",
+			"publication": {
+				"name": "Daily Telegraph"
+			},
+			"critic": {
+				"name": "Charles Spencer"
+			}
+		},
+		{
+			"url": "https://www.express.co.uk/entertainment/theatre/66672/Oedipus",
+			"date": "2008-10-16",
+			"publication": {
+				"name": "Daily Express"
+			},
+			"critic": {
+				"name": "Paul Callan"
+			}
+		},
+		{
+			"url": "https://www.theguardian.com/stage/2008/oct/16/theatre2",
+			"date": "2008-10-16",
+			"publication": {
+				"name": "The Guardian"
+			},
+			"critic": {
+				"name": "Michael Billington"
+			}
+		},
+		{
+			"url": "https://www.thetimes.com/article/oedipus-at-the-olivier-national-theatre-3062n9rlqxx",
+			"date": "2008-10-16",
+			"publication": {
+				"name": "The Times"
+			},
+			"critic": {
+				"name": "Benedict Nightingale"
+			}
+		}
+	]
+}
