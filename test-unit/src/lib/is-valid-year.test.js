@@ -9,7 +9,7 @@ describe('Is Valid Year module', () => {
 	context('input value is valid year', () => {
 		context('year is 9999 BCE', () => {
 			it('returns true', () => {
-				assert.equal(isValidYear(0), true);
+				assert.equal(isValidYear(-9999), true);
 			});
 		});
 
