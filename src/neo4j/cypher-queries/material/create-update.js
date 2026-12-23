@@ -239,7 +239,10 @@ const getCreateUpdateQuery = (action) => {
 
 			CALL (existingTime, existingPlace, existingLocale, material, settingParam) {
 				WITH existingTime, existingPlace, existingLocale, material, settingParam
-				WHERE NOT (settingParam IS NULL)
+				WHERE
+					settingParam.time.name IS NOT NULL OR
+					settingParam.place.name IS NOT NULL OR
+					settingParam.locale.name IS NOT NULL
 
 				CREATE (material)-[:HAS_SETTING { position: settingParam.position }]->(setting:Setting)
 
