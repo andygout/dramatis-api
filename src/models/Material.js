@@ -27,7 +27,7 @@ export default class Material extends MaterialBase {
 
 		this.format = getTrimmedOrEmptyString(format);
 
-		this.year = parseInt(year) || getTrimmedOrEmptyString(year);
+		this.year = isNaN(parseInt(year)) ? getTrimmedOrEmptyString(year) : parseInt(year);
 
 		this.originalVersionMaterial = new OriginalVersionMaterial(originalVersionMaterial);
 

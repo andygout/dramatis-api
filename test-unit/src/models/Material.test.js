@@ -106,35 +106,196 @@ describe('Material model', () => {
 		});
 
 		describe('year property', () => {
-			describe('value cannot be parsed as integer', () => {
-				it('assigns return value from getTrimmedOrEmptyString called with props value', async () => {
-					const instance = new Material({ year: 'Nineteen Fifty-Nine' });
+			describe('prop value cannot be parsed as integer', () => {
+				describe('value is absent from props', () => {
+					it('assigns empty string', async () => {
+						const instance = new Material();
 
-					sinonAssert.calledWithExactly(
-						stubs.stringsModule.getTrimmedOrEmptyString.getCall(4),
-						'Nineteen Fifty-Nine'
-					);
-					assert.equal(instance.year, 'Nineteen Fifty-Nine');
+						sinonAssert.calledWithExactly(
+							stubs.stringsModule.getTrimmedOrEmptyString.getCall(4),
+							undefined
+						);
+						assert.equal(instance.year, '');
+					});
+				});
+
+				describe('prop value is non-numeric string: "Nineteen Fifty-Nine"', () => {
+					it('returns expected value value', async () => {
+						const instance = new Material({ year: 'Nineteen Fifty-Nine' });
+
+						sinonAssert.calledWithExactly(
+							stubs.stringsModule.getTrimmedOrEmptyString.getCall(4),
+							'Nineteen Fifty-Nine'
+						);
+						assert.equal(instance.year, 'Nineteen Fifty-Nine');
+					});
+				});
+
+				describe('prop value is non-numeric string with flanking whitespace: " Nineteen Fifty-Nine "', () => {
+					it('returns expected value value', async () => {
+						const instance = new Material({ year: ' Nineteen Fifty-Nine ' });
+
+						sinonAssert.calledWithExactly(
+							stubs.stringsModule.getTrimmedOrEmptyString.getCall(4),
+							' Nineteen Fifty-Nine '
+						);
+						assert.equal(instance.year, 'Nineteen Fifty-Nine');
+					});
 				});
 			});
 
-			describe('value can be parsed as integer', () => {
-				it('assigns value converted to integer if included in props and value can be parsed as integer', async () => {
-					const instance = new Material({ year: '1959' });
+			describe('prop value can be parsed as integer', () => {
+				describe('prop value is alphanumeric string with leading numbers: "1959abc"', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: '1959abc' });
 
-					assert.equal(instance.year, 1959);
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 1959);
+					});
 				});
 
-				it('assigns value with flanking whitespace converted to integer if included in props and value can be parsed as integer', async () => {
-					const instance = new Material({ year: ' 1959 ' });
+				describe('prop value is alphanumeric string with leading numbers and flanking whitespace: " 1959abc "', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: ' 1959abc ' });
 
-					assert.equal(instance.year, 1959);
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 1959);
+					});
 				});
 
-				it('assigns value if included in props and is an integer', async () => {
-					const instance = new Material({ year: 1959 });
+				describe('prop value is numeric string of positive integer: "1959"', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: '1959' });
 
-					assert.equal(instance.year, 1959);
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 1959);
+					});
+				});
+
+				describe('prop value is numeric string of positive integer with flanking whitespace: " 1959 "', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: ' 1959 ' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 1959);
+					});
+				});
+
+				describe('prop value is positive integer number: 1959', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: 1959 });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 1959);
+					});
+				});
+
+				describe('prop value is numeric string of zero: "0"', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: '0' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 0);
+					});
+				});
+
+				describe('prop value is numeric string of zero with flanking whitespace: " 0 "', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: ' 0 ' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 0);
+					});
+				});
+
+				describe('prop value is number zero: 0', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: 0 });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 0);
+					});
+				});
+
+				describe('prop value is numeric string of negative integer: "-429"', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: '-429' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, -429);
+					});
+				});
+
+				describe('prop value is numeric string of negative integer with flanking whitespace: " -429 "', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: ' -429 ' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, -429);
+					});
+				});
+
+				describe('prop value is negative integer number: -429', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: -429 });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, -429);
+					});
+				});
+
+				describe('prop value is numeric string of positive decimal: "13.7"', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: '13.7' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 13);
+					});
+				});
+
+				describe('prop value is numeric string of positive decimal with flanking whitespace: " 13.7 "', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: ' 13.7 ' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 13);
+					});
+				});
+
+				describe('prop value is positive integer number: 13.7', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: 13.7 });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 13);
+					});
+				});
+
+				describe('prop value is numeric string of negative decimal: "13.7"', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: '-13.7' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, -13);
+					});
+				});
+
+				describe('prop value is numeric string of negative decimal with flanking whitespace: " 13.7 "', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: ' -13.7 ' });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, -13);
+					});
+				});
+
+				describe('prop value is negative integer number: -13.7', () => {
+					it('returns expected value', async () => {
+						const instance = new Material({ year: -13.7 });
+
+						assert.equal(stubs.stringsModule.getTrimmedOrEmptyString.callCount, 4); // I.e. no fifth call for `year` prop.
+						assert.equal(instance.year, 13);
+					});
 				});
 			});
 		});
