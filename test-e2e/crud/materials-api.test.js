@@ -2081,7 +2081,7 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 					differentiator: '2',
 					subtitle: 'A Wish for Moscow',
 					format: 'play',
-					year: 2012,
+					year: -2012,
 					originalVersionMaterial: {
 						name: 'Three Sisters',
 						differentiator: '1'
@@ -2231,7 +2231,7 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 				differentiator: '2',
 				subtitle: 'A Wish for Moscow',
 				format: 'play',
-				year: 2012,
+				year: -2012,
 				errors: {},
 				originalVersionMaterial: {
 					model: 'MATERIAL',
@@ -2578,7 +2578,7 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 				differentiator: '2',
 				subtitle: 'A Wish for Moscow',
 				format: 'play',
-				year: 2012,
+				year: -2012,
 				writingCredits: [
 					{
 						model: 'WRITING_CREDIT',
@@ -2930,11 +2930,14 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 	describe('GET list endpoint', () => {
 		const HAUNTING_JULIA_MATERIAL_UUID = 'HAUNTING_JULIA_MATERIAL_UUID';
 		const HENRY_VI_PART_1_MATERIAL_UUID = 'HENRY_VI_PART_1_MATERIAL_UUID';
+		const ANTIGONE_MATERIAL_UUID = 'ANTIGONE_MATERIAL_UUID';
 		const A_WORD_FROM_OUR_SPONSOR_MATERIAL_UUID = 'A_WORD_FROM_OUR_SPONSOR_MATERIAL_UUID';
 		const HENRY_VI_PART_3_MATERIAL_UUID = 'HENRY_VI_PART_3_MATERIAL_UUID';
 		const THE_MUSICAL_JIGSAW_PLAY_MATERIAL_UUID = 'THE_MUSICAL_JIGSAW_PLAY_MATERIAL_UUID';
+		const OEDIPUS_MATERIAL_UUID = 'OEDIPUS_MATERIAL_UUID';
 		const DREAMS_FROM_A_SUMMER_HOUSE_MATERIAL_UUID = 'DREAMS_FROM_A_SUMMER_HOUSE_MATERIAL_UUID';
 		const HENRY_VI_PART_2_MATERIAL_UUID = 'HENRY_VI_PART_2_MATERIAL_UUID';
+		const MEDEA_MATERIAL_UUID = 'MEDEA_MATERIAL_UUID';
 		const COMMUNICATING_DOORS_MATERIAL_UUID = 'COMMUNICATING_DOORS_MATERIAL_UUID';
 
 		before(async () => {
@@ -2952,6 +2955,12 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 				name: 'Henry VI, Part 1',
 				format: 'play',
 				year: 1591
+			});
+
+			await request(app).post('/materials').send({
+				name: 'Antigone',
+				format: 'play',
+				year: -441
 			});
 
 			await request(app).post('/materials').send({
@@ -2973,6 +2982,12 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 			});
 
 			await request(app).post('/materials').send({
+				name: 'Oedipus',
+				format: 'play',
+				year: -429
+			});
+
+			await request(app).post('/materials').send({
 				name: 'Dreams from a Summer House',
 				format: 'play',
 				year: 1992
@@ -2982,6 +2997,12 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 				name: 'Henry VI, Part 2',
 				format: 'play',
 				year: 1591
+			});
+
+			await request(app).post('/materials').send({
+				name: 'Medea',
+				format: 'play',
+				year: -431
 			});
 
 			await request(app).post('/materials').send({
@@ -3064,6 +3085,33 @@ describe('CRUD (Create, Read, Update, Delete): Materials API', () => {
 					name: 'Henry VI, Part 1',
 					format: 'play',
 					year: 1591,
+					surMaterial: null,
+					writingCredits: []
+				},
+				{
+					model: 'MATERIAL',
+					uuid: OEDIPUS_MATERIAL_UUID,
+					name: 'Oedipus',
+					format: 'play',
+					year: -429,
+					surMaterial: null,
+					writingCredits: []
+				},
+				{
+					model: 'MATERIAL',
+					uuid: MEDEA_MATERIAL_UUID,
+					name: 'Medea',
+					format: 'play',
+					year: -431,
+					surMaterial: null,
+					writingCredits: []
+				},
+				{
+					model: 'MATERIAL',
+					uuid: ANTIGONE_MATERIAL_UUID,
+					name: 'Antigone',
+					format: 'play',
+					year: -441,
 					surMaterial: null,
 					writingCredits: []
 				}

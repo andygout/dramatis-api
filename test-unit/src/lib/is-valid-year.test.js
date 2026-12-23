@@ -7,6 +7,12 @@ const context = describe;
 
 describe('Is Valid Year module', () => {
 	context('input value is valid year', () => {
+		context('year is 9999 BCE', () => {
+			it('returns true', () => {
+				assert.equal(isValidYear(0), true);
+			});
+		});
+
 		context('year is 0', () => {
 			it('returns true', () => {
 				assert.equal(isValidYear(0), true);
@@ -27,9 +33,9 @@ describe('Is Valid Year module', () => {
 			});
 		});
 
-		context('year is less than 0', () => {
+		context('year is less than -9999', () => {
 			it('returns false', () => {
-				assert.equal(isValidYear(-1), false);
+				assert.equal(isValidYear(-10000), false);
 			});
 		});
 

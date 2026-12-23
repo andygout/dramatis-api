@@ -1,0 +1,96 @@
+{
+	"name": "Oedipus",
+	"differentiator": "2",
+	"format": "play",
+	"year": "2008",
+	"originalVersionMaterial": {
+		"name": "Oedipus",
+		"differentiator": "1"
+	},
+	"writingCredits": [
+		{
+			"entities": [
+				{
+					"name": "Sophocles"
+				}
+			]
+		},
+		{
+			"name": "in a version by",
+			"entities": [
+				{
+					"name": "Frank McGuinness"
+				}
+			]
+		},
+		{
+			"name": "literal translation by",
+			"entities": [
+				{
+					"name": "Kieran McGroarty"
+				}
+			]
+		}
+	],
+	"settings": [
+		{
+			"time": {
+				"name": "Ancient Greece"
+			},
+			"place": {
+				"name": "Thebes"
+			},
+			"locale": {
+				"name": "Royal palace"
+			}
+		}
+	],
+	"characterGroups": [
+		{
+			"characters": [
+				{
+					"name": "Oedipus"
+				},
+				{
+					"name": "Priest",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Creon",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Teiresias",
+					"underlyingName": "Tiresias"
+				},
+				{
+					"name": "Boy with Teiresias",
+					"underlyingName": "Boy with Tiresias"
+				},
+				{
+					"name": "Jocasta"
+				},
+				{
+					"name": "Stranger from Corinth",
+					"underlyingName": "Messenger from Corinth"
+				},
+				{
+					"name": "Shepherd",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Messenger",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Chorus",
+					"differentiator": "Oedipus"
+				},
+				{
+					"name": "Children",
+					"differentiator": "Oedipus"
+				}
+			]
+		}
+	]
+}

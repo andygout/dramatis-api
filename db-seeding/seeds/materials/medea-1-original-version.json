@@ -1,0 +1,64 @@
+{
+	"name": "Medea",
+	"differentiator": "1",
+	"format": "play",
+	"year": "-431",
+	"writingCredits": [
+		{
+			"entities": [
+				{
+					"name": "Euripides"
+				}
+			]
+		}
+	],
+	"settings": [
+		{
+			"time": {
+				"name": "Ancient Greece"
+			},
+			"place": {
+				"name": "Corinth"
+			},
+			"locale": {
+				"name": "House"
+			}
+		}
+	],
+	"characterGroups": [
+		{
+			"characters": [
+				{
+					"name": "Nurse",
+					"differentiator": "Medea"
+				},
+				{
+					"name": "Tutor"
+				},
+				{
+					"name": "Medea"
+				},
+				{
+					"name": "Chorus of Corinthian Women"
+				},
+				{
+					"name": "Creon, King of Corinth"
+				},
+				{
+					"name": "Jason",
+					"differentiator": "Medea"
+				},
+				{
+					"name": "Aegeus, King of Athens"
+				},
+				{
+					"name": "Messenger",
+					"differentiator": "Medea"
+				},
+				{
+					"name": "Medea's sons"
+				}
+			]
+		}
+	]
+}

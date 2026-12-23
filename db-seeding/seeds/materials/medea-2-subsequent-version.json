@@ -1,0 +1,77 @@
+{
+	"name": "Medea",
+	"differentiator": "2",
+	"format": "play",
+	"year": "2014",
+	"originalVersionMaterial": {
+		"name": "Medea",
+		"differentiator": "1"
+	},
+	"writingCredits": [
+		{
+			"entities": [
+				{
+					"name": "Euripides"
+				}
+			]
+		},
+		{
+			"name": "in a version by",
+			"entities": [
+				{
+					"name": "Ben Power"
+				}
+			]
+		}
+	],
+	"settings": [
+		{
+			"time": {
+				"name": "Ancient Greece"
+			},
+			"place": {
+				"name": "Corinth"
+			},
+			"locale": {
+				"name": "House"
+			}
+		}
+	],
+	"characterGroups": [
+		{
+			"characters": [
+				{
+					"name": "Nurse",
+					"differentiator": "Medea"
+				},
+				{
+					"name": "Medea"
+				},
+				{
+					"name": "Aegeus, King of Athens"
+				},
+				{
+					"name": "Jason",
+					"differentiator": "Medea"
+				},
+				{
+					"name": "Kreusa"
+				},
+				{
+					"name": "The Chorus, Women of Corinth",
+					"underlyingName": "Chorus of Corinthian Women"
+				},
+				{
+					"name": "Kreon, King of Corinth",
+					"underlyingName": "Creon, King of Corinth"
+				},
+				{
+					"name": "Jason's attendant"
+				},
+				{
+					"name": "Medea's sons"
+				}
+			]
+		}
+	]
+}
