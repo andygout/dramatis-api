@@ -1,7 +1,7 @@
 {
 	"name": "The Old Testament",
 	"format": "division of religious texts",
-	"year": "1611",
+	"year": 1611,
 	"subMaterials": [
 		{
 			"name": "Genesis"

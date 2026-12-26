@@ -52,7 +52,7 @@ describe('Character with multiple appearances in the same material under differe
 			.send({
 				name: "Rock 'n' Roll",
 				format: 'play',
-				year: '2006',
+				year: 2006,
 				characterGroups: [
 					{
 						characters: [
@@ -138,7 +138,7 @@ describe('Character with multiple appearances in the same material under differe
 			.send({
 				name: 'Handbagged',
 				format: 'play',
-				year: '2010',
+				year: 2010,
 				characterGroups: [
 					{
 						characters: [

@@ -25,7 +25,7 @@ describe('Material with entities credited multiple times', () => {
 			.send({
 				name: 'Xyzzy',
 				format: 'play',
-				year: '2015',
+				year: 2015,
 				writingCredits: [
 					{
 						entities: [

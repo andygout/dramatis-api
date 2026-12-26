@@ -141,7 +141,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Bugles at the Gates of Jalalabad',
 				subtitle: 'Bugles at the Gates of Jalalabad subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -185,7 +185,7 @@ describe('Material with sub-sub-materials', () => {
 				name: "Durand's Line",
 				subtitle: "Durand's Line subtitle",
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -203,7 +203,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Campaign',
 				subtitle: 'Campaign subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -221,7 +221,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Part One — Invasions and Independence (1842-1930)',
 				subtitle: 'Invasions and Independence subtitle',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Bugles at the Gates of Jalalabad'
@@ -254,7 +254,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Black Tulips',
 				subtitle: 'Black Tulips subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -272,7 +272,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Blood and Gifts',
 				subtitle: 'Blood and Gifts subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -290,7 +290,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Miniskirts of Kabul',
 				subtitle: 'Miniskirts of Kabul subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -334,7 +334,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Part Two — Communism, the Mujahideen and the Taliban (1979-1996)',
 				subtitle: 'Communism, the Mujahideen and the Taliban subtitle',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Black Tulips'
@@ -354,7 +354,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Honey',
 				subtitle: 'Honey subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -372,7 +372,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'The Night Is Darkest Before the Dawn',
 				subtitle: 'The Night Is Darkest Before the Dawn subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -416,7 +416,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'On the Side of the Angels',
 				subtitle: 'On the Side of the Angels subtitle',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -434,7 +434,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'Part Three — Enduring Freedom (1996-2009)',
 				subtitle: 'Enduring Freedom subtitle',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Honey'
@@ -454,7 +454,7 @@ describe('Material with sub-sub-materials', () => {
 				name: 'The Great Game: Afghanistan',
 				subtitle: 'Distrust, Diplomatic Intrigue, and Regional Wars',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Part One — Invasions and Independence (1842-1930)'

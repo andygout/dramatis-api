@@ -119,7 +119,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'Agamemnon',
 				differentiator: '1',
 				format: 'play',
-				year: '-458',
+				year: -458,
 				writingCredits: [
 					{
 						entities: [
@@ -163,7 +163,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'The Oresteia',
 				differentiator: '1',
 				format: 'trilogy of plays',
-				year: '-458',
+				year: -458,
 				writingCredits: [
 					{
 						entities: [
@@ -204,7 +204,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'Agamemnon',
 				differentiator: '2',
 				format: 'play',
-				year: '2015',
+				year: 2015,
 				originalVersionMaterial: {
 					name: 'Agamemnon',
 					differentiator: '1'
@@ -264,7 +264,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 				name: 'The Oresteia',
 				differentiator: '2',
 				format: 'trilogy of plays',
-				year: '2015',
+				year: 2015,
 				originalVersionMaterial: {
 					name: 'The Oresteia',
 					differentiator: '1'
@@ -394,7 +394,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 			.send({
 				name: 'Ur-Plugh',
 				format: 'play',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -415,7 +415,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 			.send({
 				name: 'Sub-Plugh',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Ur-Plugh'
 				},
@@ -452,7 +452,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 			.send({
 				name: 'Sur-Plugh',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Ur-Plugh'
 				},
@@ -494,7 +494,7 @@ describe('Material with sub-materials and subsequent versions thereof', () => {
 			.send({
 				name: 'Plugh',
 				format: 'play',
-				year: '2023',
+				year: 2023,
 				originalVersionMaterial: {
 					name: 'Ur-Plugh'
 				},

@@ -148,7 +148,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Bugles at the Gates of Jalalabad',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -178,7 +178,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: "Durand's Line",
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -208,7 +208,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Campaign',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -238,7 +238,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Part One — Invasions and Independence (1842-1930)',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Bugles at the Gates of Jalalabad'
@@ -279,7 +279,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Black Tulips',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -309,7 +309,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Blood and Gifts',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -339,7 +339,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Miniskirts of Kabul',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -369,7 +369,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Part Two — Communism, the Mujahideen and the Taliban (1979-1996)',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Black Tulips'
@@ -410,7 +410,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Honey',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -440,7 +440,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'The Night Is Darkest Before the Dawn',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -470,7 +470,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'On the Side of the Angels',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				settings: [
 					{
 						time: {
@@ -500,7 +500,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'Part Three — Enduring Freedom (1996-2009)',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Honey'
@@ -541,7 +541,7 @@ describe('Ordering of multi-tiered materials/productions credits', () => {
 			.send({
 				name: 'The Great Game: Afghanistan',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				subMaterials: [
 					{
 						name: 'Part One — Invasions and Independence (1842-1930)'

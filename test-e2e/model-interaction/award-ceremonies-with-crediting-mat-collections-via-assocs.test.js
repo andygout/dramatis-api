@@ -76,7 +76,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 				name: 'Sub-Plugh: Part I',
 				differentiator: '1',
 				format: 'play',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -96,7 +96,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			name: 'Sub-Plugh: Part II',
 			differentiator: '1',
 			format: 'play',
-			year: '1899'
+			year: 1899
 		});
 
 		await request(app)
@@ -105,7 +105,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 				name: 'Mid-Plugh: Section I',
 				differentiator: '1',
 				format: 'sub-collection of plays',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -135,7 +135,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			name: 'Mid-Plugh: Section II',
 			differentiator: '1',
 			format: 'sub-collection of plays',
-			year: '1899'
+			year: 1899
 		});
 
 		await request(app)
@@ -144,7 +144,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 				name: 'Sur-Plugh',
 				differentiator: '1',
 				format: 'collection of plays',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -176,7 +176,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 				name: 'Sub-Plugh: Part I',
 				differentiator: '2',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -208,7 +208,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			name: 'Sub-Plugh: Part II',
 			differentiator: '2',
 			format: 'play',
-			year: '2009'
+			year: 2009
 		});
 
 		await request(app)
@@ -217,7 +217,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 				name: 'Mid-Plugh: Section I',
 				differentiator: '2',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -259,7 +259,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			name: 'Mid-Plugh: Section II',
 			differentiator: '2',
 			format: 'sub-collection of plays',
-			year: '2009'
+			year: 2009
 		});
 
 		await request(app)
@@ -268,7 +268,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 				name: 'Sur-Plugh',
 				differentiator: '2',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -311,7 +311,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			.send({
 				name: 'Sub-Waldo: Part I',
 				format: 'novel',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -330,7 +330,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 		await request(app).post('/materials').send({
 			name: 'Sub-Waldo: Part II',
 			format: 'novel',
-			year: '1974'
+			year: 1974
 		});
 
 		await request(app)
@@ -338,7 +338,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			.send({
 				name: 'Mid-Waldo: Section I',
 				format: 'sub-collection of novels',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -365,7 +365,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 		await request(app).post('/materials').send({
 			name: 'Mid-Waldo: Section II',
 			format: 'sub-collection of novels',
-			year: '1974'
+			year: 1974
 		});
 
 		await request(app)
@@ -373,7 +373,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			.send({
 				name: 'Sur-Waldo',
 				format: 'collection of novels',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -402,7 +402,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			.send({
 				name: 'Sub-Wibble: Part I',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -421,7 +421,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 		await request(app).post('/materials').send({
 			name: 'Sub-Wibble: Part II',
 			format: 'play',
-			year: '2009'
+			year: 2009
 		});
 
 		await request(app)
@@ -429,7 +429,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			.send({
 				name: 'Mid-Wibble: Section I',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -456,7 +456,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 		await request(app).post('/materials').send({
 			name: 'Mid-Wibble: Section II',
 			format: 'sub-collection of plays',
-			year: '2009'
+			year: 2009
 		});
 
 		await request(app)
@@ -464,7 +464,7 @@ describe('Award ceremonies with crediting material collections loosely connected
 			.send({
 				name: 'Sur-Wibble',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [

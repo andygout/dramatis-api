@@ -297,79 +297,79 @@ describe('Award ceremonies', () => {
 		await request(app).post('/materials').send({
 			name: 'Garply',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Plugh',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Fred',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Waldo',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Piyo',
 			format: 'play',
-			year: '2017'
+			year: 2017
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Xyzzy',
 			format: 'play',
-			year: '2017'
+			year: 2017
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Wibble',
 			format: 'play',
-			year: '2017'
+			year: 2017
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Hoge',
 			format: 'play',
-			year: '2017'
+			year: 2017
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Thud',
 			format: 'play',
-			year: '2017'
+			year: 2017
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Toto',
 			format: 'play',
-			year: '2018'
+			year: 2018
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Fuga',
 			format: 'play',
-			year: '2018'
+			year: 2018
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Tutu',
 			format: 'play',
-			year: '2018'
+			year: 2018
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Grault',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app)

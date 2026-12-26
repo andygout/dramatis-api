@@ -168,7 +168,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Bugles at the Gates of Jalalabad',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -198,7 +198,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: "Durand's Line",
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -228,7 +228,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Campaign',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -258,7 +258,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Part One — Invasions and Independence (1842-1930)',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -299,7 +299,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Black Tulips',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -329,7 +329,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Blood and Gifts',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -359,7 +359,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Miniskirts of Kabul',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -389,7 +389,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Part Two — Communism, the Mujahideen and the Taliban (1979-1996)',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -430,7 +430,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Honey',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -460,7 +460,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'The Night Is Darkest Before the Dawn',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -490,7 +490,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'On the Side of the Angels',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -520,7 +520,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'Part Three — Enduring Freedom (1996-2009)',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -561,7 +561,7 @@ describe('Production with sub-sub-productions', () => {
 			.send({
 				name: 'The Great Game: Afghanistan',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [

@@ -109,7 +109,7 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 				name: 'The Lion, the Witch and the Wardrobe',
 				differentiator: '1',
 				format: 'novel',
-				year: '1950',
+				year: 1950,
 				writingCredits: [
 					{
 						entities: [
@@ -127,7 +127,7 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 				name: 'The Chronicles of Narnia',
 				differentiator: '1',
 				format: 'series of novels',
-				year: '1956',
+				year: 1956,
 				writingCredits: [
 					{
 						entities: [
@@ -151,7 +151,7 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 				name: 'The Lion, the Witch and the Wardrobe',
 				differentiator: '2',
 				format: 'play',
-				year: '2017',
+				year: 2017,
 				writingCredits: [
 					{
 						entities: [
@@ -214,7 +214,7 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 				name: 'The Chronicles of Narnia',
 				differentiator: '2',
 				format: 'plays',
-				year: '2017',
+				year: 2017,
 				writingCredits: [
 					{
 						entities: [
@@ -334,7 +334,7 @@ describe('Material with sub-materials and rights grantor credits thereof', () =>
 			.send({
 				name: 'Hoge',
 				format: 'play',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [

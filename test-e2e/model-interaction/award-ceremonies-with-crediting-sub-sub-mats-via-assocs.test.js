@@ -142,7 +142,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sub-Fred: Part I',
 				format: 'play',
-				year: '2010',
+				year: 2010,
 				writingCredits: [
 					{
 						entities: [
@@ -161,7 +161,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 		await request(app).post('/materials').send({
 			name: 'Sub-Fred: Part II',
 			format: 'play',
-			year: '2010'
+			year: 2010
 		});
 
 		await request(app)
@@ -169,7 +169,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Mid-Fred: Section I',
 				format: 'sub-collection of plays',
-				year: '2010',
+				year: 2010,
 				writingCredits: [
 					{
 						entities: [
@@ -196,7 +196,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 		await request(app).post('/materials').send({
 			name: 'Mid-Fred: Section II',
 			format: 'sub-collection of plays',
-			year: '2010'
+			year: 2010
 		});
 
 		await request(app)
@@ -204,7 +204,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sur-Fred',
 				format: 'collection of plays',
-				year: '2010',
+				year: 2010,
 				writingCredits: [
 					{
 						entities: [
@@ -234,7 +234,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Sub-Plugh: Part I',
 				differentiator: '1',
 				format: 'play',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -254,7 +254,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			name: 'Sub-Plugh: Part II',
 			differentiator: '1',
 			format: 'play',
-			year: '1899'
+			year: 1899
 		});
 
 		await request(app)
@@ -263,7 +263,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Mid-Plugh: Section I',
 				differentiator: '1',
 				format: 'sub-collection of plays',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -293,7 +293,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			name: 'Mid-Plugh: Section II',
 			differentiator: '1',
 			format: 'sub-collection of plays',
-			year: '1899'
+			year: 1899
 		});
 
 		await request(app)
@@ -302,7 +302,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Sur-Plugh',
 				differentiator: '1',
 				format: 'collection of plays',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -334,7 +334,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Sub-Plugh: Part I',
 				differentiator: '2',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Sub-Plugh: Part I',
 					differentiator: '1'
@@ -372,7 +372,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Sub-Plugh: Part II',
 				differentiator: '2',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Sub-Plugh: Part II',
 					differentiator: '1'
@@ -385,7 +385,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Mid-Plugh: Section I',
 				differentiator: '2',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Mid-Plugh: Section I',
 					differentiator: '1'
@@ -433,7 +433,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Mid-Plugh: Section II',
 				differentiator: '2',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Mid-Plugh: Section II',
 					differentiator: '1'
@@ -446,7 +446,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 				name: 'Sur-Plugh',
 				differentiator: '2',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Sur-Plugh',
 					differentiator: '1'
@@ -493,7 +493,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sub-Waldo: Part I',
 				format: 'novel',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -512,7 +512,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 		await request(app).post('/materials').send({
 			name: 'Sub-Waldo: Part II',
 			format: 'novel',
-			year: '1974'
+			year: 1974
 		});
 
 		await request(app)
@@ -520,7 +520,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Mid-Waldo: Section I',
 				format: 'sub-collection of novels',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -547,7 +547,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 		await request(app).post('/materials').send({
 			name: 'Mid-Waldo: Section II',
 			format: 'sub-collection of novels',
-			year: '1974'
+			year: 1974
 		});
 
 		await request(app)
@@ -555,7 +555,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sur-Waldo',
 				format: 'collection of novels',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -584,7 +584,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sub-Wibble: Part I',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -614,7 +614,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sub-Wibble: Part II',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						name: 'based on',
@@ -633,7 +633,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Mid-Wibble: Section I',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -671,7 +671,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Mid-Wibble: Section II',
 				format: 'sub-collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						name: 'based on',
@@ -690,7 +690,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sur-Wibble',
 				format: 'collection of plays',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -728,7 +728,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sub-Hoge: Part I',
 				format: 'play',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [
@@ -760,7 +760,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 		await request(app).post('/materials').send({
 			name: 'Sub-Hoge: Part II',
 			format: 'play',
-			year: '2008'
+			year: 2008
 		});
 
 		await request(app)
@@ -768,7 +768,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Mid-Hoge: Section I',
 				format: 'sub-collection of plays',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [
@@ -808,7 +808,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 		await request(app).post('/materials').send({
 			name: 'Mid-Hoge: Section II',
 			format: 'sub-collection of plays',
-			year: '2008'
+			year: 2008
 		});
 
 		await request(app)
@@ -816,7 +816,7 @@ describe('Award ceremonies with crediting sub-sub-materials (with person/company
 			.send({
 				name: 'Sur-Hoge',
 				format: 'collection of plays',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [

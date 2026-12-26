@@ -33,7 +33,7 @@ describe('Materials with settings', () => {
 			.send({
 				name: 'Three Sisters',
 				format: 'play',
-				year: '1901',
+				year: 1901,
 				writingCredits: [
 					{
 						entities: [
@@ -111,7 +111,7 @@ describe('Materials with settings', () => {
 			.send({
 				name: 'Uncle Vanya',
 				format: 'play',
-				year: '1897',
+				year: 1897,
 				writingCredits: [
 					{
 						entities: [
@@ -189,7 +189,7 @@ describe('Materials with settings', () => {
 			.send({
 				name: 'The Cherry Orchard',
 				format: 'play',
-				year: '1904',
+				year: 1904,
 				writingCredits: [
 					{
 						entities: [

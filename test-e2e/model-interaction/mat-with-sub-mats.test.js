@@ -97,7 +97,7 @@ describe('Material with sub-materials', () => {
 				name: 'Voyage',
 				subtitle: 'In the Thrall of German Idealistic Philosophy',
 				format: 'play',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -141,7 +141,7 @@ describe('Material with sub-materials', () => {
 				name: 'Shipwreck',
 				subtitle: 'In the Year of European Revolution',
 				format: 'play',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -185,7 +185,7 @@ describe('Material with sub-materials', () => {
 				name: 'Salvage',
 				subtitle: 'The Emancipation of the Serfs',
 				format: 'play',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -229,7 +229,7 @@ describe('Material with sub-materials', () => {
 				name: 'The Coast of Utopia',
 				subtitle: 'Romantics and Revolutionaries in an Age of Emperors',
 				format: 'trilogy of plays',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -318,7 +318,7 @@ describe('Material with sub-materials', () => {
 			.send({
 				name: 'Garply',
 				format: 'play',
-				year: '2019',
+				year: 2019,
 				writingCredits: [
 					{
 						entities: [

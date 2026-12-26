@@ -125,7 +125,7 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Genesis',
 				format: 'religious text',
-				year: '1611',
+				year: 1611,
 				writingCredits: [
 					{
 						entities: [
@@ -146,7 +146,7 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			.send({
 				name: 'The Old Testament',
 				format: 'division of religious texts',
-				year: '1611',
+				year: 1611,
 				writingCredits: [
 					{
 						entities: [
@@ -172,7 +172,7 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			.send({
 				name: 'The Bible: King James Version',
 				format: 'collection of religious texts',
-				year: '1611',
+				year: 1611,
 				writingCredits: [
 					{
 						entities: [
@@ -198,7 +198,7 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Godblog',
 				format: 'play',
-				year: '2011',
+				year: 2011,
 				writingCredits: [
 					{
 						entities: [
@@ -250,7 +250,7 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			.send({
 				name: 'The Books of the Old Testament',
 				format: 'sub-collection of plays',
-				year: '2011',
+				year: 2011,
 				writingCredits: [
 					{
 						name: 'in response to',
@@ -287,7 +287,7 @@ describe('Material with sub-sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Sixty-Six Books',
 				format: 'collection of plays',
-				year: '2011',
+				year: 2011,
 				writingCredits: [
 					{
 						name: 'in response to',
