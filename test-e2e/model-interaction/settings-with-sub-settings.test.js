@@ -647,7 +647,7 @@ describe('Settings with sub-settings', () => {
 			.send({
 				name: 'Grault',
 				format: 'play',
-				year: '2016',
+				year: 2016,
 				writingCredits: [
 					{
 						entities: [
@@ -688,7 +688,7 @@ describe('Settings with sub-settings', () => {
 			.send({
 				name: 'Garply',
 				format: 'play',
-				year: '2014',
+				year: 2014,
 				writingCredits: [
 					{
 						entities: [
@@ -788,7 +788,7 @@ describe('Settings with sub-settings', () => {
 			.send({
 				name: 'Waldo',
 				format: 'play',
-				year: '2018',
+				year: 2018,
 				writingCredits: [
 					{
 						entities: [
@@ -818,7 +818,7 @@ describe('Settings with sub-settings', () => {
 			.send({
 				name: 'Fred',
 				format: 'play',
-				year: '2017',
+				year: 2017,
 				writingCredits: [
 					{
 						entities: [
@@ -848,7 +848,7 @@ describe('Settings with sub-settings', () => {
 			.send({
 				name: 'Plugh',
 				format: 'play',
-				year: '2015',
+				year: 2015,
 				writingCredits: [
 					{
 						entities: [
@@ -989,7 +989,7 @@ describe('Settings with sub-settings', () => {
 			.send({
 				name: 'Xyzzy',
 				format: 'play',
-				year: '2019',
+				year: 2019,
 				writingCredits: [
 					{
 						entities: [

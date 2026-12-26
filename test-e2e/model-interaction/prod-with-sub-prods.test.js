@@ -113,7 +113,7 @@ describe('Production with sub-productions', () => {
 			.send({
 				name: 'Voyage',
 				format: 'play',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -143,7 +143,7 @@ describe('Production with sub-productions', () => {
 			.send({
 				name: 'Shipwreck',
 				format: 'play',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -173,7 +173,7 @@ describe('Production with sub-productions', () => {
 			.send({
 				name: 'Salvage',
 				format: 'play',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [
@@ -203,7 +203,7 @@ describe('Production with sub-productions', () => {
 			.send({
 				name: 'The Coast of Utopia',
 				format: 'trilogy of plays',
-				year: '2002',
+				year: 2002,
 				writingCredits: [
 					{
 						entities: [

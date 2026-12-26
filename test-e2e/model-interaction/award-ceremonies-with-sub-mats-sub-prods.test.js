@@ -61,7 +61,7 @@ describe('Award ceremonies with sub-materials and sub-productions', () => {
 		await request(app).post('/materials').send({
 			name: 'Sub-Hoge',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app)
@@ -69,7 +69,7 @@ describe('Award ceremonies with sub-materials and sub-productions', () => {
 			.send({
 				name: 'Sur-Hoge',
 				format: 'collection of plays',
-				year: '2019',
+				year: 2019,
 				subMaterials: [
 					{
 						name: 'Sub-Hoge'
@@ -80,13 +80,13 @@ describe('Award ceremonies with sub-materials and sub-productions', () => {
 		await request(app).post('/materials').send({
 			name: 'Sub-Wibble: Part I',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app).post('/materials').send({
 			name: 'Sub-Wibble: Part II',
 			format: 'play',
-			year: '2019'
+			year: 2019
 		});
 
 		await request(app)
@@ -94,7 +94,7 @@ describe('Award ceremonies with sub-materials and sub-productions', () => {
 			.send({
 				name: 'Sur-Wibble',
 				format: 'collection of plays',
-				year: '2019',
+				year: 2019,
 				subMaterials: [
 					{
 						name: 'Sub-Wibble: Part I'

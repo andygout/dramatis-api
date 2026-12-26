@@ -125,7 +125,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'Bring Up the Bodies',
 				differentiator: '1',
 				format: 'novel',
-				year: '2012',
+				year: 2012,
 				writingCredits: [
 					{
 						entities: [
@@ -147,7 +147,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'The Wolf Hall Trilogy',
 				differentiator: '1',
 				format: 'trilogy of novels',
-				year: '2020',
+				year: 2020,
 				writingCredits: [
 					{
 						entities: [
@@ -175,7 +175,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'Bring Up the Bodies',
 				differentiator: '2',
 				format: 'play',
-				year: '2013',
+				year: 2013,
 				writingCredits: [
 					{
 						entities: [
@@ -229,7 +229,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'The Wolf Hall Trilogy',
 				differentiator: '2',
 				format: 'trilogy of plays',
-				year: '2021',
+				year: 2021,
 				writingCredits: [
 					{
 						entities: [
@@ -354,7 +354,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'The Life and Adventures of Nicholas Nickleby',
 				differentiator: '1',
 				format: 'novel',
-				year: '1839',
+				year: 1839,
 				writingCredits: [
 					{
 						entities: [
@@ -375,7 +375,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 			.send({
 				name: 'The Life and Adventures of Nicholas Nickleby: Part I',
 				format: 'play',
-				year: '1980',
+				year: 1980,
 				writingCredits: [
 					{
 						name: 'adapted for the stage by',
@@ -408,7 +408,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 				name: 'The Life and Adventures of Nicholas Nickleby',
 				differentiator: '2',
 				format: 'play in two parts',
-				year: '1980',
+				year: 1980,
 				writingCredits: [
 					{
 						name: 'adapted for the stage by',
@@ -481,7 +481,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Waldo',
 				format: 'novel',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -502,7 +502,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Sub-Wibble',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -532,7 +532,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Sur-Wibble',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -567,7 +567,7 @@ describe('Material with sub-materials and source materials thereof', () => {
 			.send({
 				name: 'Wibble',
 				format: 'play',
-				year: '2023',
+				year: 2023,
 				writingCredits: [
 					{
 						entities: [

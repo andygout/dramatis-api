@@ -135,7 +135,7 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'Richard II',
 				differentiator: '1',
 				format: 'play',
-				year: '1595',
+				year: 1595,
 				writingCredits: [
 					{
 						entities: [
@@ -179,7 +179,7 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'The First Henriad',
 				differentiator: '1',
 				format: 'sub-group of plays',
-				year: '1599',
+				year: 1599,
 				writingCredits: [
 					{
 						entities: [
@@ -220,7 +220,7 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'The Henriad',
 				differentiator: '1',
 				format: 'group of plays',
-				year: '1599',
+				year: 1599,
 				writingCredits: [
 					{
 						entities: [
@@ -261,7 +261,7 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'Richard II',
 				differentiator: '2',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Richard II',
 					differentiator: '1'
@@ -321,7 +321,7 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'The First Henriad',
 				differentiator: '2',
 				format: 'sub-group of plays',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'The First Henriad',
 					differentiator: '1'
@@ -378,7 +378,7 @@ describe('Material with sub-sub-materials and subsequent versions thereof', () =
 				name: 'The Henriad',
 				differentiator: '2',
 				format: 'group of plays',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'The Henriad',
 					differentiator: '1'

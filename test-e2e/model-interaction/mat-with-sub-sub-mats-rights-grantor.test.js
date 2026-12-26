@@ -120,7 +120,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 				name: 'The Fellowship of the Ring',
 				differentiator: '1',
 				format: 'novel',
-				year: '1954',
+				year: 1954,
 				writingCredits: [
 					{
 						entities: [
@@ -138,7 +138,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 				name: 'The Lord of the Rings',
 				differentiator: '1',
 				format: 'trilogy of novels',
-				year: '1955',
+				year: 1955,
 				writingCredits: [
 					{
 						entities: [
@@ -162,7 +162,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 				name: "Tolkien's Legendarium",
 				differentiator: '1',
 				format: 'body of writing',
-				year: '1977',
+				year: 1977,
 				writingCredits: [
 					{
 						entities: [
@@ -186,7 +186,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 				name: 'The Fellowship of the Ring',
 				differentiator: '2',
 				format: 'play',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [
@@ -249,7 +249,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 				name: 'The Lord of the Rings',
 				differentiator: '2',
 				format: 'trilogy of plays',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [
@@ -296,7 +296,7 @@ describe('Material with sub-sub-materials and rights grantor credits thereof', (
 				name: "Tolkien's Legendarium",
 				differentiator: '2',
 				format: 'collection of plays',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [

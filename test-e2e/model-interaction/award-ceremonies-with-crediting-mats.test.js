@@ -106,7 +106,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Piyo',
 				format: 'musical',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						name: 'book by',
@@ -151,7 +151,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Waldo',
 				format: 'novel',
-				year: '1974',
+				year: 1974,
 				writingCredits: [
 					{
 						entities: [
@@ -172,7 +172,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Wibble',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				writingCredits: [
 					{
 						entities: [
@@ -202,7 +202,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Xyzzy',
 				format: 'play',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [
@@ -236,7 +236,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Fred',
 				format: 'play',
-				year: '2010',
+				year: 2010,
 				writingCredits: [
 					{
 						entities: [
@@ -257,7 +257,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Garply',
 				format: 'play',
-				year: '2010',
+				year: 2010,
 				writingCredits: [
 					{
 						entities: [
@@ -275,7 +275,7 @@ describe('Award ceremonies with crediting materials', () => {
 				name: 'Plugh',
 				differentiator: '1',
 				format: 'play',
-				year: '1899',
+				year: 1899,
 				writingCredits: [
 					{
 						entities: [
@@ -297,7 +297,7 @@ describe('Award ceremonies with crediting materials', () => {
 				name: 'Plugh',
 				differentiator: '2',
 				format: 'play',
-				year: '2009',
+				year: 2009,
 				originalVersionMaterial: {
 					name: 'Plugh',
 					differentiator: '1'
@@ -334,7 +334,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Hoge',
 				format: 'play',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [
@@ -368,7 +368,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Thud',
 				format: 'play',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [
@@ -385,7 +385,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Tutu',
 				format: 'play',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [
@@ -402,7 +402,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Toto',
 				format: 'play',
-				year: '2008',
+				year: 2008,
 				writingCredits: [
 					{
 						entities: [
@@ -435,7 +435,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Fuga',
 				format: 'play',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [
@@ -452,7 +452,7 @@ describe('Award ceremonies with crediting materials', () => {
 			.send({
 				name: 'Grault',
 				format: 'play',
-				year: '2007',
+				year: 2007,
 				writingCredits: [
 					{
 						entities: [
