@@ -26,7 +26,7 @@
 			"roles": [
 				{
 					"name": "Gloucester",
-					"characterName": "Duke of Gloucester"
+					"characterName": "Humphrey of Lancaster, Duke of Gloucester"
 				},
 				{
 					"name": "Monsieur le Fer"
@@ -54,7 +54,7 @@
 			"roles": [
 				{
 					"name": "Exeter",
-					"characterName": "Duke of Exeter"
+					"characterName": "Thomas Beaufort, Duke of Exeter"
 				}
 			]
 		},
@@ -144,7 +144,7 @@
 				},
 				{
 					"name": "Bedford",
-					"characterName": "Duke of Bedford"
+					"characterName": "John of Lancaster, Duke of Bedford"
 				}
 			]
 		},
@@ -242,7 +242,7 @@
 			"roles": [
 				{
 					"name": "Westmorland",
-					"characterName": "Earl of Westmorland"
+					"characterName": "Ralph Neville, Earl of Westmorland"
 				},
 				{
 					"name": "Macmorris",
