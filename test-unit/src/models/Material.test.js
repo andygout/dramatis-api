@@ -587,7 +587,11 @@ describe('Material model', () => {
 				instance.validateYear();
 
 				sinonAssert.calledOnceWithExactly(stubs.isValidYear, 'Nineteen Fifty-Nine');
-				sinonAssert.calledOnceWithExactly(instance.addPropertyError, 'year', 'Value must be a valid year');
+				sinonAssert.calledOnceWithExactly(
+					instance.addPropertyError,
+					'year',
+					'Value must be an integer between -9999 and 9999'
+				);
 			});
 		});
 

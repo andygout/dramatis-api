@@ -240,7 +240,7 @@ describe('Input validation failures: Material instance', () => {
 					year: INVALID_YEAR_STRING,
 					hasErrors: true,
 					errors: {
-						year: ['Value must be a valid year']
+						year: ['Value must be an integer between -9999 and 9999']
 					},
 					originalVersionMaterial: {
 						uuid: undefined,
