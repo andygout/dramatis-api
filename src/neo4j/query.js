@@ -11,9 +11,13 @@ export const neo4jQuery = async (queryData, opts = {}) => {
 
 	const session = driver.session();
 
-	const response = await session.run(query, params);
+	let response;
 
-	session.close();
+	try {
+		response = await session.run(query, params);
+	} finally {
+		await session.close();
+	}
 
 	const resultObjects = convertNeo4jRecordsToObjects(response);
 
