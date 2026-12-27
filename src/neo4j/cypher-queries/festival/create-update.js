@@ -33,7 +33,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingFestivalSeries, festival) {
 			WITH existingFestivalSeries, festival
-			WHERE NOT ($festivalSeries.name IS NULL)
+			WHERE $festivalSeries.name IS NOT NULL
 
 			MERGE (festivalSeries:FestivalSeries {
 				uuid: COALESCE(existingFestivalSeries.uuid, $festivalSeries.uuid),

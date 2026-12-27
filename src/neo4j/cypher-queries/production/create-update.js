@@ -56,7 +56,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingMaterial, production) {
 			WITH existingMaterial, production
-			WHERE NOT ($material.name IS NULL)
+			WHERE $material.name IS NOT NULL
 
 			MERGE (material:Material {
 				uuid: COALESCE(existingMaterial.uuid, $material.uuid),
@@ -76,7 +76,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingVenue, production) {
 			WITH existingVenue, production
-			WHERE NOT ($venue.name IS NULL)
+			WHERE $venue.name IS NOT NULL
 
 			MERGE (venue:Venue {
 				uuid: COALESCE(existingVenue.uuid, $venue.uuid),
@@ -96,7 +96,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingSeason, production) {
 			WITH existingSeason, production
-			WHERE NOT ($season.name IS NULL)
+			WHERE $season.name IS NOT NULL
 
 			MERGE (season:Season {
 				uuid: COALESCE(existingSeason.uuid, $season.uuid),
@@ -116,7 +116,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingFestival, production) {
 			WITH existingFestival, production
-			WHERE NOT ($festival.name IS NULL)
+			WHERE $festival.name IS NOT NULL
 
 			MERGE (festival:Festival {
 				uuid: COALESCE(existingFestival.uuid, $festival.uuid),
@@ -135,7 +135,7 @@ const getCreateUpdateQuery = (action) => {
 
 			CALL (existingSubProduction, production, subProductionParam) {
 				WITH existingSubProduction, production, subProductionParam
-				WHERE NOT (existingSubProduction IS NULL)
+				WHERE existingSubProduction IS NOT NULL
 
 				CREATE (production)-[:HAS_SUB_PRODUCTION { position: subProductionParam.position }]->
 					(existingSubProduction)
@@ -162,7 +162,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingProducerPerson, producerCredit, producerPersonParam, production) {
 					WITH existingProducerPerson, producerCredit, producerPersonParam, production
-					WHERE NOT (producerPersonParam IS NULL)
+					WHERE producerPersonParam IS NOT NULL
 
 					MERGE (producerPerson:Person {
 						uuid: COALESCE(existingProducerPerson.uuid, producerPersonParam.uuid),
@@ -197,7 +197,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingProducerCompany, producerCompanyParam, producerCredit, production) {
 					WITH existingProducerCompany, producerCompanyParam, producerCredit, production
-					WHERE NOT (producerCompanyParam IS NULL)
+					WHERE producerCompanyParam IS NOT NULL
 
 					MERGE (producerCompany:Company {
 						uuid: COALESCE(existingProducerCompany.uuid, producerCompanyParam.uuid),
@@ -245,7 +245,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (creditedCompany, creditedMemberParam, existingPerson, producerCompanyRel, producerCredit, production) {
 						WITH creditedCompany, creditedMemberParam, existingPerson, producerCompanyRel, producerCredit, production
-						WHERE NOT (creditedMemberParam IS NULL)
+						WHERE creditedMemberParam IS NOT NULL
 
 						MERGE (creditedMember:Person {
 							uuid: COALESCE(existingPerson.uuid, creditedMemberParam.uuid),
@@ -275,7 +275,7 @@ const getCreateUpdateQuery = (action) => {
 
 			CALL (castMemberParam, existingPerson, production) {
 				WITH castMemberParam, existingPerson, production
-				WHERE NOT (castMemberParam IS NULL)
+				WHERE castMemberParam IS NOT NULL
 
 				MERGE (castMember:Person {
 					uuid: COALESCE(existingPerson.uuid, castMemberParam.uuid),
@@ -330,7 +330,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (creativeCredit, creativePersonParam, existingCreativePerson) {
 					WITH creativeCredit, creativePersonParam, existingCreativePerson
-					WHERE NOT (creativePersonParam IS NULL)
+					WHERE creativePersonParam IS NOT NULL
 
 					MERGE (creativePerson:Person {
 						uuid: COALESCE(existingCreativePerson.uuid, creativePersonParam.uuid),
@@ -361,7 +361,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (creativeCompanyParam, creativeCredit, existingCreativeCompany) {
 					WITH creativeCompanyParam, creativeCredit, existingCreativeCompany
-					WHERE NOT (creativeCompanyParam IS NULL)
+					WHERE creativeCompanyParam IS NOT NULL
 
 					MERGE (creativeCompany:Company {
 						uuid: COALESCE(existingCreativeCompany.uuid, creativeCompanyParam.uuid),
@@ -401,7 +401,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (creditedCompany, creditedMemberParam, creativeCompanyRel, creativeCredit, existingPerson) {
 						WITH creditedCompany, creditedMemberParam, creativeCompanyRel, creativeCredit, existingPerson
-						WHERE NOT (creditedMemberParam IS NULL)
+						WHERE creditedMemberParam IS NOT NULL
 
 						MERGE (creditedMember:Person {
 							uuid: COALESCE(existingPerson.uuid, creditedMemberParam.uuid),
@@ -452,7 +452,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (crewCredit, crewPersonParam, existingCrewPerson) {
 					WITH crewCredit, crewPersonParam, existingCrewPerson
-					WHERE NOT (crewPersonParam IS NULL)
+					WHERE crewPersonParam IS NOT NULL
 
 					MERGE (crewPerson:Person {
 						uuid: COALESCE(existingCrewPerson.uuid, crewPersonParam.uuid),
@@ -483,7 +483,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (crewCompanyParam, crewCredit, existingCrewCompany) {
 					WITH crewCompanyParam, crewCredit, existingCrewCompany
-					WHERE NOT (crewCompanyParam IS NULL)
+					WHERE crewCompanyParam IS NOT NULL
 
 					MERGE (crewCompany:Company {
 						uuid: COALESCE(existingCrewCompany.uuid, crewCompanyParam.uuid),
@@ -523,7 +523,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (creditedCompany, creditedMemberParam, crewCompanyRel, crewCredit, existingPerson) {
 						WITH creditedCompany, creditedMemberParam, crewCompanyRel, crewCredit, existingPerson
-						WHERE NOT (creditedMemberParam IS NULL)
+						WHERE creditedMemberParam IS NOT NULL
 
 						MERGE (creditedMember:Person {
 							uuid: COALESCE(existingPerson.uuid, creditedMemberParam.uuid),
@@ -557,7 +557,7 @@ const getCreateUpdateQuery = (action) => {
 
 			CALL (existingCompany, existingPerson, production, reviewParam) {
 				WITH existingCompany, existingPerson, production, reviewParam
-				WHERE NOT (reviewParam IS NULL)
+				WHERE reviewParam IS NOT NULL
 
 				CREATE (production)-[:HAS_REVIEW { position: reviewParam.position }]->
 					(review:Review { url: reviewParam.url, date: reviewParam.date })

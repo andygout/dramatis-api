@@ -77,7 +77,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingOriginalVersionMaterial, material) {
 			WITH existingOriginalVersionMaterial, material
-			WHERE NOT ($originalVersionMaterial.name IS NULL)
+			WHERE $originalVersionMaterial.name IS NOT NULL
 
 			MERGE (originalVersionMaterial:Material {
 				uuid: COALESCE(existingOriginalVersionMaterial.uuid, $originalVersionMaterial.uuid),
@@ -105,7 +105,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingWritingPerson, material, writingCredit, writingPersonParam) {
 					WITH existingWritingPerson, material, writingCredit, writingPersonParam
-					WHERE NOT (writingPersonParam IS NULL)
+					WHERE writingPersonParam IS NOT NULL
 
 					MERGE (writingPerson:Person {
 						uuid: COALESCE(existingWritingPerson.uuid, writingPersonParam.uuid),
@@ -141,7 +141,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingWritingCompany, material, writingCredit, writingCompanyParam) {
 					WITH existingWritingCompany, material, writingCredit, writingCompanyParam
-					WHERE NOT (writingCompanyParam IS NULL)
+					WHERE writingCompanyParam IS NOT NULL
 
 					MERGE (writingCompany:Company {
 						uuid: COALESCE(existingWritingCompany.uuid, writingCompanyParam.uuid),
@@ -177,7 +177,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingSourceMaterial, material, sourceMaterialParam, writingCredit) {
 					WITH existingSourceMaterial, material, sourceMaterialParam, writingCredit
-					WHERE NOT (sourceMaterialParam IS NULL)
+					WHERE sourceMaterialParam IS NOT NULL
 
 					MERGE (sourceMaterial:Material {
 						uuid: COALESCE(existingSourceMaterial.uuid, sourceMaterialParam.uuid),
@@ -204,7 +204,7 @@ const getCreateUpdateQuery = (action) => {
 
 			CALL (existingSubMaterial, material, subMaterialParam) {
 				WITH existingSubMaterial, material, subMaterialParam
-				WHERE NOT (subMaterialParam IS NULL)
+				WHERE subMaterialParam IS NOT NULL
 
 				MERGE (subMaterial:Material {
 					uuid: COALESCE(existingSubMaterial.uuid, subMaterialParam.uuid),
@@ -250,7 +250,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingTime, setting, settingParam) {
 					WITH existingTime, setting, settingParam
-					WHERE NOT (settingParam.time.name IS NULL)
+					WHERE settingParam.time.name IS NOT NULL
 
 					MERGE (time:Time {
 						uuid: COALESCE(existingTime.uuid, settingParam.time.uuid),
@@ -263,7 +263,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingPlace, setting, settingParam) {
 					WITH existingPlace, setting, settingParam
-					WHERE NOT (settingParam.place.name IS NULL)
+					WHERE settingParam.place.name IS NOT NULL
 
 					MERGE (place:Place {
 						uuid: COALESCE(existingPlace.uuid, settingParam.place.uuid),
@@ -276,7 +276,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (existingLocale, setting, settingParam) {
 					WITH existingLocale, setting, settingParam
-					WHERE NOT (settingParam.locale.name IS NULL)
+					WHERE settingParam.locale.name IS NOT NULL
 
 					MERGE (locale:Locale {
 						uuid: COALESCE(existingLocale.uuid, settingParam.locale.uuid),
@@ -305,7 +305,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CALL (characterGroup, characterParam, existingCharacter, material) {
 					WITH characterGroup, characterParam, existingCharacter, material
-					WHERE NOT (characterParam IS NULL)
+					WHERE characterParam IS NOT NULL
 
 					MERGE (character:Character {
 						uuid: COALESCE(existingCharacter.uuid, characterParam.uuid),

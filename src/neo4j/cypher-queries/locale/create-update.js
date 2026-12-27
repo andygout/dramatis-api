@@ -41,7 +41,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingSurLocale, locale) {
 			WITH existingSurLocale, locale
-			WHERE NOT ($surLocale.name IS NULL)
+			WHERE $surLocale.name IS NOT NULL
 
 			MERGE (surLocale:Locale {
 				uuid: COALESCE(existingSurLocale.uuid, $surLocale.uuid),

@@ -49,7 +49,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (surTime, time) {
 			WITH surTime, time
-			WHERE NOT (surTime IS NULL)
+			WHERE surTime IS NOT NULL
 
 			CREATE (surTime)-[:CONTAINS]->(time)
 		}
@@ -65,7 +65,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (subTime, time) {
 			WITH subTime, time
-			WHERE NOT (subTime IS NULL)
+			WHERE subTime IS NOT NULL
 
 			CREATE (time)-[:CONTAINS]->(subTime)
 		}
