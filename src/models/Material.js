@@ -5,7 +5,7 @@ import {
 	getDuplicateNameIndices,
 	getDuplicateSettingIndices
 } from '../lib/get-duplicate-indices.js';
-import isValidYear from '../lib/is-valid-year.js';
+import isValidYear, { YEAR_MAX_VALUE, YEAR_MIN_VALUE } from '../lib/is-valid-year.js';
 import { getTrimmedOrEmptyString } from '../lib/strings.js';
 
 export default class Material extends MaterialBase {
@@ -99,7 +99,9 @@ export default class Material extends MaterialBase {
 	}
 
 	validateYear() {
-		if (Boolean(this.year) && !isValidYear(this.year)) this.addPropertyError('year', 'Value must be a valid year');
+		if (Boolean(this.year) && !isValidYear(this.year)) {
+			this.addPropertyError('year', `Value must be an integer between ${YEAR_MIN_VALUE} and ${YEAR_MAX_VALUE}`);
+		}
 	}
 
 	async runDatabaseValidations() {
