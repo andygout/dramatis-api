@@ -18,6 +18,9 @@ Graph database-driven API for site of theatrical productions, materials, and ass
   - Neo4j local graph database password matches `.env` `DATABASE_PASSWORD` value
   - `.env` `DATABASE_URL` value is endpoint on which Neo4j local graph database is running
     - The connection URI is viewable on the Neo4j Desktop 2 app by navigating to the applicable database and then: `…` → `Overview`
+- Configure APOC (Awesome Procedures On Cypher):
+  - On the local Neo4j graph database instance's ellipsis menu (`…`), choose `Plugins`
+  - Click the APOC option's `Install` button (and restart the database if necessary)
 
 > [!NOTE]
 > Should you encounter `Neo4jError: There is not enough memory to perform the current task` when seeding the database then perform the following steps:

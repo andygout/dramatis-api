@@ -5,6 +5,7 @@ services:
     image: neo4j:2026.10.2
     environment:
       - NEO4J_AUTH=none
+      - NEO4J_PLUGINS=["apoc"]
     ports:
       - '7474:7474'
       - '7687:7687'
