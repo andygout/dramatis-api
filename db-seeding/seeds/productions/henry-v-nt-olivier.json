@@ -42,7 +42,8 @@
 			"name": "Tom McKay",
 			"roles": [
 				{
-					"name": "Duke of Gloucester"
+					"name": "Duke of Gloucester",
+					"characterName": "Humphrey of Lancaster, Duke of Gloucester"
 				},
 				{
 					"name": "Henry, Lord Scrope of Masham",
@@ -54,7 +55,8 @@
 			"name": "Tim Treloar",
 			"roles": [
 				{
-					"name": "Duke of Bedford"
+					"name": "Duke of Bedford",
+					"characterName": "John of Lancaster, Duke of Bedford"
 				},
 				{
 					"name": "John Bates"
@@ -65,7 +67,8 @@
 			"name": "Peter Blythe",
 			"roles": [
 				{
-					"name": "Duke of Exeter"
+					"name": "Duke of Exeter",
+					"characterName": "Thomas Beaufort, Duke of Exeter"
 				}
 			]
 		},
@@ -87,7 +90,8 @@
 			"name": "Faz Singhateh",
 			"roles": [
 				{
-					"name": "Earl of Westmorland"
+					"name": "Earl of Westmorland",
+					"characterName": "Ralph Neville, Earl of Westmorland"
 				}
 			]
 		},
@@ -322,18 +326,18 @@
 			]
 		},
 		{
-			"name": "Paul Groothuis",
+			"name": "Sound Designer",
 			"entities": [
 				{
-					"name": "Sound Designer"
+					"name": "Paul Groothuis"
 				}
 			]
 		},
 		{
-			"name": "Simon Webb",
+			"name": "Music",
 			"entities": [
 				{
-					"name": "Music"
+					"name": "Simon Webb"
 				}
 			]
 		},

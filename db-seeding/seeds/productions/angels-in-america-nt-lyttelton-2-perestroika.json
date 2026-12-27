@@ -601,7 +601,7 @@
 			]
 		},
 		{
-			"name": "Construction Supervisor",
+			"name": "Construction Supervisors",
 			"entities": [
 				{
 					"name": "Dave Cotton"
@@ -612,7 +612,7 @@
 			]
 		},
 		{
-			"name": "Scenic Art Supervisor",
+			"name": "Scenic Art Supervisors",
 			"entities": [
 				{
 					"name": "Sarah Kier"
