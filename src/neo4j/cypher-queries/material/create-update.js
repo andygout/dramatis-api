@@ -246,7 +246,7 @@ const getCreateUpdateQuery = (action) => {
 
 				CREATE (material)-[:HAS_SETTING { position: settingParam.position }]->(setting:Setting)
 
-				WITH existingTime, existingPlace, existingLocale, material, settingParam, setting
+				WITH existingTime, existingPlace, existingLocale, settingParam, setting
 
 				CALL (existingTime, setting, settingParam) {
 					WITH existingTime, setting, settingParam

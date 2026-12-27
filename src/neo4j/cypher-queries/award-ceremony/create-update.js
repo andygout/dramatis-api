@@ -93,7 +93,7 @@ const getCreateUpdateQuery = (action) => {
 					RETURN nomination
 				}
 
-				WITH ceremony, categoryParam, category, nominationParam, nomination
+				WITH ceremony, nominationParam, nomination
 
 				UNWIND
 					CASE SIZE([entity IN nominationParam.entities WHERE entity.model = 'PERSON']) WHEN 0
@@ -126,7 +126,7 @@ const getCreateUpdateQuery = (action) => {
 							}]->(nomineePerson)
 					}
 
-				WITH DISTINCT ceremony, category, nominationParam, nomination
+				WITH DISTINCT ceremony, nominationParam, nomination
 
 				UNWIND
 					CASE SIZE([entity IN nominationParam.entities WHERE entity.model = 'COMPANY']) WHEN 0
@@ -159,7 +159,7 @@ const getCreateUpdateQuery = (action) => {
 							}]->(nomineeCompany)
 					}
 
-					WITH DISTINCT ceremony, category, nominationParam, nomination, nomineeCompanyParam
+					WITH DISTINCT ceremony, nominationParam, nomination, nomineeCompanyParam
 
 					UNWIND
 						CASE WHEN nomineeCompanyParam IS NOT NULL AND SIZE(nomineeCompanyParam.members) > 0
@@ -212,7 +212,7 @@ const getCreateUpdateQuery = (action) => {
 								nominatedCompanyRel.nominatedMemberUuids + nominatedMember.uuid
 						}
 
-				WITH DISTINCT ceremony, category, nominationParam, nomination
+				WITH DISTINCT ceremony, nominationParam, nomination
 
 				UNWIND
 					(CASE nominationParam.productions WHEN []
@@ -231,7 +231,7 @@ const getCreateUpdateQuery = (action) => {
 							}]->(existingNomineeProduction)
 					}
 
-				WITH DISTINCT ceremony, category, nominationParam, nomination
+				WITH DISTINCT ceremony, nominationParam, nomination
 
 				UNWIND
 					(CASE nominationParam.materials WHEN []
