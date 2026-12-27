@@ -68,7 +68,7 @@ describe('Input validation failures: Venue instance', () => {
 		}
 	});
 
-	describe('name value exceeds maximum limit', () => {
+	describe('name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: ABOVE_MAX_LENGTH_STRING });
@@ -91,7 +91,7 @@ describe('Input validation failures: Venue instance', () => {
 		}
 	});
 
-	describe('differentiator value exceeds maximum limit', () => {
+	describe('differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: 'National Theatre', differentiator: ABOVE_MAX_LENGTH_STRING });
@@ -114,7 +114,7 @@ describe('Input validation failures: Venue instance', () => {
 		}
 	});
 
-	describe('sub-venue name value exceeds maximum limit', () => {
+	describe('sub-venue name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -151,7 +151,7 @@ describe('Input validation failures: Venue instance', () => {
 		}
 	});
 
-	describe('sub-venue differentiator value exceeds maximum limit', () => {
+	describe('sub-venue differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({

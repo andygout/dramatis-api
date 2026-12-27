@@ -67,7 +67,7 @@ describe('Input validation failures: Festival instance', () => {
 		}
 	});
 
-	describe('name value exceeds maximum limit', () => {
+	describe('name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -97,7 +97,7 @@ describe('Input validation failures: Festival instance', () => {
 		}
 	});
 
-	describe('differentiator value exceeds maximum limit', () => {
+	describe('differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -128,7 +128,7 @@ describe('Input validation failures: Festival instance', () => {
 		}
 	});
 
-	describe('festival series name value exceeds maximum limit', () => {
+	describe('festival series name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -161,7 +161,7 @@ describe('Input validation failures: Festival instance', () => {
 		}
 	});
 
-	describe('festival series differentiator value exceeds maximum limit', () => {
+	describe('festival series differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({

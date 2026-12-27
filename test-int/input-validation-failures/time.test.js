@@ -63,7 +63,7 @@ describe('Input validation failures: Time instance', () => {
 		}
 	});
 
-	describe('name value exceeds maximum limit', () => {
+	describe('name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -89,7 +89,7 @@ describe('Input validation failures: Time instance', () => {
 		}
 	});
 
-	describe('differentiator value exceeds maximum limit', () => {
+	describe('differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
