@@ -103,7 +103,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('name value exceeds maximum limit', () => {
+	describe('name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -160,7 +160,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('subtitle value exceeds maximum limit', () => {
+	describe('subtitle value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -345,7 +345,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('material name value exceeds maximum limit', () => {
+	describe('material name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -405,7 +405,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('material differentiator value exceeds maximum limit', () => {
+	describe('material differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -466,7 +466,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('venue name value exceeds maximum limit', () => {
+	describe('venue name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -526,7 +526,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('venue differentiator value exceeds maximum limit', () => {
+	describe('venue differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -587,7 +587,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('season name value exceeds maximum limit', () => {
+	describe('season name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -647,7 +647,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('season differentiator value exceeds maximum limit', () => {
+	describe('season differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -708,7 +708,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('festival name value exceeds maximum limit', () => {
+	describe('festival name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -768,7 +768,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('festival differentiator value exceeds maximum limit', () => {
+	describe('festival differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -829,7 +829,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('sub-production uuid value exceeds maximum limit', () => {
+	describe('sub-production uuid value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1048,7 +1048,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit name value exceeds maximum limit', () => {
+	describe('producer credit name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1194,7 +1194,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit entity (person) name value exceeds maximum limit', () => {
+	describe('producer credit entity (person) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1274,7 +1274,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit entity (person) differentiator value exceeds maximum limit', () => {
+	describe('producer credit entity (person) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1355,7 +1355,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit entity (company) name value exceeds maximum limit', () => {
+	describe('producer credit entity (company) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1437,7 +1437,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit entity (company) differentiator value exceeds maximum limit', () => {
+	describe('producer credit entity (company) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1760,7 +1760,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit entity (company) credited member name value exceeds maximum limit', () => {
+	describe('producer credit entity (company) credited member name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1854,7 +1854,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('producer credit entity (company) credited member differentiator value exceeds maximum limit', () => {
+	describe('producer credit entity (company) credited member differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1949,7 +1949,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('cast member name value exceeds maximum limit', () => {
+	describe('cast member name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2020,7 +2020,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('cast member differentiator value exceeds maximum limit', () => {
+	describe('cast member differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2282,7 +2282,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('cast member role name value exceeds maximum limit', () => {
+	describe('cast member role name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2367,7 +2367,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('cast member role characterName value exceeds maximum limit', () => {
+	describe('cast member role characterName value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2452,7 +2452,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('cast member role characterDifferentiator value exceeds maximum limit', () => {
+	describe('cast member role characterDifferentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2538,7 +2538,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('cast member role qualifier value exceeds maximum limit', () => {
+	describe('cast member role qualifier value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2835,7 +2835,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit name value exceeds maximum limit', () => {
+	describe('creative credit name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3061,7 +3061,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit entity (person) name value exceeds maximum limit', () => {
+	describe('creative credit entity (person) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3141,7 +3141,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit entity (person) differentiator value exceeds maximum limit', () => {
+	describe('creative credit entity (person) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3222,7 +3222,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit entity (company) name value exceeds maximum limit', () => {
+	describe('creative credit entity (company) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3304,7 +3304,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit entity (company) differentiator value exceeds maximum limit', () => {
+	describe('creative credit entity (company) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3627,7 +3627,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit entity (company) credited member name value exceeds maximum limit', () => {
+	describe('creative credit entity (company) credited member name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3721,7 +3721,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('creative credit entity (company) credited member differentiator value exceeds maximum limit', () => {
+	describe('creative credit entity (company) credited member differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -3816,7 +3816,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit name value exceeds maximum limit', () => {
+	describe('crew credit name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4042,7 +4042,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit entity (person) name value exceeds maximum limit', () => {
+	describe('crew credit entity (person) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4122,7 +4122,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit entity (person) differentiator value exceeds maximum limit', () => {
+	describe('crew credit entity (person) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4203,7 +4203,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit entity (company) name value exceeds maximum limit', () => {
+	describe('crew credit entity (company) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4285,7 +4285,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit entity (company) differentiator value exceeds maximum limit', () => {
+	describe('crew credit entity (company) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4608,7 +4608,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit entity (company) credited member name value exceeds maximum limit', () => {
+	describe('crew credit entity (company) credited member name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4702,7 +4702,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('crew credit entity (company) credited member differentiator value exceeds maximum limit', () => {
+	describe('crew credit entity (company) credited member differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -4797,7 +4797,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('review url value exceeds maximum limit', () => {
+	describe('review url value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const urlProtocolAndSubdomain = 'https://www.';
@@ -5629,7 +5629,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('review publication name value exceeds maximum limit', () => {
+	describe('review publication name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -5715,7 +5715,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('review publication differentiator value exceeds maximum limit', () => {
+	describe('review publication differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -5802,7 +5802,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('review critic name value exceeds maximum limit', () => {
+	describe('review critic name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -5888,7 +5888,7 @@ describe('Input validation failures: Production instance', () => {
 		}
 	});
 
-	describe('review critic differentiator value exceeds maximum limit', () => {
+	describe('review critic differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({

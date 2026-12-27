@@ -84,7 +84,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('name value exceeds maximum limit', () => {
+	describe('name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: ABOVE_MAX_LENGTH_STRING });
@@ -119,7 +119,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('differentiator value exceeds maximum limit', () => {
+	describe('differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: 'Rosmersholm', differentiator: ABOVE_MAX_LENGTH_STRING });
@@ -154,7 +154,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('subtitle value exceeds maximum limit', () => {
+	describe('subtitle value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: 'Rosmersholm', subtitle: ABOVE_MAX_LENGTH_STRING });
@@ -189,7 +189,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('format value exceeds maximum limit', () => {
+	describe('format value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: 'Rosmersholm', format: ABOVE_MAX_LENGTH_STRING });
@@ -224,7 +224,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('year value exceeds maximum limit', () => {
+	describe('year value is not a valid year', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: 'Rosmersholm', year: INVALID_YEAR_STRING });
@@ -259,7 +259,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('original version material name value exceeds maximum limit', () => {
+	describe('original version material name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -299,7 +299,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('original version material differentiator value exceeds maximum limit', () => {
+	describe('original version material differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -381,7 +381,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writingCredit name value exceeds maximum limit', () => {
+	describe('writingCredit name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -490,7 +490,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writing entity (person) name value exceeds maximum limit', () => {
+	describe('writing entity (person) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -550,7 +550,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writing entity (person) differentiator value exceeds maximum limit', () => {
+	describe('writing entity (person) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -611,7 +611,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writing entity (company) name value exceeds maximum limit', () => {
+	describe('writing entity (company) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -672,7 +672,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writing entity (company) differentiator value exceeds maximum limit', () => {
+	describe('writing entity (company) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -734,7 +734,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writing entity (source material) name value exceeds maximum limit', () => {
+	describe('writing entity (source material) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -795,7 +795,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('writing entity (source material) differentiator value exceeds maximum limit', () => {
+	describe('writing entity (source material) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1013,7 +1013,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('sub-material name value exceeds maximum limit', () => {
+	describe('sub-material name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1062,7 +1062,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('sub-material differentiator value exceeds maximum limit', () => {
+	describe('sub-material differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1244,7 +1244,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('setting time name value exceeds maximum limit', () => {
+	describe('setting time name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1310,7 +1310,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('setting time differentiator value exceeds maximum limit', () => {
+	describe('setting time differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1376,7 +1376,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('setting place name value exceeds maximum limit', () => {
+	describe('setting place name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1442,7 +1442,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('setting place differentiator value exceeds maximum limit', () => {
+	describe('setting place differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1508,7 +1508,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('setting locale name value exceeds maximum limit', () => {
+	describe('setting locale name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1574,7 +1574,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('setting locale differentiator value exceeds maximum limit', () => {
+	describe('setting locale differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1882,7 +1882,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('characterGroup name value exceeds maximum limit', () => {
+	describe('characterGroup name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1930,7 +1930,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('character name value exceeds maximum limit', () => {
+	describe('character name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1991,7 +1991,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('character underlyingName value exceeds maximum limit', () => {
+	describe('character underlyingName value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2053,7 +2053,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('character differentiator value exceeds maximum limit', () => {
+	describe('character differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -2115,7 +2115,7 @@ describe('Input validation failures: Material instance', () => {
 		}
 	});
 
-	describe('character qualifier value exceeds maximum limit', () => {
+	describe('character qualifier value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({

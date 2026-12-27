@@ -65,7 +65,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('name value exceeds maximum limit', () => {
+	describe('name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({ name: ABOVE_MAX_LENGTH_STRING });
@@ -93,7 +93,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('award name value exceeds maximum limit', () => {
+	describe('award name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -126,7 +126,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('award differentiator value exceeds maximum limit', () => {
+	describe('award differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -160,7 +160,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category name value exceeds maximum limit', () => {
+	describe('category name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -334,7 +334,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination customType value exceeds maximum limit', () => {
+	describe('category nomination customType value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -389,7 +389,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination entity (person) name value exceeds maximum limit', () => {
+	describe('category nomination entity (person) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -455,7 +455,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination entity (person) differentiator value exceeds maximum limit', () => {
+	describe('category nomination entity (person) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -522,7 +522,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination entity (company) name value exceeds maximum limit', () => {
+	describe('category nomination entity (company) name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -590,7 +590,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination entity (company) differentiator value exceeds maximum limit', () => {
+	describe('category nomination entity (company) differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -871,7 +871,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination entity (company) nominated member name value exceeds maximum limit', () => {
+	describe('category nomination entity (company) nominated member name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -951,7 +951,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination entity (company) nominated member differentiator value exceeds maximum limit', () => {
+	describe('category nomination entity (company) nominated member differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1032,7 +1032,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination production uuid value exceeds maximum limit', () => {
+	describe('category nomination production uuid value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1176,7 +1176,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination material name value exceeds maximum limit', () => {
+	describe('category nomination material name value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
@@ -1242,7 +1242,7 @@ describe('Input validation failures: AwardCeremony instance', () => {
 		}
 	});
 
-	describe('category nomination material differentiator value exceeds maximum limit', () => {
+	describe('category nomination material differentiator value exceeds maximum length', () => {
 		for (const method of methods) {
 			it(`assigns appropriate error (${method} method)`, async () => {
 				const instance = createInstance({
