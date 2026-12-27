@@ -33,7 +33,7 @@ const getCreateUpdateQuery = (action) => {
 
 			CALL (existingVenue, venue, subVenueParam) {
 				WITH existingVenue, venue, subVenueParam
-				WHERE NOT (subVenueParam IS NULL)
+				WHERE subVenueParam IS NOT NULL
 
 				MERGE (subVenue:Venue {
 					uuid: COALESCE(existingVenue.uuid, subVenueParam.uuid),

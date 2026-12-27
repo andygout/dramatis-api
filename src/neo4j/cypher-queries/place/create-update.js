@@ -41,7 +41,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingSurPlace, place) {
 			WITH existingSurPlace, place
-			WHERE NOT ($surPlace.name IS NULL)
+			WHERE $surPlace.name IS NOT NULL
 
 			MERGE (surPlace:Place {
 				uuid: COALESCE(existingSurPlace.uuid, $surPlace.uuid),

@@ -44,7 +44,7 @@ const getCreateUpdateQuery = (action) => {
 
 		CALL (existingAward, ceremony) {
 			WITH existingAward, ceremony
-			WHERE NOT ($award.name IS NULL)
+			WHERE $award.name IS NOT NULL
 
 			MERGE (award:Award {
 				uuid: COALESCE(existingAward.uuid, $award.uuid),
@@ -112,7 +112,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (existingNomineePerson, nomination, nomineePersonParam) {
 						WITH existingNomineePerson, nomination, nomineePersonParam
-						WHERE NOT (nomineePersonParam IS NULL)
+						WHERE nomineePersonParam IS NOT NULL
 
 						MERGE (nomineePerson:Person {
 							uuid: COALESCE(existingNomineePerson.uuid, nomineePersonParam.uuid),
@@ -145,7 +145,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (existingNomineeCompany, nomination, nomineeCompanyParam) {
 						WITH existingNomineeCompany, nomination, nomineeCompanyParam
-						WHERE NOT (nomineeCompanyParam IS NULL)
+						WHERE nomineeCompanyParam IS NOT NULL
 
 						MERGE (nomineeCompany:Company {
 							uuid: COALESCE(existingNomineeCompany.uuid, nomineeCompanyParam.uuid),
@@ -194,7 +194,7 @@ const getCreateUpdateQuery = (action) => {
 
 						CALL (existingPerson, nomination, nominatedCompany, nominatedCompanyRel, nominatedMemberParam) {
 							WITH existingPerson, nomination, nominatedCompany, nominatedCompanyRel, nominatedMemberParam
-							WHERE NOT (nominatedMemberParam IS NULL)
+							WHERE nominatedMemberParam IS NOT NULL
 
 							MERGE (nominatedMember:Person {
 								uuid: COALESCE(existingPerson.uuid, nominatedMemberParam.uuid),
@@ -224,7 +224,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (existingNomineeProduction, nomination, nomineeProductionParam) {
 						WITH existingNomineeProduction, nomination, nomineeProductionParam
-						WHERE NOT (existingNomineeProduction IS NULL)
+						WHERE existingNomineeProduction IS NOT NULL
 
 						CREATE (nomination)-[:HAS_NOMINEE {
 								productionPosition: nomineeProductionParam.position
@@ -250,7 +250,7 @@ const getCreateUpdateQuery = (action) => {
 
 					CALL (existingNomineeMaterial, nomination, nomineeMaterialParam) {
 						WITH existingNomineeMaterial, nomination, nomineeMaterialParam
-						WHERE NOT (nomineeMaterialParam IS NULL)
+						WHERE nomineeMaterialParam IS NOT NULL
 
 						MERGE (nomineeMaterial:Material {
 							uuid: COALESCE(existingNomineeMaterial.uuid, nomineeMaterialParam.uuid),
