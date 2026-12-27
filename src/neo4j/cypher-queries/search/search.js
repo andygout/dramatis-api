@@ -4,11 +4,7 @@ export default () => `
 	YIELD node, score
 
 	RETURN
-		CASE HEAD(LABELS(node))
-			WHEN 'AwardCeremony' THEN 'AWARD_CEREMONY'
-			WHEN 'FestivalSeries' THEN 'FESTIVAL_SERIES'
-			ELSE TOUPPER(HEAD(LABELS(node)))
-		END AS model,
+		TOUPPER(REPLACE(apoc.text.snakeCase(HEAD(LABELS(node))), '-', '_')) AS model,
 		node.uuid AS uuid,
 		node.name AS name
 
