@@ -121,8 +121,8 @@
 			"name": "Jonathan Melia",
 			"roles": [
 				{
-					"name": "First Roman senator",
-					"characterName": "Roman senators"
+					"name": "First Roman Senator",
+					"characterName": "Roman Senators"
 				}
 			]
 		},
@@ -130,8 +130,8 @@
 			"name": "Arthur Kohn",
 			"roles": [
 				{
-					"name": "Second Roman senator",
-					"characterName": "Roman senators"
+					"name": "Second Roman Senator",
+					"characterName": "Roman Senators"
 				}
 			]
 		},
@@ -167,7 +167,7 @@
 					"characterName": "Messengers"
 				},
 				{
-					"name": "Second watchman"
+					"name": "Second Watchman"
 				}
 			]
 		},
@@ -175,10 +175,10 @@
 			"name": "Jonty Stephens",
 			"roles": [
 				{
-					"name": "First citizen"
+					"name": "First Citizen"
 				},
 				{
-					"name": "Third servingman",
+					"name": "Third Servingman",
 					"characterName": "Attendants"
 				}
 			]
@@ -187,7 +187,7 @@
 			"name": "Frances Jeater",
 			"roles": [
 				{
-					"name": "Second citizen"
+					"name": "Second Citizen"
 				}
 			]
 		},
@@ -195,10 +195,10 @@
 			"name": "Steve Varnom",
 			"roles": [
 				{
-					"name": "Third citizen"
+					"name": "Third Citizen"
 				},
 				{
-					"name": "First servingman",
+					"name": "First Servingman",
 					"characterName": "Attendants"
 				}
 			]
@@ -215,7 +215,7 @@
 			"name": "Guy Burgess",
 			"roles": [
 				{
-					"name": "First senator"
+					"name": "First Senator"
 				}
 			]
 		},
@@ -223,13 +223,13 @@
 			"name": "Ricky Champ",
 			"roles": [
 				{
-					"name": "Second senator"
+					"name": "Second Senator"
 				},
 				{
-					"name": "First watchman"
+					"name": "First Watchman"
 				},
 				{
-					"name": "First conspirator",
+					"name": "First Conspirator",
 					"characterName": "Conspirators"
 				}
 			]
@@ -238,7 +238,7 @@
 			"name": "Robert Orme",
 			"roles": [
 				{
-					"name": "Second servingman",
+					"name": "Second Servingman",
 					"characterName": "Attendants"
 				}
 			]
@@ -247,7 +247,7 @@
 			"name": "Curtis Flowers",
 			"roles": [
 				{
-					"name": "Second conspirator",
+					"name": "Second Conspirator",
 					"characterName": "Conspirators"
 				}
 			]
@@ -256,7 +256,7 @@
 			"name": "Richard Pepple",
 			"roles": [
 				{
-					"name": "Third conspirator",
+					"name": "Third Conspirator",
 					"characterName": "Conspirators"
 				}
 			]

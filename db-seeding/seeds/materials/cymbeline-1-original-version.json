@@ -157,7 +157,7 @@
 					"name": "Lady"
 				},
 				{
-					"name": "Two lords",
+					"name": "Two Lords",
 					"differentiator": "Cymbeline"
 				},
 				{
@@ -165,14 +165,14 @@
 					"differentiator": "Cymbeline"
 				},
 				{
-					"name": "Two gentlemen",
+					"name": "Two Gentlemen",
 					"differentiator": "Cymbeline"
 				},
 				{
-					"name": "Two captains"
+					"name": "Two Captains"
 				},
 				{
-					"name": "Two jailers"
+					"name": "Two Jailers"
 				}
 			]
 		},
@@ -207,7 +207,7 @@
 					"differentiator": "Cymbeline"
 				},
 				{
-					"name": "Two senators"
+					"name": "Two Senators"
 				},
 				{
 					"name": "Tribune"
@@ -231,7 +231,7 @@
 					"name": "Mother of Posthumus"
 				},
 				{
-					"name": "Two brothers of Posthumus"
+					"name": "Two Brothers of Posthumus"
 				}
 			]
 		},
@@ -254,16 +254,16 @@
 					"differentiator": "Cymbeline"
 				},
 				{
-					"name": "British captains"
+					"name": "British Captains"
 				},
 				{
-					"name": "British soliders"
+					"name": "British Soliders"
 				},
 				{
-					"name": "Roman captains"
+					"name": "Roman Captains"
 				},
 				{
-					"name": "Roman soldiers",
+					"name": "Roman Soldiers",
 					"differentiator": "Cymbeline"
 				}
 			]

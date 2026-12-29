@@ -45,7 +45,7 @@
 			"name": "Hannah Barrie",
 			"roles": [
 				{
-					"name": "Queen Margaret's attendant",
+					"name": "Queen Margaret's Attendant",
 					"characterName": "Attendants"
 				},
 				{
@@ -57,11 +57,11 @@
 			"name": "Alexia Healy",
 			"roles": [
 				{
-					"name": "Queen Margaret's attendant",
+					"name": "Queen Margaret's Attendant",
 					"characterName": "Attendants"
 				},
 				{
-					"name": "Simpcox's wife",
+					"name": "Simpcox's Wife",
 					"characterName": "Wife of Simpcox"
 				}
 			]
@@ -70,7 +70,7 @@
 			"name": "Ann Ogbomo",
 			"roles": [
 				{
-					"name": "Queen Margaret's attendant",
+					"name": "Queen Margaret's Attendant",
 					"characterName": "Attendants"
 				}
 			]
@@ -301,7 +301,7 @@
 			"name": "Wela Frasier",
 			"roles": [
 				{
-					"name": "Keeper's assistant"
+					"name": "Keeper's Assistant"
 				},
 				{
 					"name": "Michael"

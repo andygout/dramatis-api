@@ -97,7 +97,7 @@
 			"roles": [
 				{
 					"name": "Roman Senator",
-					"characterName": "Roman senators"
+					"characterName": "Roman Senators"
 				},
 				{
 					"name": "Patrician 1",
@@ -139,7 +139,7 @@
 				},
 				{
 					"name": "Roman 1",
-					"characterName": "Roman citizens"
+					"characterName": "Roman Citizens"
 				},
 				{
 					"name": "Servingman 3",
@@ -197,7 +197,7 @@
 				},
 				{
 					"name": "Roman 3",
-					"characterName": "Roman citizens"
+					"characterName": "Roman Citizens"
 				},
 				{
 					"name": "Servingman 1",
@@ -414,7 +414,7 @@
 			"roles": [
 				{
 					"name": "Roman Senator 3",
-					"characterName": "Roman senators"
+					"characterName": "Roman Senators"
 				},
 				{
 					"name": "Citizen",
@@ -435,11 +435,11 @@
 			"roles": [
 				{
 					"name": "Roman Senator 2",
-					"characterName": "Roman senators"
+					"characterName": "Roman Senators"
 				},
 				{
 					"name": "Volscian Senator 1",
-					"characterName": "Volscian senators"
+					"characterName": "Volscian Senators"
 				},
 				{
 					"name": "Patrician 2",
@@ -452,7 +452,7 @@
 			"roles": [
 				{
 					"name": "Herald",
-					"characterName": "Roman herald"
+					"characterName": "Roman Herald"
 				},
 				{
 					"name": "Citizen",
@@ -485,7 +485,7 @@
 				},
 				{
 					"name": "Roman 2",
-					"characterName": "Roman citizens"
+					"characterName": "Roman Citizens"
 				}
 			]
 		},

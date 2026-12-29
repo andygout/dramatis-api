@@ -51,7 +51,7 @@
 				},
 				{
 					"name": "Pirate",
-					"characterName": "Three pirates"
+					"characterName": "Three Pirates"
 				},
 				{
 					"name": "Servant",
@@ -59,7 +59,7 @@
 				},
 				{
 					"name": "Sailor",
-					"characterName": "Two sailors"
+					"characterName": "Two Sailors"
 				}
 			]
 		},
@@ -67,7 +67,7 @@
 			"name": "Ony Uhiara",
 			"roles": [
 				{
-					"name": "King Anticholus' daughter",
+					"name": "King Anticholus' Daughter",
 					"characterName": "Daughter of Antiochus"
 				},
 				{
@@ -84,7 +84,7 @@
 				},
 				{
 					"name": "Knight",
-					"characterName": "Five knights"
+					"characterName": "Five Knights"
 				}
 			]
 		},
@@ -105,7 +105,7 @@
 				},
 				{
 					"name": "Cleon",
-					"characterName": "Cleon, governor of Tarsus"
+					"characterName": "Cleon, Governor of Tarsus"
 				}
 			]
 		},
@@ -118,15 +118,15 @@
 				},
 				{
 					"name": "Pirate",
-					"characterName": "Three pirates"
+					"characterName": "Three Pirates"
 				},
 				{
 					"name": "Knight",
-					"characterName": "Five knights"
+					"characterName": "Five Knights"
 				},
 				{
 					"name": "Sailor",
-					"characterName": "Two sailors"
+					"characterName": "Two Sailors"
 				}
 			]
 		},
@@ -154,11 +154,11 @@
 			"name": "Robin Lawrence",
 			"roles": [
 				{
-					"name": "Master fisherman",
-					"characterName": "Three fisherman of Pentapolis"
+					"name": "Master Fisherman",
+					"characterName": "Three Fisherman of Pentapolis"
 				},
 				{
-					"name": "Master sailor"
+					"name": "Master Sailor"
 				}
 			]
 		},
@@ -167,7 +167,7 @@
 			"roles": [
 				{
 					"name": "Fisherman",
-					"characterName": "Three fisherman of Pentapolis"
+					"characterName": "Three Fisherman of Pentapolis"
 				},
 				{
 					"name": "Gentleman",
@@ -175,7 +175,7 @@
 				},
 				{
 					"name": "Sailor",
-					"characterName": "Two sailors"
+					"characterName": "Two Sailors"
 				}
 			]
 		},
@@ -184,7 +184,7 @@
 			"roles": [
 				{
 					"name": "Fisherman",
-					"characterName": "Three fisherman of Pentapolis"
+					"characterName": "Three Fisherman of Pentapolis"
 				},
 				{
 					"name": "Boult"
@@ -216,7 +216,7 @@
 			"roles": [
 				{
 					"name": "Knight",
-					"characterName": "Five knights"
+					"characterName": "Five Knights"
 				},
 				{
 					"name": "Servant",
@@ -224,7 +224,7 @@
 				},
 				{
 					"name": "Pirate",
-					"characterName": "Three pirates"
+					"characterName": "Three Pirates"
 				}
 			]
 		},
@@ -233,7 +233,7 @@
 			"roles": [
 				{
 					"name": "Knight",
-					"characterName": "Five knights"
+					"characterName": "Five Knights"
 				},
 				{
 					"name": "Lord",
@@ -241,7 +241,7 @@
 				},
 				{
 					"name": "Pirate",
-					"characterName": "Three pirates"
+					"characterName": "Three Pirates"
 				}
 			]
 		},
@@ -250,7 +250,7 @@
 			"roles": [
 				{
 					"name": "Knight",
-					"characterName": "Five knights"
+					"characterName": "Five Knights"
 				},
 				{
 					"name": "Gentleman",

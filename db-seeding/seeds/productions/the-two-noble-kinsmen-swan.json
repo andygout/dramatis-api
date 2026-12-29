@@ -35,7 +35,7 @@
 			"roles": [
 				{
 					"name": "Second Queen",
-					"characterName": "Three queens"
+					"characterName": "Three Queens"
 				},
 				{
 					"name": "Luce"
@@ -55,7 +55,7 @@
 			"roles": [
 				{
 					"name": "Third Countryman",
-					"characterName": "Six countrymen"
+					"characterName": "Six Countrymen"
 				}
 			]
 		},
@@ -64,7 +64,7 @@
 			"roles": [
 				{
 					"name": "First Queen",
-					"characterName": "Three queens"
+					"characterName": "Three Queens"
 				},
 				{
 					"name": "Friz"
@@ -75,12 +75,12 @@
 			"name": "Lisa Ellis",
 			"roles": [
 				{
-					"name": "Jailer's daughter",
-					"characterName": "Daughter of gaoler"
+					"name": "Jailer's Daughter",
+					"characterName": "Daughter of Gaoler"
 				},
 				{
 					"name": "Third Queen",
-					"characterName": "Three queens"
+					"characterName": "Three Queens"
 				}
 			]
 		},
@@ -133,8 +133,8 @@
 			"name": "Michael Jibson",
 			"roles": [
 				{
-					"name": "Fifth Countryman, dressed as a baboon",
-					"characterName": "Six countrymen"
+					"name": "Fifth Countryman, Dressed as a Baboon",
+					"characterName": "Six Countrymen"
 				}
 			]
 		},
@@ -143,7 +143,7 @@
 			"roles": [
 				{
 					"name": "Wooer",
-					"characterName": "Wooer of gaoler's daughter"
+					"characterName": "Wooer of Gaoler's Daughter"
 				}
 			]
 		},
@@ -152,7 +152,7 @@
 			"roles": [
 				{
 					"name": "First Countryman",
-					"characterName": "Six countrymen"
+					"characterName": "Six Countrymen"
 				}
 			]
 		},
@@ -169,7 +169,7 @@
 			"roles": [
 				{
 					"name": "Fourth Countryman",
-					"characterName": "Six countrymen"
+					"characterName": "Six Countrymen"
 				}
 			]
 		},
@@ -181,7 +181,7 @@
 				},
 				{
 					"name": "Second Countryman",
-					"characterName": "Six countrymen"
+					"characterName": "Six Countrymen"
 				}
 			]
 		},
@@ -189,12 +189,12 @@
 			"name": "Christopher Saul",
 			"roles": [
 				{
-					"name": "Jailer's brother",
-					"characterName": "Brother of gaoler"
+					"name": "Jailer's Brother",
+					"characterName": "Brother of Gaoler"
 				},
 				{
 					"name": "Knight",
-					"characterName": "Six knights"
+					"characterName": "Six Knights"
 				}
 			]
 		},
