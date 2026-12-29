@@ -147,7 +147,7 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -176,11 +176,11 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -193,7 +193,7 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -209,7 +209,7 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -225,8 +225,8 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				}
 			]
 		},
@@ -237,7 +237,7 @@
 					"name": "Quintus"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -250,15 +250,15 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
 					"name": "Attendant",
 					"characterName": "Attendants"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -279,15 +279,15 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
 					"name": "Tribune",
 					"characterName": "Tribunes"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -316,11 +316,11 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -335,11 +335,11 @@
 					"name": "Messenger"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -358,7 +358,7 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -370,7 +370,7 @@
 					"name": "Martius"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -379,15 +379,15 @@
 			"name": "Yoshihisa Ishida",
 			"roles": [
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
 					"name": "Attendant",
 					"characterName": "Attendants"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -400,15 +400,15 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
 					"name": "Attendant",
 					"characterName": "Attendants"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]
@@ -429,15 +429,15 @@
 					"characterName": "Senators"
 				},
 				{
-					"name": "Roman soldier",
-					"characterName": "Roman soldiers"
+					"name": "Roman Soldier",
+					"characterName": "Roman Soldiers"
 				},
 				{
 					"name": "Attendant",
 					"characterName": "Attendants"
 				},
 				{
-					"name": "Goth soldier",
+					"name": "Goth Soldier",
 					"characterName": "Goths"
 				}
 			]

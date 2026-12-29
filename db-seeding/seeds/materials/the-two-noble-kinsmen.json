@@ -90,7 +90,7 @@
 					"name": "Artesius"
 				},
 				{
-					"name": "Three queens"
+					"name": "Three Queens"
 				}
 			]
 		},
@@ -120,7 +120,7 @@
 					"differentiator": "The Two Noble Kinsmen"
 				},
 				{
-					"name": "Six knights"
+					"name": "Six Knights"
 				},
 				{
 					"name": "Servant",
@@ -135,16 +135,16 @@
 					"differentiator": "The Two Noble Kinsmen"
 				},
 				{
-					"name": "Daughter of gaoler"
+					"name": "Daughter of Gaoler"
 				},
 				{
-					"name": "Wooer of gaoler's daughter"
+					"name": "Wooer of Gaoler's Daughter"
 				},
 				{
-					"name": "Two friends of gaoler"
+					"name": "Two Friends of Gaoler"
 				},
 				{
-					"name": "Brother of gaoler"
+					"name": "Brother of Gaoler"
 				},
 				{
 					"name": "Doctor",
@@ -155,7 +155,7 @@
 		{
 			"characters": [
 				{
-					"name": "Six countrymen"
+					"name": "Six Countrymen"
 				},
 				{
 					"name": "Gerrold"
@@ -183,7 +183,7 @@
 		{
 			"characters": [
 				{
-					"name": "Speaker of the prologue and epilogue",
+					"name": "Speaker of the Prologue and Epilogue",
 					"differentiator": "The Two Noble Kinsmen"
 				}
 			]
@@ -202,7 +202,7 @@
 					"name": "Countrymen"
 				},
 				{
-					"name": "Garland-bearer"
+					"name": "Garland-Bearer"
 				},
 				{
 					"name": "Hunters"
@@ -215,7 +215,7 @@
 					"differentiator": "The Two Noble Kinsmen"
 				},
 				{
-					"name": "Guard of soldiers"
+					"name": "Guard of Soldiers"
 				}
 			]
 		}

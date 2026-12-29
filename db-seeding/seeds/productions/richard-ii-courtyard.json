@@ -80,13 +80,13 @@
 					"name": "Thomas Mowbray"
 				},
 				{
-					"name": "Gardener's assistant"
+					"name": "Gardener's Assistant"
 				},
 				{
 					"name": "Captain"
 				},
 				{
-					"name": "3rd Delegate",
+					"name": "Third Delegate",
 					"characterName": "Delegates"
 				}
 			]
@@ -109,7 +109,7 @@
 					"name": "Willoughby"
 				},
 				{
-					"name": "1st Delegate",
+					"name": "First Delegate",
 					"characterName": "Delegates"
 				}
 			]
@@ -131,7 +131,7 @@
 					"characterName": "Soldiers"
 				},
 				{
-					"name": "2nd Delegate",
+					"name": "Second Delegate",
 					"characterName": "Delegates"
 				}
 			]
@@ -143,7 +143,7 @@
 					"name": "Bagot"
 				},
 				{
-					"name": "Prison attendant"
+					"name": "Prison Attendant"
 				}
 			]
 		},

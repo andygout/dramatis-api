@@ -47,8 +47,8 @@
 					"characterName": "King Duncan"
 				},
 				{
-					"name": "Scottish doctor",
-					"characterName": "Lady Macbeth's doctor"
+					"name": "Scottish Doctor",
+					"characterName": "Lady Macbeth's Doctor"
 				}
 			]
 		},
@@ -200,8 +200,8 @@
 			"name": "Shea Davies",
 			"roles": [
 				{
-					"name": "Macduff child (group #1)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #1)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -210,8 +210,8 @@
 			"name": "Charlie Evans",
 			"roles": [
 				{
-					"name": "Macduff child (group #1)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #1)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -220,8 +220,8 @@
 			"name": "Naomi Preston-Lowe",
 			"roles": [
 				{
-					"name": "Macduff child (group #1)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #1)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -230,8 +230,8 @@
 			"name": "Poppy Lee Friar",
 			"roles": [
 				{
-					"name": "Macduff child (group #2)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #2)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -240,8 +240,8 @@
 			"name": "Miel Kleinman",
 			"roles": [
 				{
-					"name": "Macduff child (group #2)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #2)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -250,8 +250,8 @@
 			"name": "Piers Stubbs",
 			"roles": [
 				{
-					"name": "Macduff child (group #2)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #2)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -260,8 +260,8 @@
 			"name": "Nicholas Brown",
 			"roles": [
 				{
-					"name": "Macduff child (group #3)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #3)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -270,8 +270,8 @@
 			"name": "Emily Miles",
 			"roles": [
 				{
-					"name": "Macduff child (group #3)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #3)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -280,8 +280,8 @@
 			"name": "Tianna Webster",
 			"roles": [
 				{
-					"name": "Macduff child (group #3)",
-					"characterName": "Macduff's son",
+					"name": "Macduff Child (group #3)",
+					"characterName": "Macduff's Son",
 					"isAlternate": true
 				}
 			]
@@ -304,7 +304,7 @@
 				},
 				{
 					"name": "Gentlewoman",
-					"characterName": "Gentlewoman attendant on Lady Macbeth"
+					"characterName": "Gentlewoman Attendant on Lady Macbeth"
 				}
 			]
 		},
@@ -321,8 +321,8 @@
 			"name": "Oliver Birch",
 			"roles": [
 				{
-					"name": "Lady Macbeth's servant",
-					"characterName": "Gentlewoman attendant on Lady Macbeth"
+					"name": "Lady Macbeth's Servant",
+					"characterName": "Gentlewoman Attendant on Lady Macbeth"
 				}
 			]
 		}

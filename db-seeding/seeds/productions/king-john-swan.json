@@ -92,11 +92,11 @@
 					"name": "Soldier in English Court"
 				},
 				{
-					"name": "English soldier",
+					"name": "English Soldier",
 					"characterName": "Soldiers"
 				},
 				{
-					"name": "English messenger"
+					"name": "English Messenger"
 				}
 			]
 		},
@@ -127,7 +127,7 @@
 					"name": "Robert Faulconbridge"
 				},
 				{
-					"name": "English soldier",
+					"name": "English Soldier",
 					"characterName": "Soldiers"
 				},
 				{
@@ -150,7 +150,7 @@
 					"name": "James Gurney"
 				},
 				{
-					"name": "Austrian soldier",
+					"name": "Austrian Soldier",
 					"characterName": "Soldiers"
 				},
 				{
@@ -196,7 +196,7 @@
 			"name": "Shane Frater",
 			"roles": [
 				{
-					"name": "French soldier",
+					"name": "French Soldier",
 					"characterName": "Soldiers"
 				},
 				{
@@ -212,10 +212,10 @@
 			"name": "Geoffrey Lumb",
 			"roles": [
 				{
-					"name": "French herald"
+					"name": "French Herald"
 				},
 				{
-					"name": "French messenger"
+					"name": "French Messenger"
 				}
 			]
 		},
@@ -231,7 +231,7 @@
 			"name": "Chistopher Davies",
 			"roles": [
 				{
-					"name": "Austrian soldier"
+					"name": "Austrian Soldier"
 				},
 				{
 					"name": "Monk"
@@ -262,7 +262,7 @@
 			"name": "Curtis Flowers",
 			"roles": [
 				{
-					"name": "English herald"
+					"name": "English Herald"
 				}
 			]
 		},

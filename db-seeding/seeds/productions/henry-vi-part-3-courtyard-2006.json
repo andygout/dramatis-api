@@ -108,7 +108,7 @@
 					"characterName": "Henry, Earl of Richmond"
 				},
 				{
-					"name": "Son that has killed his father"
+					"name": "Son That Has Killed His Father"
 				}
 			]
 		},
@@ -182,8 +182,8 @@
 			"name": "Julius D'Silva",
 			"roles": [
 				{
-					"name": "Rutland's tutor",
-					"characterName": "Robert Aspell, Rutland's tutor"
+					"name": "Rutland's Tutor",
+					"characterName": "Robert Aspell, Rutland's Tutor"
 				}
 			]
 		},
@@ -232,7 +232,7 @@
 			"name": "Keith Bartlett",
 			"roles": [
 				{
-					"name": "Father that has killed his son"
+					"name": "Father That Has Killed His Son"
 				}
 			]
 		},
@@ -241,7 +241,7 @@
 			"roles": [
 				{
 					"name": "Keeper",
-					"characterName": "Two keepers"
+					"characterName": "Two Keepers"
 				}
 			]
 		},
